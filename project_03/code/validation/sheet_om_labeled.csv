@@ -1,0 +1,144 @@
+item,platform,text,context,openai,anthropic,notes
+4,youtube,,,not_about,not_about,
+9,bluesky,,,neutral,neutral,
+11,youtube,,,negative,negative,
+12,bluesky,,,neutral,not_about,
+17,4chan,,,not_about,not_about,
+18,4chan,,,negative,positive,
+19,youtube,,,negative,not_about,
+20,youtube,,,negative,negative,
+21,4chan,,,not_about,negative,
+24,4chan,,,negative,negative,
+25,bluesky,,,neutral,not_about,
+27,youtube,,,negative,neutral,
+28,youtube,,,positive,not_about,
+32,bluesky,,,neutral,neutral,
+34,4chan,,,neutral,not_about,
+41,bluesky,,,neutral,neutral,
+44,youtube,,,not_about,negative,
+46,4chan,,,not_about,negative,
+47,youtube,,,not_about,negative,
+48,youtube,,,positive,neutral,
+49,bluesky,,,neutral,not_about,
+50,bluesky,,,not_about,positive,
+53,youtube,,,positive,not_about,
+56,4chan,,,not_about,negative,
+57,youtube,,,not_about,negative,
+58,bluesky,,,neutral,not_about,
+59,4chan,,,neutral,not_about,
+61,youtube,,,negative,not_about,
+62,bluesky,,,positive,not_about,
+63,bluesky,,,neutral,not_about,
+64,bluesky,,,not_about,positive,
+65,bluesky,,,not_about,positive,
+66,4chan,,,neutral,neutral,
+68,bluesky,,,negative,not_about,
+70,bluesky,,,not_about,negative,
+71,youtube,,,not_about,neutral,
+75,4chan,,,neutral,not_about,
+77,4chan,,,not_about,not_about,
+78,bluesky,,,not_about,neutral,
+87,bluesky,,,not_about,neutral,
+88,4chan,,,not_about,neutral,
+89,4chan,,,not_about,not_about,
+96,youtube,,,negative,not_about,
+99,4chan,,,not_about,positive,
+101,youtube,,,not_about,neutral,
+102,4chan,,,not_about,negative,
+103,bluesky,,,negative,not_about,
+107,youtube,,,negative,negative,
+109,bluesky,,,neutral,not_about,
+110,bluesky,,,not_about,neutral,
+112,youtube,,,neutral,neutral,
+114,4chan,,,negative,positive,
+116,youtube,,,negative,negative,
+117,youtube,,,not_about,neutral,
+118,youtube,,,not_about,negative,
+120,4chan,,,not_about,positive,
+121,bluesky,,,not_about,negative,Review: context-dependent or ambiguous sentiment.
+122,bluesky,,,negative,not_about,Review: context-dependent or ambiguous sentiment.
+126,bluesky,,,not_about,neutral,
+127,4chan,,,not_about,positive,
+128,youtube,,,neutral,neutral,Review: context-dependent or ambiguous sentiment.
+130,bluesky,,,neutral,not_about,
+131,4chan,,,neutral,not_about,
+132,youtube,,,not_about,neutral,Review: context-dependent or ambiguous sentiment.
+133,4chan,,,positive,not_about,Review: context-dependent or ambiguous sentiment.
+134,bluesky,,,neutral,not_about,
+135,bluesky,,,neutral,not_about,
+136,bluesky,,,not_about,neutral,
+137,bluesky,,,not_about,neutral,
+139,4chan,,,negative,not_about,Review: context-dependent or ambiguous sentiment.
+141,youtube,,,positive,not_about,Review: context-dependent or ambiguous sentiment.
+146,bluesky,,,neutral,not_about,
+148,youtube,,,negative,negative,
+149,4chan,,,not_about,not_about,
+150,youtube,,,neutral,neutral,Review: context-dependent or ambiguous sentiment.
+151,bluesky,,,not_about,neutral,
+152,4chan,,,neutral,neutral,
+154,youtube,,,not_about,positive,Review: context-dependent or ambiguous sentiment.
+155,4chan,,,positive,positive,Review: context-dependent or ambiguous sentiment.
+165,4chan,,,neutral,negative,Review: context-dependent or ambiguous sentiment.
+167,bluesky,,,not_about,positive,Review: context-dependent or ambiguous sentiment.
+168,bluesky,,,negative,not_about,Review: context-dependent or ambiguous sentiment.
+171,bluesky,,,not_about,neutral,
+173,bluesky,,,not_about,neutral,Review: context-dependent or ambiguous sentiment.
+175,4chan,,,negative,negative,
+177,youtube,,,negative,not_about,
+179,4chan,,,negative,not_about,
+185,4chan,,,positive,positive,
+186,youtube,,,not_about,positive,Review: context-dependent or ambiguous sentiment.
+188,4chan,,,neutral,positive,
+189,4chan,,,not_about,negative,Review: context-dependent or ambiguous sentiment.
+191,bluesky,,,not_about,positive,
+193,youtube,,,negative,negative,
+196,bluesky,,,not_about,neutral,Review: context-dependent or ambiguous sentiment.
+198,4chan,,,not_about,not_about,
+202,bluesky,,,negative,not_about,
+207,bluesky,,,not_about,neutral,
+211,bluesky,,,not_about,negative,
+213,4chan,,,positive,positive,Review: context-dependent or ambiguous sentiment.
+216,bluesky,,,not_about,neutral,
+217,youtube,,,negative,not_about,Review: context-dependent or ambiguous sentiment.
+219,youtube,,,positive,not_about,
+220,4chan,,,not_about,negative,Review: context-dependent or ambiguous sentiment.
+221,4chan,,,not_about,positive,
+222,youtube,,,negative,not_about,Review: context-dependent or ambiguous sentiment.
+223,bluesky,,,not_about,neutral,
+225,bluesky,,,neutral,not_about,Review: context-dependent or ambiguous sentiment.
+229,4chan,,,not_about,negative,Review: context-dependent or ambiguous sentiment.
+236,youtube,,,neutral,neutral,Review: context-dependent or ambiguous sentiment.
+241,bluesky,,,not_about,neutral,
+243,4chan,,,not_about,not_about,
+244,4chan,,,positive,not_about,Review: context-dependent or ambiguous sentiment.
+246,bluesky,,,not_about,negative,
+249,youtube,,,not_about,neutral,Review: context-dependent or ambiguous sentiment.
+250,bluesky,,,not_about,neutral,Review: context-dependent or ambiguous sentiment.
+253,youtube,,,not_about,not_about,Review: context-dependent or ambiguous sentiment.
+254,bluesky,,,negative,not_about,
+256,bluesky,,,not_about,neutral,Review: context-dependent or ambiguous sentiment.
+259,youtube,,,negative,negative,Review: context-dependent or ambiguous sentiment.
+261,youtube,,,not_about,not_about,Review: context-dependent or ambiguous sentiment.
+263,youtube,,,not_about,negative,
+264,4chan,,,not_about,positive,
+266,bluesky,,,not_about,neutral,
+267,bluesky,,,positive,not_about,Review: context-dependent or ambiguous sentiment.
+268,4chan,,,negative,not_about,Review: context-dependent or ambiguous sentiment.
+269,4chan,,,positive,positive,
+270,youtube,,,not_about,negative,
+274,youtube,,,neutral,not_about,
+275,4chan,,,neutral,neutral,
+276,youtube,,,neutral,neutral,Review: context-dependent or ambiguous sentiment.
+277,4chan,,,not_about,negative,Review: context-dependent or ambiguous sentiment.
+278,youtube,,,negative,not_about,Review: context-dependent or ambiguous sentiment.
+283,4chan,,,not_about,positive,
+284,youtube,,,not_about,not_about,Review: context-dependent or ambiguous sentiment.
+285,bluesky,,,neutral,not_about,
+288,bluesky,,,neutral,neutral,Review: context-dependent or ambiguous sentiment.
+292,bluesky,,,positive,not_about,
+293,youtube,,,positive,not_about,
+294,bluesky,,,not_about,positive,
+295,youtube,,,negative,negative,Review: context-dependent or ambiguous sentiment.
+297,4chan,,,positive,not_about,
+300,bluesky,,,not_about,negative,
+305,4chan,,,not_about,positive,Review: context-dependent or ambiguous sentiment.

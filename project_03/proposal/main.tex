@@ -1,0 +1,219 @@
+% Project 3 proposal -- CS 415/515, Team 06
+% Build: make (or: latexmk -pdf main.tex)
+% Open items are marked \TODO{...} and print in red. Search for \TODO,
+% fill them in, and delete the marker before submitting.
+
+\documentclass[sigconf,nonacm]{acmart}
+
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\setlist{leftmargin=*,nosep,topsep=2pt}
+\emergencystretch=1.5em
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\begin{document}
+
+\title{Measuring Stance Toward OpenAI and Anthropic Across Bluesky,
+4chan, and YouTube: Project 3 Proposal}
+
+\author{Om Waikar}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}}
+\email{owaikar1@binghamton.edu}
+
+\author{Atharva Tupe}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}}
+\email{atupe2@binghamton.edu}
+
+\author{Samruddhi Navale}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}}
+\email{snavale2@binghamton.edu}
+
+\renewcommand{\shortauthors}{Waikar et al.}
+
+\begin{abstract}
+We propose to test whether people judge OpenAI and Anthropic differently on Bluesky, 4chan's /g/ board,
+and YouTube. In Project~2 we labeled 266,236 English posts for their stance toward each lab with a
+validated language model (Llama~3.3 70B), and net stance toward OpenAI was lower than toward Anthropic on
+Bluesky and 4chan. For Project~3 we pose three questions: whether stance differs by platform
+(chi-square test), whether it shifts around company news (permutation tests on volume spikes confirmed by news
+coverage), and whether the gap between the labs is the same everywhere (permutation test). The classifier
+stays unchanged and keeps labeling daily until 7~December. Because it agrees with people much less on
+posts that are about a lab, we hand-label 306 more of those posts and use them to correct the gap between
+the labs for the model's bias. We will also build a Streamlit tool on our VM with three analyses,
+including the classifier's stance distribution, and run a negative control on word-shuffled and
+entity-swapped posts to check that the gap comes from the data and not from the model.
+\end{abstract}
+
+\keywords{stance detection, hypothesis testing, permutation test,
+cross-platform discourse, Bluesky, 4chan, YouTube}
+
+\maketitle
+
+\section{Introduction}
+Whether people judge OpenAI and Anthropic the same way in different online
+communities is an open question, because platform design shapes what users see and how they
+engage~\cite{guess2023feed}. In Project~2 we labeled 266,236 English posts from Bluesky, 4chan's
+/g/ board, and YouTube, collected from 28~September to 10~November 2026, for their stance toward each
+lab. A language model did the labeling, and we checked it against two human annotators. Net stance
+(positive minus negative share) toward OpenAI was more negative than toward Anthropic on Bluesky
+($-$33 versus $-$8) and 4chan ($-$49 versus $-$23), and only slightly so on YouTube
+($-$47 versus $-$42). The classifier keeps labeling new posts daily until 7~December, so the data
+keep growing. This proposal turns those descriptive results into three tested
+questions and an interactive tool for exploring them.
+
+\section{Research Questions}\label{sec:rqs}
+We keep the three questions from Project~2 and give each a hypothesis, the data it uses, how we
+measure it, and the test that produces its $p$-value. Throughout, \emph{net stance} is the share of
+positive minus the share of negative posts among posts about a lab, and we count at most five posts per
+author (Bluesky, YouTube) or per thread (4chan) so that a few prolific users cannot drive a result.
+Each test is repeated on the 150 hand-labeled posts as a direction check, since the model leans
+positive toward Anthropic and 150 posts are too few for a test of their own; RQ3 also gets the bias
+correction described in Section~\ref{sec:classifier}.
+
+\paragraph{RQ1: Does stance differ by platform?}
+We expect the stance mix toward each lab to differ across Bluesky, 4chan, and YouTube, because
+Project~2 already shows different net stance on each. For each lab we take all labeled posts about it
+and build a table of stance (positive, negative, neutral) by platform. A chi-square test of
+independence on that table gives the $p$-value, and Cram\'er's $V$ gives the size of the difference;
+4chan posts enter with their Project~2 stratum weights, and we repeat the test on term-matched 4chan
+posts alone.
+
+\paragraph{RQ2: Does stance shift around company news?}
+We expect net stance to move after a major event, and to move differently on different platforms.
+We find events from the data first: a day is an event if its volume of posts about either lab is more
+than 3.5 robust $z$-scores (median and MAD) above the trailing 14-day median, and we fix this threshold
+before looking at any stance. Each spike must then be confirmed by a dated news source, or it is dropped.
+For each confirmed event and platform, the measure is net stance in the three days after minus the three
+days before. Because each window is three days long, two spikes at most six days apart would share a day, so
+we merge them into one event: its before window ends the day before the first spike and its after window
+starts the day after the last, and no post is counted in two windows. We fix this rule before looking at
+stance, and as a robustness check we repeat the analysis keeping only the larger spike of each merged group. A permutation test shuffles the before and after labels across the posts in that window
+10,000 times to see how often chance alone gives a shift as large; $p$-values across events are Holm-corrected,
+and a second permutation, over platform labels, tests whether the shift differs between platforms.
+
+\paragraph{RQ3: Is the OpenAI--Anthropic gap the same on every platform?}
+We expect the gap (net stance toward Anthropic minus toward OpenAI) to differ by platform, as Project~2
+suggests (about 25 points on Bluesky and 4chan, 5 on YouTube). The measure is that gap per platform. Its
+test is a permutation test: we shuffle platform labels among the posts about each lab 10,000 times and
+compare the observed spread of the three gaps (largest minus smallest) with the shuffled ones. For posts
+that are about both labs, a sign test per platform asks whether they favor one lab more often than the
+other.
+
+
+\section{Classifier}\label{sec:classifier}
+We reuse the Project~2 classifier unchanged: Llama~3.3 70B~\cite{grattafiori2024llama} through
+OpenRouter on one pinned provider (DeepInfra), temperature~0, 20 posts per request, prompt version
+\texttt{v1-fbe80d9b}. Because model, prompt, and provider are frozen, the Project~2 validation still holds
+and we do not re-validate the classifier as a whole. On 150 posts labeled by two annotators, the model agrees with each of them about as well
+as they agree with each other (Cohen's $\kappa$~\cite{cohen1960kappa} 0.54--0.69 versus 0.58--0.61), but
+only 0.19--0.40 among posts that are actually about a lab, and it is somewhat generous toward Anthropic. A
+cron job on our VM labels every finished day, currently about 5,400 posts per day against the 3,000 the
+handout requires, and will keep doing so until 7~December. Labeling 266,236 posts cost \$4.64, and recent
+days cost about \$0.09 each, so the rest of the run needs roughly \$2--3, far below our remaining OpenRouter
+credit.
+
+\paragraph{Checking the model on posts about a lab.}
+Agreement is lowest on exactly the posts all three questions use, and RQ3 compares the labs, so part of
+the gap could come from the model rather than from people. We therefore hand-label more of these posts and
+use them to measure and correct the bias. From the labeled data we draw 306 posts that the model marked as
+about a lab: 17 from each of the 18 cells defined by platform, lab, and the model's stance (positive,
+negative, neutral). Equal cells give the rare model-positive posts enough human checks, and we store each
+cell's real size so results can be weighted back to the real mix. We exclude posts that were already
+hand-labeled, prompt examples, and repeated texts, and draw at most one post per author or thread. Each of
+us labels about 143 posts without seeing the model's label, and 61 posts are labeled by all three, which
+gives agreement between people. The sample is drawn and labeling is in progress.
+
+For each lab, the labels give a table of the human label for each model label. We pass the model's counts on
+each platform through that table to get corrected stance shares and a corrected gap, resample the
+hand-labeled posts 10,000 times for an interval, and report the observed and corrected gaps side by side,
+along with how large a pro-Anthropic bias would have to be to erase the gap. If the corrected interval
+still excludes zero, the RQ3 conclusion stands; if not, we say the data cannot separate the gap from model
+bias. The sample cannot reveal posts the model wrongly called not-about, and we state that limit in the report.
+
+\section{Interactive Tool}\label{sec:tool}
+The tool is a Streamlit app that runs on our VM and reads the labeled data through the Project~2 loader.
+It reads a live copy that our VM rebuilds after every daily labeling run, up to the newest day on which
+every selected post has a label, and swaps in atomically so the app never reads a half-written file. Each
+tab shows ``Data through $\langle$date$\rangle$'', so the newest labeled days always appear. The report uses a
+separate frozen copy with a fixed last day, so its numbers can be reproduced exactly. The tool has three
+tabs, one per Project~2 analysis, and each recomputes when the user changes its controls.
+
+\paragraph{Stance by platform} (the classifier's output). The user picks the platform(s), the lab, and a date
+range; the tab shows the share of positive, negative, neutral, and not-about posts, with bootstrap
+intervals, and links each bar to example posts so a viewer can judge the labels directly. This is the
+analysis behind RQ1.
+
+\paragraph{Net stance over time.} The user picks the platform(s), the lab(s), the window length in days
+(1--14), and a date range; the tab draws net stance over a trailing window with a bootstrap band. Four
+parameters change at once, which meets the graduate requirement of at least two, and the view supports
+RQ2 and RQ3.
+
+\paragraph{Attention and volume.} The user picks the platform(s), the lab(s), a date range, and a
+linear or logarithmic axis; the tab shows daily post counts. Volume spikes found here are the event
+candidates for RQ2.
+
+\section{Negative Control}\label{sec:control}
+A stance gap between the labs could come from the data or from the method. To tell them apart we
+run the classifier on a synthetic corpus built from 1,500 real posts, sampled evenly across the three
+platforms, in two versions, giving 3,000 posts. In the \emph{word-shuffled} version the words of each post
+are put in random order, which keeps the vocabulary but destroys the meaning; a classifier that reads
+content should return mostly neutral or not-about labels, with net stance near zero for both labs. In the
+\emph{entity-swapped} version we exchange the lab names (OpenAI and Anthropic, ChatGPT and Claude,
+Sam Altman and Dario Amodei) and leave the rest of the post alone; if the model judges content, the gap
+between the labs should flip sign, and if it persists, the model is reacting to the names. Both
+versions use the same posts, model, prompt, and provider as the real run, so any difference comes from the
+text we changed. We compare the stance distributions with a chi-square test against the real posts. The
+run costs about \$0.05 at our current rate. It also gives a second estimate of the model's bias for RQ3: if
+the gap between the labs is real content~$c$ plus a name bias~$b$, the real posts show $c+b$ and the swapped
+posts show $-c+b$, so $b$ is half the sum of the two gaps. We report $b$ next to the hand-label correction.
+
+\section{Tools}\label{sec:tools}
+All code is Python, installed per user with \texttt{uv} on the VM. Table~\ref{tab:libs} lists every
+library the code will import; \texttt{pytest} and \texttt{ruff} are development tools only.
+
+\begin{table}[t]
+  \caption{Libraries and their purpose.}
+  \label{tab:libs}
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    Library & Purpose \\
+    \midrule
+    \texttt{requests} & Classifier calls to OpenRouter (the only hosted API) \\
+    \texttt{python-dotenv} & Load the API key from a private \texttt{.env} \\
+    \texttt{lingua-language-detector} & Detect English posts in the daily pipeline \\
+    \texttt{pandas} & Load labeled posts, filter, group, aggregate \\
+    \texttt{numpy} & Bootstrap intervals and permutation shuffles \\
+    \texttt{SciPy} & Chi-square test, sign test, Cram\'er's $V$ \\
+    \texttt{scikit-learn} & Cohen's $\kappa$ between annotators and the model \\
+    \texttt{Streamlit} & The interactive tool and its controls \\
+    \texttt{Plotly} & Interactive charts in the tool \\
+    \texttt{matplotlib} & Static figures for the report \\
+    Standard library & \texttt{json}, \texttt{csv}, \texttt{re}, \texttt{random} (seeded draws), \texttt{datetime} \\
+    \texttt{pytest}, \texttt{ruff} & Tests and linting (development only) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

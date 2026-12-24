@@ -1,0 +1,6 @@
+requests
+python-dotenv
+# analysis and plots (plot_bluesky.py, stats_bluesky.py)
+matplotlib
+scipy
+vaderSentiment

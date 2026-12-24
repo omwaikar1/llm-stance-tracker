@@ -1,0 +1,26 @@
+[project]
+name = "team06-p2"
+version = "0.1.0"
+description = "Project 2: clean, select, and stance-label OpenAI/Anthropic posts"
+requires-python = ">=3.11"
+dependencies = [
+    "lingua-language-detector",
+    "matplotlib>=3.11.2",
+    "numpy>=2.4.6",
+    "pandas>=3.1.1",
+    "python-dotenv",
+    "requests",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

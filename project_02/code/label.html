@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stance Labeller</title>
+<!--
+  Hand-labelling tool for the calibration and validation sheets (plan steps 2.6, 3.1).
+  Open this file in a browser (double-click), load a sheet from code/validation/,
+  label one post at a time, then "Save CSV". Runs offline; nothing is uploaded.
+  Work in progress is kept in this browser (localStorage) until you save.
+-->
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #dddcd7;
+    --accent: #2f5dd0; --accent-ink: #ffffff; --ctx: #f0efe9;
+    --pos: #1f7a4d; --neg: #b3261e; --neu: #6b6b70; --na: #8a6d1f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161618; --card: #202023; --ink: #ececef; --muted: #9a9aa2; --line: #333338;
+      --accent: #7a9cff; --accent-ink: #10131c; --ctx: #2a2a2e;
+      --pos: #5cc48d; --neg: #ff8a80; --neu: #a0a0a8; --na: #d9b95c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+           padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--card); }
+  header h1 { font-size: 17px; margin: 0; }
+  .muted { color: var(--muted); }
+  button, .filebtn { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+           border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button:hover, .filebtn:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  input[type=file] { display: none; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px;
+         max-width: 1180px; margin: 0 auto; padding: 16px; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: 13px; padding: 2px 10px; border-radius: 99px; border: 1px solid var(--line); }
+  .bar { height: 6px; background: var(--line); border-radius: 99px; margin: 10px 0 14px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+  .text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 19px; line-height: 1.55;
+          max-height: 46vh; overflow-y: auto; margin: 6px 0 12px; }
+  .ctx { background: var(--ctx); border-radius: 8px; padding: 8px 12px; margin-bottom: 14px;
+         overflow-wrap: anywhere; }
+  .ctx b { font-weight: 600; }
+  .row { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: center; margin: 8px 0; }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opts button { min-width: 96px; }
+  .opts button kbd { font-size: 11px; color: var(--muted); margin-left: 6px; }
+  .opts button.on { color: var(--accent-ink); border-color: transparent; }
+  .opts button.on kbd { color: inherit; opacity: .8; }
+  .on.positive { background: var(--pos); } .on.negative { background: var(--neg); }
+  .on.neutral { background: var(--neu); } .on.not_about { background: var(--na); }
+  .on.yes { background: var(--neg); } .on.no { background: var(--pos); }
+  textarea { width: 100%; font: inherit; background: var(--bg); color: var(--ink);
+             border: 1px solid var(--line); border-radius: 8px; padding: 8px; min-height: 52px; }
+  .nav { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  aside h2 { font-size: 15px; margin: 0 0 8px; }
+  aside ol, aside ul { padding-left: 20px; margin: 6px 0 12px; font-size: 14px; }
+  aside li { margin-bottom: 5px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .grid button { min-width: 34px; padding: 3px 0; font-size: 12px; border-radius: 6px; }
+  .grid button.done { background: var(--ctx); color: var(--muted); }
+  .grid button.cur { border-color: var(--accent); border-width: 2px; }
+  .empty { text-align: center; padding: 60px 16px; }
+  .hidden { display: none !important; }
+  .msg { font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Stance labeller <span class="muted" id="fname"></span></h1>
+  <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+    <span class="msg muted" id="status"></span>
+    <label class="filebtn">Open sheet…<input type="file" id="file" accept=".csv,text/csv"></label>
+    <button class="primary" id="save" disabled>Save CSV</button>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="card empty" id="empty">
+      <p><b>Open a sheet</b> from <code>project_02/code/validation/</code><br>
+         (e.g. <code>calibration_sheet.csv</code> or <code>validation_sheet_om.csv</code>).</p>
+      <p class="muted">You can also drop the CSV file onto this page.</p>
+    </div>
+
+    <div class="card hidden" id="work">
+      <div class="top">
+        <div><b id="pos"></b> <span class="badge" id="platform"></span></div>
+        <span class="muted" id="count"></span>
+      </div>
+      <div class="bar"><div id="fill"></div></div>
+      <div class="text" id="text"></div>
+      <div class="ctx" id="ctxbox"><b>Context</b> (link / video title): <span id="ctx"></span></div>
+
+      <div class="row"><b>OpenAI</b><div class="opts" id="openai"></div></div>
+      <div class="row"><b>Anthropic</b><div class="opts" id="anthropic"></div></div>
+      <div class="row"><b>Toxic</b><div class="opts" id="toxic"></div></div>
+      <div class="row"><b>Notes</b><textarea id="notes" placeholder="Rule used, or why this was hard (optional)"></textarea></div>
+
+      <div class="nav">
+        <button id="prev">← Back</button>
+        <button id="nextOpen">Next unlabelled</button>
+        <button class="primary" id="next">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="card">
+    <h2>Keys</h2>
+    <ul>
+      <li>OpenAI: <kbd>1</kbd> positive · <kbd>2</kbd> negative · <kbd>3</kbd> neutral · <kbd>4</kbd> not_about</li>
+      <li>Anthropic: <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> (same order)</li>
+      <li>Toxic: <kbd>Y</kbd> yes · <kbd>N</kbd> no</li>
+      <li><kbd>→</kbd> / <kbd>Enter</kbd> next · <kbd>←</kbd> back · <kbd>Esc</kbd> leave notes box</li>
+    </ul>
+    <h2>Labels (per lab)</h2>
+    <ul>
+      <li><b>positive</b>: author approves of the lab, its products, leaders or decisions</li>
+      <li><b>negative</b>: author disapproves of any of these</li>
+      <li><b>neutral</b>: about the lab, but no clear side, or both sides</li>
+      <li><b>not_about</b>: the post does not refer to the lab</li>
+    </ul>
+    <p class="muted" style="font-size:13px">OpenAI = OpenAI, ChatGPT, GPT, Sora, Sam Altman.
+       Anthropic = Anthropic, Claude, Dario Amodei.</p>
+    <h2>Rules</h2>
+    <ol>
+      <li>Label the <b>author's</b> stance. A shared headline with no opinion added is neutral.</li>
+      <li>Products and leaders count as the lab.</li>
+      <li>Sarcasm: label what they mean.</li>
+      <li>Comparisons get one label per lab ("Claude beats GPT" → Anthropic positive, OpenAI negative).</li>
+      <li>Just using a product, hashtag lists, spam → neutral.</li>
+      <li>Praise and criticism of the same lab → neutral.</li>
+      <li>Product name used as an insult → negative.</li>
+      <li>Criticism of AI in general → negative toward each named lab; complaint about other people → neutral.</li>
+      <li>not_about only if neither the post nor the context it responds to refers to the lab, or the name means something else (Claude Monet).</li>
+    </ol>
+    <p class="muted" style="font-size:13px"><b>Context counts</b> when the post responds to it:
+       praising an official OpenAI video → OpenAI positive; a link shared without comment → neutral;
+       "first" under a video → not_about.</p>
+    <p class="muted" style="font-size:13px">Toxic = rude, insulting, hateful or harassing toward anyone.</p>
+    <h2>Items</h2>
+    <div class="grid" id="grid"></div>
+  </aside>
+</main>
+
+<script id="csvlib">
+// RFC 4180 CSV: quoted fields may hold commas, quotes ("") and line breaks.
+function parseCSV(src) {
+  const rows = []; let row = [], field = "", i = 0, quoted = false;
+  if (src.charCodeAt(0) === 0xfeff) i = 1;  // byte-order mark
+  for (; i < src.length; i++) {
+    const c = src[i];
+    if (quoted) {
+      if (c === '"') { if (src[i + 1] === '"') { field += '"'; i++; } else quoted = false; }
+      else field += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && src[i + 1] === "\n") i++;
+      row.push(field); rows.push(row); row = []; field = "";
+    } else field += c;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+function toCSV(rows) {
+  const cell = v => /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  return rows.map(r => r.map(v => cell(String(v ?? ""))).join(",")).join("\r\n") + "\r\n";
+}
+</script>
+
+<script>
+const LABELS = ["positive", "negative", "neutral", "not_about"];
+const FIELDS = {
+  openai: { values: LABELS, keys: ["1", "2", "3", "4"] },
+  anthropic: { values: LABELS, keys: ["q", "w", "e", "r"] },
+  toxic: { values: ["yes", "no"], keys: ["y", "n"] },
+};
+const REQUIRED = ["item", "platform", "text", "context", "openai", "anthropic", "toxic", "notes"];
+const $ = id => document.getElementById(id);
+let header = [], items = [], cur = 0, fileName = "", storeKey = "";
+
+function store(save) {
+  try {
+    if (save) localStorage.setItem(storeKey, JSON.stringify(items.map(labelsOf)));
+    else return JSON.parse(localStorage.getItem(storeKey) || "null");
+  } catch (e) { return null; }
+}
+const labelsOf = r => ({ openai: r.openai, anthropic: r.anthropic, toxic: r.toxic, notes: r.notes });
+const done = r => r.openai && r.anthropic && r.toxic;
+
+function load(name, src) {
+  const rows = parseCSV(src).filter(r => r.length > 1 || r[0] !== "");
+  header = rows[0] || [];
+  const missing = REQUIRED.filter(c => !header.includes(c));
+  if (missing.length) { alert("Not a labelling sheet. Missing columns: " + missing.join(", ")); return; }
+  items = rows.slice(1).map(r => Object.fromEntries(header.map((h, j) => [h, r[j] ?? ""])));
+  for (const r of items) for (const [f, spec] of Object.entries(FIELDS))
+    if (r[f] && !spec.values.includes(r[f])) r[f] = "";  // drop typos from hand edits
+  fileName = name;
+  storeKey = "stance-labeller:" + name + ":" + items.length + ":" + (items[0]?.text || "").slice(0, 40);
+  const saved = store(false);
+  if (saved && saved.length === items.length &&
+      confirm("Resume your unsaved work on this sheet from this browser?"))
+    saved.forEach((s, j) => Object.assign(items[j], s));
+  $("fname").textContent = "· " + name;
+  $("empty").classList.add("hidden"); $("work").classList.remove("hidden");
+  $("save").disabled = false;
+  const first = items.findIndex(r => !done(r));
+  show(first === -1 ? 0 : first);
+}
+
+function buildOptions() {
+  for (const [f, spec] of Object.entries(FIELDS)) {
+    $(f).innerHTML = "";
+    spec.values.forEach((v, j) => {
+      const b = document.createElement("button");
+      b.className = v; b.dataset.v = v;
+      b.innerHTML = v + "<kbd>" + spec.keys[j].toUpperCase() + "</kbd>";
+      b.onclick = () => set(f, v);
+      $(f).appendChild(b);
+    });
+  }
+}
+
+function set(field, value) {
+  const r = items[cur];
+  r[field] = r[field] === value ? "" : value;  // click again to clear
+  store(true); render();
+}
+
+function show(i) {
+  if (!items.length) return;
+  cur = Math.max(0, Math.min(items.length - 1, i));
+  render();
+  $("text").scrollTop = 0;
+}
+
+function render() {
+  const r = items[cur];
+  $("pos").textContent = "Item " + r.item;
+  $("platform").textContent = r.platform;
+  $("text").textContent = r.text || "(no text: label from the context below)";
+  $("ctx").textContent = r.context;
+  $("ctxbox").classList.toggle("hidden", !r.context);
+  for (const f of Object.keys(FIELDS))
+    for (const b of $(f).children) b.classList.toggle("on", b.dataset.v === r[f]);
+  $("notes").value = r.notes;
+  const n = items.filter(done).length;
+  $("count").textContent = n + " / " + items.length + " labelled";
+  $("fill").style.width = (100 * n / items.length) + "%";
+  $("grid").innerHTML = "";
+  items.forEach((x, j) => {
+    const b = document.createElement("button");
+    b.textContent = x.item;
+    b.className = (done(x) ? "done " : "") + (j === cur ? "cur" : "");
+    b.title = done(x) ? "labelled" : "not labelled yet";
+    b.onclick = () => show(j);
+    $("grid").appendChild(b);
+  });
+}
+
+function nextOpen() {
+  for (let k = 1; k <= items.length; k++) {
+    const j = (cur + k) % items.length;
+    if (!done(items[j])) return show(j);
+  }
+  status("All items are labelled. Save the CSV.");
+}
+
+function status(text) { $("status").textContent = text; }
+
+async function save() {
+  const left = items.filter(r => !done(r)).length;
+  if (left && !confirm(left + " item(s) are not fully labelled. Save anyway?")) return;
+  const csv = toCSV([header, ...items.map(r => header.map(h => r[h]))]);
+  try {
+    if (window.showSaveFilePicker) {
+      const handle = await showSaveFilePicker({ suggestedName: fileName,
+        types: [{ description: "CSV", accept: { "text/csv": [".csv"] } }] });
+      const w = await handle.createWritable(); await w.write(csv); await w.close();
+      return status("Saved " + handle.name);
+    }
+  } catch (e) { if (e.name === "AbortError") return; }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = fileName; a.click();
+  status("Downloaded " + fileName + ": move it into code/validation/");
+}
+
+function openFile(file) {
+  if (!file) return;
+  file.text().then(src => load(file.name, src));
+}
+
+$("file").onchange = e => openFile(e.target.files[0]);
+document.addEventListener("dragover", e => e.preventDefault());
+document.addEventListener("drop", e => { e.preventDefault(); openFile(e.dataTransfer.files[0]); });
+$("save").onclick = save;
+$("prev").onclick = () => show(cur - 1);
+$("next").onclick = () => show(cur + 1);
+$("nextOpen").onclick = nextOpen;
+$("notes").oninput = e => { items[cur].notes = e.target.value; store(true); };
+
+document.addEventListener("keydown", e => {
+  if (!items.length || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target === $("notes")) { if (e.key === "Escape") $("notes").blur(); return; }
+  const k = e.key.toLowerCase();
+  for (const [f, spec] of Object.entries(FIELDS)) {
+    const j = spec.keys.indexOf(k);
+    if (j !== -1) { e.preventDefault(); return set(f, spec.values[j]); }
+  }
+  if (k === "arrowright" || k === "enter") { e.preventDefault(); show(cur + 1); }
+  else if (k === "arrowleft") { e.preventDefault(); show(cur - 1); }
+});
+window.addEventListener("beforeunload", e => { if (items.length) e.preventDefault(); });
+
+buildOptions();
+</script>
+</body>
+</html>

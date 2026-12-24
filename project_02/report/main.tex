@@ -1,0 +1,489 @@
+% Project 2 report -- CS 415/515, Team 06
+% Build: make   (or: latexmk -pdf main.tex)
+% Skeleton. Each section has an owner. Open items print in red via \TODO{...};
+% search for \TODO, fill in, and delete the marker before submitting.
+% Every table/figure has a label (tab:t1..t3, fig:f1..f7); \missingfig draws a box
+% until the PNG is in figures/. Replace it with \includegraphics{figures/Fx_name}.
+
+\documentclass[sigconf,nonacm]{acmart}
+
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\setlist{leftmargin=*,nosep,topsep=2pt}
+\emergencystretch=1.5em
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\missingfig}[1]{\fbox{\parbox{0.9\columnwidth}{\centering\TODO{#1}}}}
+% Include a figure if its PNG is in figures/, else show the red placeholder box.
+\newcommand{\figorbox}[2]{\IfFileExists{#1.png}{\includegraphics[width=\linewidth]{#1}}{\missingfig{#2}}}
+\newcommand{\figorboxwide}[2]{\IfFileExists{#1.png}{\includegraphics[width=\textwidth]{#1}}{\missingfig{#2}}}
+
+\begin{document}
+
+\title{Stance Toward OpenAI and Anthropic on Bluesky, 4chan, and YouTube:
+Project 2 Report}
+
+\author{Om Waikar}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}}
+\email{owaikar1@binghamton.edu}
+
+\author{Atharva Tupe}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}}
+\email{atupe2@binghamton.edu}
+
+\author{Samruddhi Navale}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}}
+\email{snavale2@binghamton.edu}
+
+\renewcommand{\shortauthors}{Waikar et al.}
+
+\begin{abstract}
+We measure how people judge OpenAI and Anthropic on Bluesky, 4chan's /g/ board, and YouTube,
+using 266,236 English posts collected from 28~September to 10~November 2026. A language model
+(Llama~3.3 70B, nine written rules) labels each post's stance toward each lab as positive,
+negative, neutral, or not about it, at a total cost of \$4.64. On 150 posts that two annotators
+labeled independently, the model agrees with each annotator about as well as they agree with
+each other (Cohen's $\kappa$ 0.54--0.69 versus 0.58--0.61), but agreement falls to 0.19--0.40
+among posts that are actually about a lab, and the model leans positive toward Anthropic. Net
+stance (positive minus negative share) toward OpenAI is more negative than toward Anthropic on
+Bluesky ($-$33 versus $-$8) and 4chan ($-$49 versus $-$23), and slightly so on YouTube
+($-$47 versus $-$42), where the gap is not stable from day to day. The platforms also differ in volume and in how concentrated activity is.
+We end with three research questions for Project~3.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+How people judge AI labs is increasingly visible in online discussion. Model releases shape how
+users perceive conversational AI systems~\cite{rahimzadeh2026expectation}, and platform design
+shapes what people see and how they engage~\cite{guess2023feed}. Whether OpenAI and Anthropic are
+judged the same way across online communities is therefore an open question.
+
+In Project~1 we built collectors for Bluesky, 4chan's /g/ board, and YouTube, which have run
+since September. A first pass with VADER~\cite{hutto2014vader} suggested that Bluesky favors
+Anthropic while 4chan shows no clear gap. A sentiment lexicon, however, cannot tell which lab
+a post is about, misreads sarcasm, and was never validated. This report replaces it with a
+stance classifier that we validate by hand. Specifically, we:
+\begin{itemize}
+  \item describe the three datasets and how they differ (Section~\ref{sec:data});
+  \item label every English post's stance toward OpenAI and toward Anthropic with a language
+    model, and measure how well it agrees with two human annotators
+    (Section~\ref{sec:classifier});
+  \item measure stance across platforms and over time (Section~\ref{sec:results}), and pose
+    research questions for Project~3 (Section~\ref{sec:rqs}).
+\end{itemize}
+In total we labeled 266,236 posts from 28~September to 10~November 2026.
+
+\section{Related Work}\label{sec:related}
+Earlier work on public opinion about AI analyzes social media sentiment toward AI in general
+and validates its model against hand labels~\cite{appiah2025ai}. Closer to our question,
+Rahimzadeh et al.\ follow how model releases shape Reddit perceptions of conversational AI
+systems~\cite{rahimzadeh2026expectation}; we ask the same kind of question for two labs on three
+other platforms. Lexicon tools such as VADER~\cite{hutto2014vader} score the tone of a text but not
+whom it is aimed at, which is why we define a stance task instead. Language models can match or beat
+crowd workers on annotation tasks, including stance detection~\cite{gilardi2023chatgpt}, but their
+labels still need checking against human ones, which we do with Cohen's
+$\kappa$~\cite{cohen1960kappa}. Because platform design changes what users see and
+how they engage~\cite{guess2023feed}, we compare platforms rather than pool them. Our data come from the
+public interfaces of Bluesky~\cite{bluesky2026ratelimits}, 4chan~\cite{fourchan2026api}, and
+YouTube~\cite{google2026youtubeapi}; YouTube data have also been used for cross-national comparison of
+platform-curated trends~\cite{goncalves2026youtube}.
+
+\section{Data}\label{sec:data}
+We analyze posts collected from three online platforms:
+Bluesky, 4chan, and YouTube. The frozen dataset covers
+September 28 through November 10, 2026, with collection
+days defined in UTC. Collection and selection were organized
+around six terms: OpenAI, Anthropic, ChatGPT, Claude,
+Sam Altman, and Dario Amodei. Term matching uses
+case-insensitive word boundaries to reduce partial-word
+matches.
+
+Posts were cleaned and language-filtered using the
+Lingua language detector. English-language records
+were eligible for downstream classification. The selection
+process retained English posts from Bluesky and YouTube.
+For 4chan, it retained term-matching posts together with
+a daily random sample of approximately 1,000 additional
+posts, allowing the analysis to include discussion outside
+the explicit search terms. Sampling weights accompany
+4chan records to account for the unequal selection rates.
+Across the 44 days from September 28 through November 10,
+19.5\% of eligible English 4chan posts were classified per
+day on average; the daily fractions are reported in
+\texttt{report/classified\_per\_day.csv}.
+
+The frozen snapshot contains 266,236 labeled records:
+194,640 from Bluesky, 54,339 from 4chan, and 17,257
+from YouTube. These represent selected records rather
+than the complete volume of collected material.
+The corresponding cleaned datasets contain 276,545
+Bluesky posts, 351,616 4chan posts, and 21,104 YouTube
+posts. Table~\ref{tab:t1} summarizes the cleaned and the labeled datasets.
+All analyses use the shared frozen snapshot through
+\texttt{load\_labelled()}, ensuring consistent data
+and classification outputs across figures.
+
+\begin{table*}[t]
+\centering
+\caption{Summary of the frozen dataset by platform, September 28--November 10, 2026
+(44 UTC collection days). Cleaned posts are all posts left after cleaning and removing
+duplicates; English (\%) is their share that the language detector marks English. Labeled posts
+are the ones the model classified: all English posts on Bluesky and YouTube, and on 4chan the
+term-matching English posts plus a random sample. Per-day figures divide by 44. Term match (\%) is
+the weighted share of labeled posts that contain one of the six terms.}
+\label{tab:t1}
+\input{t1_table}
+\end{table*}
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figures/F1_posts_per_day}
+\caption{Posts stored per collection day (UTC, log scale) for each platform, all languages,
+from September 24 through November 10, 2026. The September 24 point is 4chan's archive of earlier
+posts and predates the regular September 28--November 10 snapshot window.}
+\label{fig:f1}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/F2_term_frequency}
+\caption{Weighted share of term-matching labeled posts associated
+with each search term, by platform. Posts mentioning multiple
+terms contribute to multiple categories.}
+\label{fig:f2}
+\end{figure}
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figures/F6_activity_concentration}
+\caption{Cumulative share of posts written by the most active accounts (Bluesky, YouTube)
+or in the most active threads (4chan). 4chan /g/ is anonymous, so its unit is the thread; YouTube
+accounts are display names, which are not unique.}
+\label{fig:f6}
+\end{figure}
+
+\section{Methodology}\label{sec:methodology}
+
+All dataset summaries and analyses use the frozen snapshot
+built on November 11, 2026, accessed through the shared
+\texttt{load\_labelled()} function. This ensures that
+tables and figures are derived from the same selected
+posts, classifier outputs, and collection-day definitions.
+The snapshot contains 266,236 labeled posts from
+September 28 through November 10, 2026.
+
+Table~\ref{tab:t1} reports cleaned and labeled post counts,
+posts per day, English-language shares of the cleaned posts,
+and term-matching shares of the labeled posts.
+Figure~\ref{fig:f2} reports the frequency of six
+case-insensitive, word-boundary search terms among
+term-matching posts on each platform. Posts mentioning
+multiple terms may contribute to multiple categories.
+
+For Figure~\ref{fig:f5}, a post is counted as discussing
+a lab when its corresponding classifier output is
+\texttt{positive}, \texttt{negative}, or \texttt{neutral}.
+We aggregate these records by UTC collection day and
+platform, displaying daily attention on a logarithmic
+vertical scale. Days with zero attention are omitted
+from the logarithmic lines.
+
+Figure~\ref{fig:f7} measures the proportion of posts
+matching each search term that the classifier labels
+\texttt{not\_about} for its associated lab. OpenAI,
+ChatGPT, and Sam Altman are mapped to OpenAI;
+Anthropic, Claude, and Dario Amodei are mapped to
+Anthropic. These values describe classifier-assigned
+off-topic rates, not independently verified
+false-positive rates.
+
+All proportional analyses use the snapshot's sampling
+weights. Bluesky and YouTube records have unit weights;
+4chan records use weights reflecting the different
+selection probabilities of term-matching and randomly
+sampled posts. Consequently, weighted proportions
+should not be interpreted as raw sample percentages.
+
+
+\section{Classifier and Validation}\label{sec:classifier}
+
+\subsection{Task, rules, and model}
+Each English post gets two labels, one for \emph{OpenAI} (including ChatGPT and Sam Altman)
+and one for \emph{Anthropic} (including Claude and Dario Amodei): \textbf{positive},
+\textbf{negative}, \textbf{neutral} (no clear side, or both sides), or \textbf{not about}.
+Nine written rules govern the hard cases. The main ones: label the author's own stance (a
+shared headline without the author's evaluation is neutral); products and leaders count as
+the lab; sarcasm is read by its intended meaning; a comparison gets one label per lab; and
+\emph{not about} is used only when neither the post nor the context it responds to refers
+to the lab. The context is the link-card title on Bluesky and the video title on YouTube,
+and annotators saw the same context as the model.
+
+We chose the model in a pilot on 40 calibration posts that Om and Atharva labeled together.
+Four open-weight candidates labeled them in batches of 20 with the same prompt, and we kept
+the one with the highest mean Cohen's $\kappa$~\cite{cohen1960kappa} over the two labs:
+Llama~3.3 70B, an instruction-tuned model in the Llama~3 family~\cite{grattafiori2024llama} (0.741), Gemma~4 31B (0.718), DeepSeek V4.1 Flash
+(0.704), and Mistral Small (0.676). The frozen setup is Llama~3.3 70B on one pinned provider
+(DeepInfra, no fallback, since providers may serve the same model differently~\cite{openrouter2026routing}),
+temperature~0, reasoning off, 20 posts per request, and prompt version \texttt{v1-fbe80d9b}.
+Every label is stored with the model, provider, prompt version, token counts, and time.
+Only posts that the Lingua detector~\cite{stahl2026lingua} marks as English are classified.
+
+A cron job runs every three hours, and labels each finished UTC day automatically; earlier
+days were labeled once as a backlog. By 10~November it had labeled 266,236 posts (194,640
+Bluesky, 54,339 4chan, 17,257 YouTube) for \$4.64, which is \$0.0174 per 1,000 posts against
+the \$0.030 we planned for, with no reasoning tokens used. OpenRouter lists Llama~3.3 70B at \$0.10 and \$0.32 per million input and output tokens~\cite{openrouter2026llama}, which is about \$0.017 per 1,000 posts at our request sizes.
+
+\subsection{Validation design}
+We hand-labeled 150 English posts drawn with a fixed seed from the posts the classifier
+labels (28~September--30~October), excluding the prompt examples and the calibration posts:
+50 Bluesky, 50 YouTube, and 50 4chan, of which 25 come from the term-matched stratum and 25
+from the random stratum. Weighting the two 4chan strata by their share of 4chan posts
+restores their real proportions, since a random English 4chan post is about either lab
+only about 3\% of the time. Om and Atharva labeled all 150 independently and blind to the
+model, and the frozen model labeled the same 150 in batches of 20. They then went through
+the 61 posts on which they differed and agreed on a label for each; we report both the
+independent labels and the agreed ones. Annotators also marked each post toxic or not (their
+$\kappa$ is 0.46); this was a fallback in case we had to drop the stance track.
+
+\subsection{Agreement}
+Table~\ref{tab:t3} gives percent agreement and Cohen's $\kappa$ for every pair of raters.
+Two annotators agree with each other about as well as the model agrees with either of them.
+On all 150 posts, $\kappa$ between Om and Atharva is 0.58 for OpenAI and 0.61 for Anthropic;
+between the model and Om it is 0.60 and 0.69, between the model and Atharva 0.54 and 0.56,
+and between the model and the agreed labels 0.56 and 0.61 (77\% and 75\% agreement). Om and
+Atharva differed on 61 of 150 posts (41\%), so the task itself is not sharply defined, and the
+model's errors should be read against that.
+
+Overall agreement is flattering, because \emph{not about} is both the most common and the
+easiest label. Among posts that at least one rater labeled as about the lab, $\kappa$ falls to
+0.19--0.40 for every pair, including the two humans. By platform, Bluesky agrees best
+(model vs.\ agreed $\kappa$ 0.70 for OpenAI, 0.57 for Anthropic) and YouTube worst (0.42 and
+0.51). The 4chan rows are weighted; in the random stratum alone almost every post is \emph{not about}
+either lab, so $\kappa$ there is about zero for the human pairs (\texttt{t3\_agreement.csv}) and
+should not be read alone.
+
+Before relying on stance results for firm conclusions, we will tighten the labeling rules with
+operational definitions and examples for contextual references, implicit criticism and sarcasm,
+plain product use, and comparisons between labs. The annotators will independently label a fresh,
+stratified calibration set, review disagreements, and revise the rules before a second blind
+calibration round. We will report agreement on the revised rules and revalidate the classifier
+before treating stance estimates as confirmatory.
+
+Against the agreed labels the model makes 72 label errors on 63 posts. For Anthropic it is
+more positive than the agreed label 14 times and more negative 5 times; for OpenAI the errors
+are balanced (8 and 8). The model is therefore slightly generous toward Anthropic, and
+Section~\ref{sec:results} should be read with that in mind.
+
+\begin{table*}[t]
+\caption{Agreement on the 150 validation posts, as percent agreement / Cohen's $\kappa$.
+``Agreed'' is the label Om and Atharva settled on after going through their disagreements.
+``About the lab'' keeps posts that at least one of the two raters did not label \emph{not
+about}. 4chan rows are weighted by stratum share; the other rows are unweighted. Source:
+\texttt{code/agreement.py}, \texttt{code/analysis/t3\_table.py}.}
+\label{tab:t3}
+\small
+\input{t3_table}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Counts of agreed hand labels by frozen-model label on the 150 validation posts,
+shown separately for each lab. Rows are agreed hand labels and columns are model labels;
+the diagonal gives exact matches.}
+\label{tab:t3counts}
+\centering
+\small
+\input{t3_counts_table}
+\end{table*}
+
+Table~\ref{tab:t3counts} shows that exact matches are concentrated in the \emph{not about}
+category (89 OpenAI posts and 72 Anthropic posts). The disagreements also include stance
+confusions: for OpenAI, 4 hand-labeled positive posts are labeled neutral by the model, while
+6 hand-labeled negative posts are labeled \emph{not about}; for Anthropic, 8 hand-labeled
+negative posts are labeled neutral. This count view complements the agreement coefficients in
+Table~\ref{tab:t3}.
+
+\subsection{What the model gets wrong}
+We read every post where the model differs from at least one human (102 item-lab rows) and
+looked closest at the 26 posts where both humans agree and the model differs. Four patterns
+account for most of them.
+\begin{itemize}
+  \item \textbf{Context is applied unevenly.} A YouTube comment under an OpenAI product video
+    that says the company never answered a single bug report is read as \emph{not about}, and
+    the reverse also happens: a comment that ignores a lab-titled video (``privacy of people is
+    gone'') inherits a stance from the title.
+  \item \textbf{Implicit criticism is read as neutral.} Dry or sarcastic remarks and shared
+    links with a dismissive framing are labeled neutral, mostly for Anthropic.
+  \item \textbf{Plain use is read as approval.} ``Threw an image at Claude and it produced a
+    PDF'' is labeled positive; rule~5 says to call it neutral.
+  \item \textbf{4chan idiom and comparisons.} A sarcastic jab at a lab's revenue is read as
+    praise, and ``Anthropic is better and the switching cost is low'' loses the
+    OpenAI-negative side that rule~4 requires.
+\end{itemize}
+
+\section{Results}\label{sec:results}
+
+\begin{table*}[t]
+\caption{Stance toward each lab by platform. ``About'' is the share of labeled posts that are not
+\emph{not about} the lab; the three stance shares are among posts about the lab. Net stance is
+positive minus negative share, with a 95\% bootstrap interval (posts resampled within stratum).
+4chan rows marked ``weighted'' weight each stratum by its share of English 4chan posts.}
+\label{tab:t2}
+\centering
+\IfFileExists{t2_table.tex}{\input{t2_table}}{\TODO{T2: run analysis/atharva\_t2\_f3\_f4.py}}
+\end{table*}
+
+\begin{figure}[t]
+\figorbox{figures/F3_stance_by_platform}{F3 stance by platform}
+\caption{Share of posts that are about each lab, split into positive, neutral, and negative,
+by platform. 4chan is weighted by stratum share.}
+\label{fig:f3}
+\end{figure}
+
+\begin{figure*}[t]
+\figorboxwide{figures/F4_net_stance_over_time}{F4 net stance over time}
+\caption{Net stance (positive minus negative share among posts about the lab) over a trailing 7-day
+window, with a 95\% bootstrap band. Windows with fewer than 20 posts about a lab are left blank.
+Dashed lines mark days when Bluesky volume was far above its usual level (listed in the text);
+Figure~\ref{fig:f5} shows the number of posts behind each point.}
+\label{fig:f4}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/F5_lab_attention}
+\caption{Daily weighted attention to OpenAI and Anthropic,
+September 28--November 10, 2026 (UTC).
+Posts classified as positive, negative, or neutral count
+as discussing the corresponding lab. The vertical axis
+is logarithmic; zero-count days are not plotted.}
+\label{fig:f5}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/F7_keyword_precision}
+\caption{Weighted percentage of keyword-matched posts
+classified as not about the corresponding lab, by term
+and platform. The vertical axis ranges from 0\% to 7\%;
+the largest observed value is 6.1\% for Claude on Bluesky.
+These are classifier-assigned off-topic rates, not
+independently verified false-positive rates.}
+\label{fig:f7}
+\end{figure}
+
+\subsection{Collection volume and concentration}
+Figure~\ref{fig:f1} shows that the three platforms differ in volume by more than an order of
+magnitude: a day stores on average 6,285 posts on Bluesky, 7,991 on 4chan, and
+480 comments on YouTube (all 44 days, Table~\ref{tab:t1}). 4chan stores many posts because the collector saves every
+archived /g/ thread, so most are not about either lab, which is why we classify a stratified sample
+of it. Activity is concentrated on every platform (Figure~\ref{fig:f6}). On Bluesky the 1\% most
+active of 70,340 accounts write 34.9\% of the posts and the ten most active write 7.5\%. In 4chan
+the 10\% most active of 6,265 threads hold 60.3\% of the posts, and the 1\% most active hold
+9.5\%. YouTube is the least concentrated: among 18,599 commenters the top 1\% write 4.6\% of
+the comments and the top 10\% write 20.7\%. A shift in stance on Bluesky could therefore reflect
+who is posting, not only what people think, which is why the comparisons below are read together
+with the volume figures.
+
+\subsection{Stance toward each lab}
+Table~\ref{tab:t2} and Figure~\ref{fig:f3} give the stance distribution. How much of each platform
+talks about a lab differs sharply: on Bluesky about half of the labeled posts concern OpenAI (47.1\%)
+or Anthropic (51.6\%), on YouTube 52.6\% concern OpenAI but only 26.5\% Anthropic, and on 4chan
+(weighted by stratum) only 7.0\% and 4.1\%. Among posts about a lab, the largest group is neutral on
+Bluesky for both labs, while negative posts outnumber positive ones everywhere. Net stance (positive
+minus negative share) is below zero for both labs on every platform, and the gap between the labs is
+clear on two of them.
+\begin{itemize}
+  \item \textbf{Bluesky:} net stance $-$32.6 toward OpenAI and $-$8.0 toward Anthropic; the intervals
+    do not overlap.
+  \item \textbf{4chan (weighted):} $-$49.2 toward OpenAI and $-$23.1 toward Anthropic. Term-matched posts
+    are far less negative toward Anthropic ($-$1.1) than random-sample posts ($-$66.6), but the latter rest
+    on 616 posts.
+  \item \textbf{YouTube:} $-$47.0 and $-$41.5, a gap of 5.5 points with intervals that just separate.
+\end{itemize}
+The model leans positive toward Anthropic (Section~\ref{sec:classifier}), so part of each gap may come
+from the classifier and the differences should be read as upper bounds on the true ones.
+
+Figure~\ref{fig:f4} follows net stance over a trailing seven-day window, with a 95\% bootstrap band,
+from 4~October (the first full window) to 10~November. On Bluesky both lines rise over the period, from
+$-$36.9 to $-$22.1 for OpenAI and from $-$23.2 to $-$3.9 for Anthropic, and Anthropic stays above OpenAI on
+every one of the 38 days, by 12 to 36 points. The 4chan gap is just as stable (18 to 35 points on all 38
+days) but the lines barely move. YouTube is noisier, with a seven-day window holding as few as 194 posts
+about Anthropic, and the gap changes sign: Anthropic is less negative on only 22 of 38 days, with a mean
+gap of 2.4 points. The single volume spike we mark, 6~October (10,921 labeled Bluesky posts), is followed
+by OpenAI's lowest Bluesky net stance ($-$39.6 on 7~October); we do not tie it to a specific event here, which is
+the subject of RQ2.
+
+\subsection{Keywords and attention}
+Figure~\ref{fig:f2} shows differences in keyword
+frequency across platforms. Among term-matching posts,
+Claude accounts for 60.00\% of weighted 4chan matches,
+whereas Sam Altman accounts for 31.63\% of YouTube
+matches. Because posts can mention multiple terms,
+these percentages do not sum to 100\%.
+
+Figure~\ref{fig:f5} presents daily attention to
+both labs across the three platforms. Figure~\ref{fig:f7}
+shows that most keyword matches were classified as
+relevant to their associated lab. The highest observed
+off-topic rate was for Claude on Bluesky (6.10\%).
+These figures reflect model-assigned labels rather
+than independently verified keyword precision.
+
+\section{Research Questions for Project 3}\label{sec:rqs}
+Our Project~1 questions used lexicon sentiment; we restate them in terms of stance, which the
+classifier now measures directly and which we validated in Section~\ref{sec:classifier}.
+\begin{enumerate}[label=\textbf{RQ\arabic*}]
+  \item \textbf{Does stance toward each lab differ by platform?} We would compare the shares of
+    positive and negative posts about each lab across Bluesky, 4chan, and YouTube, using the labeled
+    snapshot (Table~\ref{tab:t2}, Figure~\ref{fig:f3}) with bootstrap intervals and a cap on posts per author or thread.
+  \item \textbf{Does stance shift around company news, and do platforms react differently?} We would
+    compare net stance in the days before and after events chosen from news coverage and the volume
+    spikes in Figure~\ref{fig:f1}, with the labeled posts and daily counts behind Figures~\ref{fig:f4} and~\ref{fig:f5}.
+  \item \textbf{Is the gap between OpenAI and Anthropic the same on every platform?} We would compare
+    the difference in net stance between the two labs across platforms, and look at which lab posts
+    that mention both tend to favor.
+\end{enumerate}
+Because the classifier is slightly more positive than humans toward Anthropic
+(Section~\ref{sec:classifier}), each comparison would also be repeated on the hand-agreed labels
+where they exist.
+
+\section{Limitations}\label{sec:limits}
+We label only English posts (about 70\% of Bluesky, 87\% of 4chan), so stance in other languages
+is not measured. One model and one prompt produced all labels, and stance toward a lab is
+itself contested: two careful annotators differed on 41\% of the validation posts, so
+agreement with ``the'' correct label has a ceiling well below 1. The validation sample has 150
+posts, 50 per platform; rare labels, such as positive stance toward OpenAI, appear only a
+handful of times, so per-label rates are imprecise. In the 4chan random stratum almost every
+post is \emph{not about} either lab, which makes $\kappa$ there uninformative; the stance results for that stratum (2,601 posts about OpenAI
+and 616 about Anthropic among 44,000 labeled) rest on only a handful of hand-labeled examples. The model leans
+positive toward Anthropic, and results about Anthropic's net stance may be slightly inflated.
+Finally, results cover 28~September to 10~November 2026 only, and 4chan and YouTube depend on
+teammates' collectors, which could have missed posts during downtime.
+
+\section{Conclusion}\label{sec:conclusion}
+We built a daily pipeline that labels English Bluesky, 4chan, and YouTube posts for stance toward OpenAI
+and toward Anthropic, and labeled 266,236 posts between 28~September and 10~November 2026. Against 150
+hand-labeled posts the model agrees about as well as our two annotators agree with each other
+($\kappa$ 0.54--0.69), but agreement is much lower among posts that are actually about a lab, and the
+model leans slightly positive toward Anthropic. The next step is to answer the three research questions
+above with the validated labels and bootstrap intervals, treating that bias as part of the uncertainty.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

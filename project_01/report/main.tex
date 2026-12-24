@@ -1,0 +1,519 @@
+% Project 1 report -- CS 415/515, Team 06
+% Build: make (or: latexmk -pdf main.tex)
+
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlist{leftmargin=*,nosep,topsep=2pt}
+\emergencystretch=1.5em
+
+\begin{document}
+
+\title{Tracking Cross-Platform Sentiment Toward OpenAI and Anthropic:
+Data Collection System Report}
+
+\author{Om Waikar}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}}
+\email{owaikar1@binghamton.edu}
+
+\author{Atharva Tupe}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}}
+\email{atupe2@binghamton.edu}
+
+\author{Samruddhi Navale}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}}
+\email{snavale2@binghamton.edu}
+
+\renewcommand{\shortauthors}{Waikar et al.}
+
+\begin{abstract}
+We built a continuously operating system that collects public discourse
+about OpenAI and Anthropic from Bluesky, 4chan's /g/ board, and YouTube.
+Three independent, cron-driven Python collectors run on a shared VM,
+store raw API responses in daily JSONL files, and deduplicate records
+with persistent seen-sets.
+By 6~October 2026, Bluesky had collected 45,090 unique posts
+(130~MB), while 4chan had saved 3,388 threads containing 184,918
+posts (71~MB), including 5,093 keyword-relevant posts.
+YouTube had saved metadata for 1,608 videos and 4,356 top-level
+comments, occupying 11.06~MB.
+We describe the implementation, changes since the proposal,
+collection challenges, and preliminary exploration.
+Measured rates project approximately 1.0--1.4~GB of Bluesky data,
+0.26~GB of 4chan data, and 86.5~MB of YouTube data by early December,
+subject to changes in activity and sampling.
+\end{abstract}
+
+\keywords{social media data collection, sentiment analysis,
+cross-platform discourse, Bluesky, 4chan, YouTube}
+
+\maketitle
+
+\section{Introduction}
+
+Platform design shapes how users see and react to
+information~\cite{guess2023feed}, and news about AI labs can trigger
+fast, measurable reactions. For example, OpenAI's Pentagon deal
+was followed by a 295\% day-over-day spike in U.S.\ ChatGPT
+uninstalls and a boycott campaign~\cite{perez2026uninstalls,rasmus2026boycott}.
+Model releases also shape Reddit perceptions of OpenAI and
+Anthropic differently~\cite{rahimzadeh2026expectation}.
+Our project asks whether sentiment toward the labs differs by
+platform (RQ1), whether it shifts around company developments
+and whether those shifts differ by platform (RQ2), and whether
+the OpenAI-versus-Anthropic gap is consistent across platforms
+(RQ3). This report covers the collection system that will
+support those analyses.
+
+\section{System Overview}
+
+All three collectors run on the team's \textbf{shared Ubuntu~24.04 VM}.
+Each member schedules short Python passes from their own account:
+Bluesky every 5~minutes, 4chan every 10~minutes, and YouTube hourly,
+with additional YouTube keyword searches twice daily.
+Persistent state supports resumption after restarts, although
+outages and bounded API history can still create collection gaps.
+
+Each pass follows the same sequence:
+\begin{enumerate}
+  \item cron invokes \path{run_<source>.sh}, which acquires a
+    non-blocking \texttt{flock} to prevent overlapping runs;
+  \item \path{collect_<source>.py} queries the platform API;
+  \item new records are appended to daily
+    \path{<prefix>_YYYY-MM-DD.jsonl} files using UTC dates,
+    then flushed and \texttt{fsync}ed;
+  \item saved IDs are added to persistent seen-sets;
+  \item the pass logs a summary and exits.
+\end{enumerate}
+
+Because saving precedes marking an ID as seen, a crash can
+cause a duplicate but \textbf{never a lost record}. Shared
+helpers live in \texttt{common.py}; data and logs stay outside
+Git in \path{~/collector_data/} and \path{~/collector_logs/}.
+Credentials come from private \texttt{.env} files via
+\texttt{python-dotenv}, HTTP calls use \texttt{requests},
+dependencies are installed per user with \texttt{uv}, and
+no crawling framework is used.
+
+\subsection{Keywords and relevance}
+
+Our analysis vocabulary contains six terms: ``OpenAI,''
+``Anthropic,'' ``ChatGPT,'' ``Claude,'' ``Sam Altman,'' and
+``Dario Amodei.'' The analysis rule uses case-insensitive
+word-boundary matches, so ``philanthropic'' does not count as
+``Anthropic.'' Raw responses are retained so the rule can be
+refined later.
+
+Bluesky uses these terms for search and relevance tagging.
+4chan has no search endpoint, so all available archived /g/
+threads are saved; relevance is assessed later on each post's
+\texttt{com} field after removing HTML tags and unescaping entities.
+
+YouTube keeps all official OpenAI and Anthropic uploads and
+keyword-search results; news-channel videos are kept only if
+their title or description contains ``OpenAI,'' ``Anthropic,''
+``ChatGPT,'' or ``Claude'' (case-insensitive substring).
+All comments on kept videos are saved, and the six-term rule
+is applied to comment text separately.
+
+\section{Collectors}
+
+\subsection{Bluesky}
+
+\texttt{collect\_bluesky.py} queries the \texttt{bsky.social}
+PDS, which forwards search to the AppView. Search requires
+authentication, but approximately 300 logins per account per
+day~\cite{bluesky2026ratelimits} would leave little margin for 288 daily passes. We therefore
+persist the session in \texttt{session.json}.
+Each pass:
+\begin{enumerate}
+  \item reuses a valid access JWT, calls
+    \path{refreshSession} when needed, and falls back to
+    \path{createSession};
+  \item searches each term through
+    \path{app.bsky.feed.searchPosts}, using
+    \texttt{sort=latest}, \texttt{limit=100}, and
+    \texttt{since}, with multi-word names quoted;
+  \item follows cursors until results end, an already-saved
+    post appears, or ten pages have been read;
+  \item saves the raw \texttt{PostView}, discovery term,
+    matched terms, relevance flag, and collection time.
+\end{enumerate}
+
+Each term's \texttt{since} value is its last successful pass
+minus a five-minute overlap, stored in \path{search_state.json}.
+Failed searches retain the previous value.
+HTTP 429 and 5xx responses trigger backoff, honoring
+\texttt{ratelimit-reset}.
+A one-off \texttt{-{}-backfill} run searches six-hour
+\texttt{since}/\texttt{until} windows for newly added terms
+and writes separate \path{backfill_*.jsonl} files.
+A steady-state pass costs six requests and about one second.
+Over 8.5~days, the collector logged in once and refreshed its
+token about twelve times per day.
+
+\subsection{4chan /g/}
+
+\texttt{collect\_4chan.py} uses the unauthenticated JSON API
+at \texttt{a.4cdn.org}~\cite{fourchan2026api}. Archived threads are closed to replies,
+allowing one fetch to capture their available final state.
+Each pass:
+\begin{enumerate}
+  \item requests \path{/g/archive.json}, listing archived
+    thread IDs oldest first;
+  \item selects up to 400 IDs absent from the seen-set;
+  \item requests \path{/g/thread/<id>.json} at least
+    1.1~seconds apart, with a project-identifying User-Agent;
+  \item saves the raw thread, board, ID, and collection time
+    before updating the seen-set.
+\end{enumerate}
+
+HTTP 404 IDs are marked seen because the thread is no longer
+available; other failures remain eligible for retry.
+/g/ posts have no author identifier.
+A steady-state pass makes one archive request plus roughly one
+thread request, about 290 requests daily.
+The first pass, on 24~September at 22:52~UTC, backfilled 1,696
+threads already in the archive. The oldest began on
+3~September, with post-time coverage complete from
+13~September in the collected archive.
+
+\subsection{YouTube}
+
+The YouTube collector stores video metadata and associated
+comments for later analysis, complementing prior YouTube
+collection work~\cite{goncalves2026youtube}.
+It uses the YouTube Data API v3~\cite{google2026youtubeapi} through \texttt{requests}
+with a private API key. The watchlist contains OpenAI,
+Anthropic, The Verge, and Bloomberg Technology.
+Each hourly pass:
+\begin{enumerate}
+  \item calls \path{playlistItems.list} on each uploads
+    playlist, requesting the \texttt{snippet} and
+    \texttt{contentDetails} parts with \texttt{maxResults=50};
+  \item fetches new video metadata through
+    \path{videos.list}, using
+    \texttt{part=snippet,statistics} in batches of up to 50;
+  \item retains official uploads and screens news-playlist
+    candidates using title and description keywords;
+  \item checks the 30 most recently published tracked videos
+    through \path{commentThreads.list}, using
+    \texttt{part=snippet}, \texttt{order=time}, and
+    \texttt{maxResults=100}, following at most three pages;
+  \item saves video and comment-thread objects in separate
+    daily JSONL files, then updates their respective ID sets.
+\end{enumerate}
+
+Tracked videos persist in \path{tracked_videos.json}.
+Twice daily, \path{search.list} queries ``OpenAI'' and
+``Anthropic'' (\texttt{type=video}, \texttt{order=date},
+\texttt{maxResults=50}). A rejected-video seen-set avoids
+refetching screened-out videos. HTTP 429/5xx errors get
+bounded retries, and disabled comments are logged and skipped.
+Only top-level comments are collected, not replies.
+
+\section{Changes Since the Proposal}
+
+\begin{itemize}
+  \item \textbf{Bluesky authentication:} persistent session
+    refresh replaces one login per pass, yielding one login
+    over 8.5~days.
+  \item \textbf{Bluesky paging:} saved-post detection and a
+    ten-page cap bound catch-up.
+  \item \textbf{Keyword expansion:} Bluesky expanded from two
+    to six terms on 6~October at 01:50~UTC; backfill from
+    28~September added 9,540 posts without truncated windows.
+  \item \textbf{Storage:} daily UTC JSONL files replace a
+    single file per source.
+  \item \textbf{4chan relevance:} six-term word-boundary
+    analysis replaces the proposed two-term filter and
+    applies retrospectively to raw threads.
+  \item \textbf{4chan bounds and backfill:} the 400-thread
+    cap and 1.1-second request gap bound catch-up; archive
+    backfill extends post-time coverage to 13~September.
+    \item \textbf{YouTube API client:} The proposal planned to use
+  
+  \texttt{google-api-python-client}; the implementation instead
+  uses \texttt{requests} to call the YouTube Data API directly.
+  \item \textbf{YouTube bounds:} hourly playlists and
+    twice-daily searches support discovery, while checking
+    30 recent videos and three comment pages per video
+    limits request volume. Separate video, comment, and
+    rejected-video seen-sets support repeated polling.
+\end{itemize}
+
+\section{Challenges}
+
+\textbf{Upstream errors.}
+Bluesky returned HTTP 502/504 for ten searches, nine within
+one hour on 29~September. Retries extended one pass to
+271~seconds, but every scheduled five-minute slot still
+had a completed pass. Overlapping search windows help
+recover results after failures.
+
+\textbf{VM dependencies.}
+The shared VM lacks readily available system
+\texttt{pip}, \texttt{venv}, and administrator privileges.
+Per-user \texttt{uv} environments and individual crontabs
+allow independent deployment.
+
+\textbf{Keyword ambiguity and history.}
+``Claude'' can refer to unrelated people or French text.
+Bluesky backfill found roughly 1,200 posts daily for the new
+terms, versus 3,400 collected live, so we treat historical
+search as a lower bound.
+
+\textbf{4chan boundaries and delay.}
+Word boundaries reject about 23 false matches such as
+``philanthropic,'' but miss about 150 apparent mentions
+written as plurals or compounds, approximately 3\% of
+relevant posts. We will evaluate an expanded rule.
+Threads reach the collector a median of 10.8~hours after
+their last reply, leaving recent post-time counts incomplete
+(Figure~\ref{fig:fourchan}). Event windows therefore need
+additional time to fill.
+
+\textbf{YouTube quota and coverage.}
+Search runs only twice daily because it costs 100 quota units,
+versus 1 for playlist and comment reads~\cite{google2026youtubeapi}. The 30-video window and
+three-page cap can miss older comments and large bursts, and
+the channel-plus-search design is a structured sample, not
+representative YouTube coverage.
+
+\section{Data Collected So Far}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{bluesky_posts_per_hour.png}
+  \caption{Bluesky posts collected per hour (UTC),
+  28~Sep--6~Oct 2026, grouped by lab: OpenAI
+  (``OpenAI,'' ``ChatGPT,'' ``Sam Altman'') and Anthropic
+  (``Anthropic,'' ``Claude,'' ``Dario Amodei'').
+  Collection time; backfill excluded.
+  Dashed line: expansion from two to six search terms.}
+  \Description{Hourly Bluesky counts for OpenAI and Anthropic.
+  OpenAI generally has higher counts, with a September 29 spike.
+  Both series rise near October 5 and 6.}
+  \label{fig:volume}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fourchan_posts_per_day.png}
+  \caption{4chan /g/ posts per UTC day by post time,
+  13~Sep--6~Oct 2026. Top: all posts in collected threads.
+  Bottom: keyword-relevant posts using the lab groups in
+  Figure~\ref{fig:volume}; posts naming both count in each.
+  Dashed line: first collector pass. Shading: recent days
+  still filling as threads enter the archive.}
+  \Description{Daily 4chan totals above lab-specific keyword
+  counts. Anthropic mentions exceed OpenAI mentions on most
+  days. Recent totals fall because collection awaits archival.}
+  \label{fig:fourchan}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{youtube_comments_per_day.png}
+  \caption{YouTube comments collected per UTC day,
+  29~Sep--5~Oct 2026. Top: all collected top-level comments.
+  Bottom: keyword-matching comments using the lab groups in
+  Figure~\ref{fig:volume}; comments matching both count in
+  each series. Dates indicate collection time, including
+  previously published comments.}
+  \Description{Two panels showing seven days of YouTube
+  comment collection. Total comments peak at 1,020 on October 1.
+  OpenAI keyword matches peak at 60 on September 30;
+  Anthropic matches peak at 43 on October 2.}
+  \label{fig:youtube}
+\end{figure}
+
+\begin{table}[t]
+  \caption{Collection through 6~Oct 2026, 15:45~UTC.
+  YouTube records are top-level comments; its disk size
+  includes comments and video metadata.}
+  \label{tab:volume}
+  \centering
+  \begin{tabular}{lrrr}
+    \toprule
+    Source & Records & Records/day & Disk \\
+    \midrule
+    Bluesky & 45,090 & $\approx$3,970 & 130~MB \\
+    4chan /g/ & 184,918 & $\approx$7,900 & 71~MB \\
+    YouTube & 4,356 & $\approx$482 & 11.06~MB \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Bluesky.}
+Figure~\ref{fig:volume} shows hourly collection and
+Table~\ref{tab:volume} reports totals.
+The 45,090 unique posts comprise 35,550 live records and
+9,540 backfilled records. Records average 2.9~KB, versus
+the proposed 1.5~KB. Daily live volume ranged from
+2,285 posts on 4~October to 7,650 on 29~September.
+All 2,456 scheduled five-minute slots had a completed
+pass; the longest completion gap was 9.4~minutes.
+The table's daily rate is the two-term live average.
+Figure~\ref{fig:volume} and every Bluesky number in this
+report are regenerated by \path{plot_bluesky.py} and
+\path{stats_bluesky.py} with a 6~October 15:45~UTC cutoff.
+
+\textbf{4chan.}
+Figure~\ref{fig:fourchan} uses post time.
+Table~\ref{tab:volume} counts posts inside 3,388 threads,
+averaging 54.6 posts per thread. The 25~September--5~October
+average was 142 threads and 3.0~MB daily.
+Thread records average 21~KB, or 0.38~KB per post.
+Of all posts, 5,093 (2.8\%) are keyword-relevant across
+843 threads. There are no duplicate thread IDs; the
+seen-set's 3,389 IDs include one thread deleted before
+retrieval. Passes that find no newly archived thread
+write nothing, so uptime is measured from the logs.
+
+\textbf{YouTube.}
+The collector saved 1,608 videos and 4,356 top-level
+comments (11.06~MB), with no duplicate IDs.
+Over seven complete days (29~Sep--5~Oct) it averaged
+170 videos and 482 comments daily, peaking at 1,020
+comments on 1~October (Figure~\ref{fig:youtube}).
+Logs show 224 completed rounds from 28~September
+03:34~UTC to 6~October 15:00~UTC; 35 reported at least
+one error, one round failed, and the longest gap
+between completed rounds was about 60~minutes.
+
+\section{Preliminary Data Exploration}
+
+\textbf{Bluesky composition.}
+Grouped by discovery term, OpenAI posts outnumber
+Anthropic posts approximately 2:1 (29,758 versus 15,332).
+Of tagged posts, 77\% match a term in their own text;
+others match through previews, alt text, or hashtags.
+On the first UTC day (3,771 posts), 50\% were tagged
+English and 36\% had no language tag; 15\% were replies
+and 60\% shared a link card. The ten most active of 2,091
+authors contributed 12\% of posts, motivating language detection and
+per-author sensitivity checks.
+
+\textbf{Bluesky events and sentiment.}
+The 29~September spike in Figure~\ref{fig:volume}
+is dominated by links to ``OpenAI Ignored Employees'
+Warnings About Safely Testing A.I.\ Models.''
+The rise from 5~October centers on ``Accept `bad things'
+in return for benefits of AI, says Sam Altman.''
+Both provide candidate RQ2 event windows.
+An initial VADER~\cite{hutto2014vader} pass, as in prior
+AI-opinion work~\cite{appiah2025ai}, on first-day
+English posts whose text names one lab ($n=1{,}267$) gave
+Anthropic-only posts a higher mean compound score than
+OpenAI-only posts ($+0.106$ versus $+0.019$;
+23\% versus 34\% negative; Mann--Whitney
+$p<0.001$, $r=0.11$).
+Limiting authors to three posts gave
+$+0.075$ versus $+0.013$ ($p=0.02$, $r=0.07$). Without manual validation,
+this remains a preliminary check.
+
+\textbf{4chan composition.}
+The ratio reverses on /g/: 3,600 posts match Anthropic
+terms and 2,285 match OpenAI terms, with 792 matching
+both. ``Claude'' is the most frequent term (2,503),
+followed by ``OpenAI'' (1,438), ``Anthropic'' (1,334),
+``ChatGPT'' (822), ``Sam Altman'' (117), and
+``Dario Amodei'' (45).
+Recurring general threads contain 69\% of relevant
+posts; the ten highest-matching Vibe-coding General
+threads account for 14\%.
+Peaks in Figure~\ref{fig:fourchan} largely reflect
+these recurring threads, motivating per-thread caps
+where author IDs are unavailable.
+
+\textbf{4chan sentiment.}
+VADER on single-lab posts ($n=4{,}301$) gave similar
+Anthropic and OpenAI means ($+0.060$ versus $+0.042$;
+34\% versus 35\% negative; Mann--Whitney
+$p=0.30$, $|r|=0.02$).
+With three posts per thread, the order reversed
+($+0.030$ versus $+0.062$).
+There is no clear lab gap yet; sarcasm and slang
+require manual checking and possibly the planned
+transformer fallback.
+
+\textbf{YouTube keyword mentions.}
+Of 4,356 comments, 411 (9.44\%) match at least one
+analysis keyword: 270 match OpenAI-related terms,
+195 match Anthropic-related terms, and 54 match both.
+OpenAI matches peak at 60 on 30~September and
+Anthropic matches at 43 on 2~October
+(Figure~\ref{fig:youtube}). Comments without a keyword
+may still discuss the video's topic; YouTube sentiment
+analysis remains future work.
+
+\section{Updated Projections}\label{sec:projections}
+
+\textbf{Bluesky.}
+The proposal expected 150--350 posts daily.
+We measured approximately 3,970 with two terms and
+7,000 in the first fourteen hours with six terms,
+during heavy Sam Altman coverage.
+A projected 5,000--7,000 posts daily at 2.9~KB each
+yields approximately 15--20~MB daily or
+100--140~MB weekly. Another 62~days adds roughly
+0.9--1.25~GB, giving 1.0--1.4~GB in total.
+
+\textbf{4chan.}
+The proposal expected 60--150 threads daily with
+33 posts each, or 14,000--35,000 posts weekly.
+Measured collection averaged 142 threads daily with
+54.6 posts each, approximately 55,000 posts weekly.
+The 2.8\% relevance rate yields roughly 1,640 relevant
+posts weekly, within the proposed 1,050--3,500 range.
+At 7,000--8,500 posts and approximately 3~MB daily,
+another 62~days adds about 0.19~GB, giving
+approximately 0.26~GB in total.
+
+\textbf{YouTube.}
+The measured 482 comments and 1.2~MB daily
+(about 3,376 comments and 8.5~MB weekly) add about
+29,900 comments and 75~MB over 62~more days, for
+about 34,300 comments and 86.5~MB in total; upload
+and comment activity can shift this rate.
+
+On 6~October, the VM's shared 92~GB disk had
+77~GB free, with 11~GB used by the team.
+The projected collection fits within available storage.
+
+\section{Conclusion}
+
+The deployed collectors provide ongoing data for
+Projects~2 and~3. Bluesky achieved completed passes
+for every scheduled five-minute slot with one login,
+while collecting substantially more data than proposed.
+4chan saved 3,388 archived threads without duplicate
+IDs and provides post-time coverage extending to
+13~September; Anthropic mentions exceed OpenAI
+mentions, reversing the Bluesky pattern.
+
+YouTube has saved 1,608 videos and 4,356 comments
+with no duplicate IDs, though its bounded sampling
+misses replies and older comments. Next we will assess keyword precision, language,
+and sensitivity to author, thread, or video
+concentration, then manually validate sentiment
+before drawing cross-platform conclusions.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

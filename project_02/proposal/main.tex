@@ -1,0 +1,458 @@
+% Project 2 proposal -- CS 415/515, Team 06
+% Build: make (or: latexmk -pdf main.tex)
+% Open items are marked \TODO{...} and print in red. Search for \TODO,
+% fill them in, and delete the marker before submitting.
+
+\documentclass[sigconf,nonacm]{acmart}
+
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\setlist{leftmargin=*,nosep,topsep=2pt}
+\emergencystretch=1.5em
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\begin{document}
+
+\title{Measuring Stance Toward OpenAI and Anthropic Across Bluesky,
+4chan, and YouTube: Project 2 Proposal}
+
+\author{Om Waikar}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}}
+\email{owaikar1@binghamton.edu}
+
+\author{Atharva Tupe}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}}
+\email{atupe2@binghamton.edu}
+
+\author{Samruddhi Navale}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}}
+\email{snavale2@binghamton.edu}
+
+\renewcommand{\shortauthors}{Waikar et al.}
+
+\begin{abstract}
+We propose an exploratory analysis of how people judge OpenAI and
+Anthropic on Bluesky, 4chan, and YouTube, using data our Project~1
+collectors have gathered since September (176,351 Bluesky posts alone
+by 26~October). Toxicity scores measure incivility rather than opinion,
+so we take the language model track: an open-weight model, chosen from
+four candidates on a pilot set, labels each English
+post's stance toward each lab as positive, negative, neutral, or not
+about it, following nine written rules. We classify about 6,150 posts
+per day until 7~December, at an estimated \$7--12 of our \$25 OpenRouter credit.
+Two annotators will label a stratified sample of 150 posts blind, and we
+will report agreement per lab and platform, check whether the model
+favors either lab, and describe the posts it gets wrong. A daily batch
+pipeline converts the raw JSONL into one clean JSONL table per platform
+and day, which we analyze with pandas. We plan three tables and seven figures, and pose three research
+questions for Project~3: whether stance differs by platform, whether it
+shifts around company news, and whether the gap between the two labs is
+the same everywhere.
+\end{abstract}
+
+\keywords{stance detection, large language models, classifier validation,
+cross-platform discourse, Bluesky, 4chan, YouTube}
+
+\maketitle
+
+% Handout 3.2 suggests: intro, methodology, additional data, classifier validation.
+% Rubric (25 pts): 10 figures/tables described (x, y), 10 ETL + scaling, 5 libraries.
+
+\section{Introduction}
+% Motivate the experiments: why stance toward the labs, why compare platforms.
+% Carry forward P1 RQ1--RQ3 and the preliminary VADER results.
+
+Public reaction to AI labs is fast and measurable: after OpenAI's
+Pentagon deal, U.S.\ ChatGPT uninstalls rose 295\% in a day and a
+boycott campaign followed~\cite{perez2026uninstalls,rasmus2026boycott}.
+Model releases shape perceptions of OpenAI and Anthropic
+differently~\cite{rahimzadeh2026expectation}, and platform design
+shapes what users see and how they engage~\cite{guess2023feed}.
+Whether the two labs are judged the same way across communities is
+therefore an open question.
+
+In Project~1 we built collectors for Bluesky, 4chan's /g/ board, and
+YouTube. A first pass with VADER~\cite{hutto2014vader} suggested
+Bluesky favors Anthropic while 4chan shows no clear gap. Lexicon
+sentiment, however, cannot tell which lab a post is about, misreads
+sarcasm, and was never validated; prior work on AI opinion instead
+checked its model against hand-labeled posts~\cite{appiah2025ai}.
+This project replaces it with a validated stance classifier.
+ChatGPT beat crowd workers on four of five annotation tasks, including
+stance detection~\cite{gilardi2023chatgpt}, but language models still
+make systematic errors, so we validate ours by hand.
+
+Specifically, we will:
+\begin{itemize}
+  \item describe the three datasets and their differences;
+  \item label each English post's stance toward each lab with a
+    language model, and validate it against hand labels;
+  \item measure stance across platforms and over time, and pose three
+    research questions for Project~3.
+\end{itemize}
+
+\section{Data}
+% What we have now (per source: records, days, size), what is still missing,
+% and why it is enough for the planned experiments.
+
+Our three Project~1 collectors keep running on the team VM and
+append raw API responses to daily UTC JSONL files.
+Table~\ref{tab:data} summarizes the data available for this project.
+
+\begin{table}[t]
+  \caption{Data collected so far, for all three sources through
+  26~Oct 2026. Bluesky counts include 9,540 backfilled posts; the
+  4chan count includes 90,719 posts from the archive on its first day.
+  For every source, records/day is the mean per full UTC day from the
+  day after collection began through 25~Oct (Bluesky and YouTube from
+  29~Sep, 4chan from 25~Sep), so it leaves out the partial first day,
+  the archive, and the backfill.}
+  \label{tab:data}
+  \centering
+  \begin{tabular}{lrrr}
+    \toprule
+    Source & Records & Records/day & Disk \\
+    \midrule
+    Bluesky posts & 176,351 & 5,763 & 492~MB \\
+    4chan /g/ posts & 350,440 & 8,062 & 133~MB \\
+    YouTube comments & 13,292 & 445 & 19~MB \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\textbf{Bluesky.}
+The collector has run every five minutes since 28~September and
+has gathered 176,351 unique posts over 29~days. The search terms
+expanded from two to six on 6~October; since 7~October, the first
+full day with six terms, it has stored a mean of 6,371 live posts
+per day (range 4,514--8,571).
+By search term, ``OpenAI'' found 59,201 posts, ``Claude'' 42,615,
+``Anthropic'' 39,035, ``ChatGPT'' 31,872, ``Sam Altman'' 3,169,
+and ``Dario Amodei'' 459.
+Applying our word-boundary rule to the post text, 65,290 posts
+name only Anthropic terms, 62,268 only OpenAI terms, and 10,236
+both. The remaining 38,557 (22\%) matched the search only through
+link cards, alt text, or hashtags; the classifier receives the
+link-card title as context, and rule~9 (Section~\ref{sec:classifier})
+decides whether such a post is about a lab.
+Posts are short (median 164 characters, 95th percentile 298),
+22\% are replies, and 72\% share a link or embed. 54\% are tagged
+English, 17\% another language, and 29\% carry no language tag;
+running a language detector on a random 5,000 posts classifies
+70\% as English.
+The 49,764 authors are spread widely: the ten most active
+contribute 8.6\% of posts.
+
+\textbf{4chan and YouTube.}
+The 4chan collector saves every archived /g/ thread, so most posts
+do not mention either lab; in Project~1, 2.8\% of posts matched one
+of our six terms. The YouTube collector saves top-level comments on
+official OpenAI and Anthropic uploads and on matching news videos.
+From 6 to 26 October 2026, the YouTube collector
+stored 9,015 comments, averaging approximately
+429 comments per day. Across the available dataset,
+1,065 comments contain at least one of the six
+research keywords.
+Since 6~October the 4chan collector has stored 172,620 posts in
+3,104 threads, a mean of 8,220 per day (range 6,467--11,078, apart
+from a collection gap on 21~October that left 1,367 posts).
+Of these, 5,207 (3.0\%) match one of our six terms under the same
+word-boundary rule. Lingua detects 87\% of all posts as English
+(90\% of those with text; 4\% are image-only) and 95\% of
+term-matching posts, which gives 4,972 English term-matching posts,
+or about 240 per day.
+
+\textbf{Additional data.}
+We do not need new sources. The collectors will keep running until
+the Project~3 deadline (7~December), and the classifier adds two
+stance labels per classified post. Bluesky alone supplies more than
+the required 3,000 posts per day, and its median length of
+164~characters keeps classification cheap
+(Section~\ref{sec:classifier}). The 29~days collected so far already
+contain news-driven spikes, such as the 29~September and
+5~October peaks identified in Project~1, which we can use as
+event windows.
+% TODO: list the October spikes after the daily-count figure is made.
+
+\section{Classifier: Stance Toward Each Lab}\label{sec:classifier}
+% Task definition and label rules, model + access, which posts and how many,
+% sampling, cost. Must agree with LLM_PLAN.md.
+
+We take the language model track: our questions concern opinion about
+the labs, which toxicity scores do not measure.
+
+\subsection{Task and label rules}
+Each post gets two labels, one for \emph{OpenAI} (incl.\ ChatGPT,
+Sam Altman) and one for \emph{Anthropic} (incl.\ Claude, Dario Amodei):
+\textbf{positive}, \textbf{negative}, \textbf{neutral} (no clear side,
+or both sides), or \textbf{not about}. Rules:
+\begin{enumerate}
+  \item Label the author's stance; a shared headline without the
+    author's own evaluation is neutral.
+  \item Products and leaders count as the lab.
+  \item Sarcasm is labeled by its intended meaning.
+  \item Comparisons get one label per lab.
+  \item Product use without judgment, hashtag lists, and spam are neutral.
+  \item Praise and criticism in one post is neutral.
+  \item A product name used as an insult is negative.
+  \item General AI criticism is negative toward each lab named.
+  \item \emph{Not about} only when neither the post nor the context it
+    responds to refers to the lab, or the term means something else
+    (e.g., Claude Monet).
+\end{enumerate}
+Each post is shown with its context: the link-card title on Bluesky and
+the video title on YouTube. A mention in the context counts when the
+post responds to it. A comment praising an official OpenAI video is
+positive toward OpenAI even if it never names the lab, and a link
+shared without comment is neutral (rule~1). A post that ignores its
+context, such as ``first'' under a video, is not about the lab. The
+annotators see the same context as the model and apply the same rule.
+
+\subsection{Model and posts}
+The model must be made by neither lab, have open weights, and run with
+reasoning switched off, so cost is predictable. We will compare four
+such models available through OpenRouter: Gemma~4 31B, Mistral Small~4,
+DeepSeek V4.1 Flash, and Llama~3.3 70B~\cite{grattafiori2024llama} as
+a baseline. Each labels the 40 calibration posts
+(Section~\ref{sec:validation}) in batches of 20; we keep the one with
+the highest $\kappa$ against our labels, breaking near-ties by cost,
+and freeze it before validation. Each model is restricted to one tested
+provider, without fallback, since providers may run the same model
+differently~\cite{openrouter2026routing}.
+The prompt holds the rules and about ten labeled examples, and
+each request sends 20 posts with their context (Bluesky link-card
+title, YouTube video title) and asks for JSON at temperature~0. Every
+label is stored with the post ID, model ID and provider, prompt
+version, token counts, and time.
+
+We classify only posts that the Lingua detector~\cite{stahl2026lingua}
+marks as English, since we validate in English; the report will state
+that stance in non-English posts (about 30\% of Bluesky) is not measured:
+\begin{itemize}
+  \item \textbf{Bluesky:} all posts ($\approx$4,450/day).
+  \item \textbf{YouTube:} all English-language
+comments (approximately 429 comments/day since 6~October,
+before language filtering).
+  \item \textbf{4chan:} a stratified sample of all term-matching posts
+    ($\approx$240/day) plus a random 1,000 others per day, to measure
+    what our keywords miss. We report the two strata separately and
+    weight each by its share of the day's posts when estimating over
+    all of 4chan.
+\end{itemize}
+This is about 6,150 posts per day, classified daily; the backlog since
+28~September is classified once.
+
+\subsection{Cost}
+A post costs about 110 input and 20 output tokens. At the baseline's
+\$0.10/\$0.32 per million input/output tokens~\cite{openrouter2026llama}
+that is \$0.017 per 1,000 posts; the most expensive candidate
+(\$0.20/\$0.40) costs \textbf{\$0.030 per 1,000 posts}, our planning price.
+About 240,000 new posts to 7~December plus a 162,000-post backlog
+cost about \textbf{\$7--12} (at most \$0.18/day against a \$0.64/day
+budget from our \$25 credit).
+If costs were higher, we would drop the backlog and the 4chan sample
+and classify 3,000 random posts per day, which \$25 covers up to about
+7 times the planning price; beyond that we would request more credit or fall
+back to the toxicity track.
+
+\section{Validating the Classifier}\label{sec:validation}
+% How we draw 100+ posts, who labels them, blind labelling, label rules,
+% agreement measures (per lab, human-human), reading 20+ disagreements.
+
+We will hand-label 150 English posts, drawn with a fixed seed from the
+posts the daily run classifies (28~September--30~October), excluding
+the prompt examples: 50 Bluesky posts, 50 YouTube comments, and 50
+4chan posts, 25 from each of the two strata we classify. A random
+English 4chan post is about either lab only about 3\% of the time, so
+a plain random draw would show little of how the model labels stance
+on 4chan. When the two 4chan strata are combined, each is weighted by
+its share of English 4chan posts, as in our estimates. Two team members (Om Waikar and Atharva Tupe) label all 150
+independently, without seeing the model's labels, after jointly
+labeling 40 calibration posts that are also used to choose the model;
+the model, rules, and prompt are then frozen. The model labels the 150
+posts in batches of 20, as in the daily run, so the agreement carries
+over.
+Disagreements are settled by discussion. Annotators also mark each
+post toxic or not, in case we fall back to the toxicity track.
+We will report:
+\begin{itemize}
+  \item per lab, a $4\times4$ table of hand vs.\ model labels with
+    percent agreement and Cohen's $\kappa$~\cite{cohen1960kappa},
+    overall and per platform (4chan per stratum and weighted), plus
+    annotator-vs-annotator $\kappa$;
+  \item per lab, the same measures among the posts we labeled as about
+    the lab: \emph{not about} is the easiest and most common label and
+    can make overall agreement look high;
+  \item per lab, how often the model is more positive vs.\ more
+    negative than our label, to detect bias;
+  \item a description of what the model gets wrong, from reading
+    every disagreement (at least 20).
+\end{itemize}
+
+\section{Methodology}\label{sec:method}
+% Extract, transform, analyze. Daily batch vs live. Storage format.
+% How it scales as the dataset grows toward December.
+
+We process data in \textbf{daily batches} on the VM, not live: our
+questions are about days and weeks. The pipeline has four stages;
+the first three run nightly by cron after midnight UTC, separate
+from the collectors.
+\begin{itemize}
+  \item \textbf{Extract:} read only new days from the raw JSONL files,
+    which stay untouched; a state file tracks finished days.
+  \item \textbf{Transform:} parse each platform into one common table
+    (post ID, source, created and collected time, author, thread,
+    text, context, matched terms, language), deduplicate, and write
+    one clean JSONL file per source per day.
+  \item \textbf{Classify:} label the day's English posts into a
+    separate table keyed by post, model, and prompt version.
+  \item \textbf{Analyze:} pandas joins the clean files with the
+    labels and aggregates them; matplotlib draws the figures, on a frozen snapshot for
+    the report. Key comparisons are repeated with a per-author or
+    per-thread cap and reported with bootstrap confidence intervals.
+\end{itemize}
+
+\textbf{Scaling.} Bluesky grows by about 17~MB per day to about 1.2~GB by
+December. Each nightly run processes only one day, so its cost stays
+flat. A clean record keeps only the fields we analyze and is about
+4.6 times smaller than a raw one (0.6 vs.\ 2.7~KB), so the full
+period fits comfortably in the VM's 7.8~GB of RAM.
+The classifier needs only about 310 API requests per day.
+
+\section{Planned Tables and Figures}\label{sec:figures}
+% Graduate group: 2 data tables + agreement table, 6 data figures + daily-count figure.
+% For each: x-axis, y-axis, data sources, binning. Note which one has all sources
+% on the same axes and which one shows classifier output.
+
+The report will contain three tables and seven figures. Unless noted,
+days are UTC, ``about a lab'' means the classifier did not label the
+post \emph{not about} that lab, and multi-panel figures share axis
+ranges so platforms can be compared directly.
+
+\textbf{Tables.}
+\begin{itemize}
+  \item \textbf{T1 Dataset summary.} One row per platform: records,
+    collection days, records per day, share English, share matching
+    our terms, distinct authors or threads, and disk size.
+  \item \textbf{T2 Stance distribution.} Rows: platform $\times$ lab.
+    Columns: number of posts about the lab and the share labeled
+    positive, neutral, and negative.
+  \item \textbf{T3 Classifier agreement.} For each lab, a $4\times4$
+    table of hand label against model label with counts, percent
+    agreement, and Cohen's $\kappa$, over all posts and over the posts
+    we labeled as about the lab (Section~\ref{sec:validation}).
+\end{itemize}
+
+\textbf{Figures.}
+\begin{itemize}
+  \item \textbf{F1 Posts collected per day.} x: collection day;
+    y: posts stored that day (log scale, since 4chan collects about
+    19 times as many records as YouTube); one line per platform.
+  \item \textbf{F2 Term frequency.} x: the six search terms; y: share of
+    a platform's term-matching posts that contain the term; one bar
+    per platform. Shows which names each community uses.
+  \item \textbf{F3 Stance by platform.} x: platform; y: share of posts
+    about the lab; stacked positive, neutral, negative; one panel per
+    lab. Addresses whether opinion differs by platform.
+  \item \textbf{F4 Net stance over time.} x: day (7-day rolling mean);
+    y: net stance, the share positive minus the share negative among
+    posts about the lab; one line per lab; one panel per platform;
+    vertical markers at major news events. A shaded 95\% bootstrap
+    band (posts resampled within each 7-day window) shows how much a
+    point can move by chance, since 4chan and YouTube have few posts
+    about each lab per day; F5 gives the number of posts behind each
+    point.
+  \item \textbf{F5 Lab attention over time.} x: day; y: posts about
+    each lab per day (log scale); one line per lab; one panel per
+    platform. Separates how much each lab is discussed from how it
+    is judged.
+  \item \textbf{F6 Activity concentration.} x: share of authors (4chan:
+    threads), ranked from most to least active; y: cumulative share of
+    posts; one curve per platform. Shows how much a few accounts or
+    threads drive each platform.
+  \item \textbf{F7 Keyword precision.} x: search term; y: share of
+    term-matching posts the classifier labels \emph{not about} the
+    term's lab; one bar per platform. Quantifies ambiguity such as
+    ``Claude'' referring to other people.
+\end{itemize}
+
+F1 is the required daily-count figure. F2, F3, F6, and F7 place all
+platforms on the same axes, and F3, F4, F5, and F7 focus on classifier
+output. F3 and F4 answer our main questions; F5 and F6 guard against
+misreading them, since a shift in net stance could reflect who is
+posting rather than what people think.
+
+\section{Research Questions for Project 3}\label{sec:rqs}
+% At least three. Graduate groups must answer all three in Project 3.
+
+Our Project~1 questions used lexicon sentiment; we restate them in
+terms of stance, which the classifier measures directly:
+\begin{enumerate}[label=\textbf{RQ\arabic*}]
+  \item \textbf{Does stance toward each lab differ by platform?}
+    We compare the shares of positive and negative posts about each
+    lab across Bluesky, 4chan, and YouTube (T2, F3).
+  \item \textbf{Does stance shift around company news, and do
+    platforms react differently?} We compare net stance in the days
+    before and after major events, chosen from news coverage and
+    volume spikes (F1, F4, F5).
+  \item \textbf{Is the gap between OpenAI and Anthropic the same on
+    every platform?} We compare the difference in net stance between
+    the two labs across platforms, and check which lab posts that
+    mention both tend to favor.
+\end{enumerate}
+Each comparison is reported with bootstrap confidence intervals and
+repeated with a cap on posts per author or thread. Project~1's
+preliminary sentiment results suggest Bluesky leans toward Anthropic
+while 4chan shows no clear gap; these questions test whether that holds
+for stance.
+
+\section{Libraries}
+% Every library we will use and its purpose.
+
+All code is Python, installed per user with \texttt{uv} on the VM and
+scheduled with cron. Table~\ref{tab:libs} lists the libraries.
+
+\begin{table}[t]
+  \caption{Libraries and their purpose.}
+  \label{tab:libs}
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    Library & Purpose \\
+    \midrule
+    \texttt{requests} & OpenRouter API calls (and collectors) \\
+    \texttt{python-dotenv} & Load the API key from a private \texttt{.env} \\
+    \texttt{lingua-language-detector} & Detect English posts \\
+    \texttt{pandas} & Load clean JSONL, join labels, aggregate \\
+    \texttt{numpy} & Bootstrap confidence intervals \\
+    \texttt{scikit-learn} & Confusion matrices and Cohen's $\kappa$ \\
+    \texttt{matplotlib} & All figures \\
+    Standard library & \texttt{json}, \texttt{re}, \texttt{html}
+      (4chan text), \texttt{random} (seeded sampling) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

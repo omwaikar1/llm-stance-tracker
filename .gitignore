@@ -1,0 +1,44 @@
+# Collected data is not committed.
+*.csv
+*.jsonl
+*.json.gz
+*.db
+*.sqlite
+*.sqlite3
+data/
+raw/
+
+# Exceptions: result tables and hand labels (post text removed).
+!project_0*/report/**/*.csv
+!project_0*/code/validation/*.csv
+!project_02/code/validation/model_labels.jsonl
+
+# Keep the LaTeX source and the PDF, drop the intermediates.
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Never commit credentials. API keys belong in environment variables.
+.env
+*.pem
+credentials*
+secrets*
+
+__pycache__/
+.venv/
+.DS_Store
+
+# To commit a file this ignores anyway, force it: git add -f results/summary.csv
+.venv/
+.env
+project_01/code/data/
+
+# Only the root README is published.
+*.md
+!/README.md

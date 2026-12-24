@@ -1,0 +1,203 @@
+\documentclass[sigconf,nonacm]{acmart}
+
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{seqsplit}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+
+\begin{document}
+
+\title{Tracking Cross-Platform Sentiment Toward OpenAI and Anthropic: A Comparison Across Bluesky, 4chan, and YouTube}
+
+\author{Om Waikar}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}
+}
+\email{owaikar1@binghamton.edu}
+
+\author{Atharva Tupe}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}
+}
+\email{atupe2@binghamton.edu}
+
+\author{Samruddhi Navale}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}
+}
+\email{snavale2@binghamton.edu}
+
+\renewcommand{\shortauthors}{Waikar et al.}
+
+\begin{abstract}
+We propose a continuously-operating pipeline that collects public discourse about two AI labs, OpenAI and Anthropic, from three platforms: Bluesky, 4chan, and YouTube. Three independent, rate-limit-aware collectors write raw JSON to per-source JSONL files on a shared VM, coordinated by cron and protected against duplicate or lost data by an on-disk seen-set per collector. We fix the exact API calls, libraries, cadences, analysis approach, and weekly volume estimates for each source, and frame three sub-questions: whether baseline sentiment differs by platform, whether it shifts around company developments, and whether the OpenAI-versus-Anthropic gap is itself platform-dependent. We hypothesize that 4chan skews most negative and YouTube most positive.
+\end{abstract}
+
+\keywords{social media data collection, sentiment analysis, cross-platform discourse, Bluesky, 4chan, YouTube}
+
+\maketitle
+\section{Research Question}
+We track sentiment and framing toward OpenAI and Anthropic across three platforms: Bluesky, 4chan, and YouTube; platform-level differences like these are known to shape user attitudes and behavior \cite{Guess2023How}. We do not anchor to a single fixed event; the collectors run continuously and capture whatever company developments occur, including model releases, safety incidents, and policy or business news, since both labs ship roughly every 4--8 weeks, and non-release controversies alone can produce fast, measurable reaction (e.g.\ OpenAI's Feb 2026 Pentagon deal, which triggered a 295\% day-over-day spike in U.S.\ ChatGPT app uninstalls and a \#QuitGPT campaign) \cite{Perez2026Uninstalls,KTVU2026QuitGPT}.
+
+This yields three sub-questions: \textbf{RQ1}, does baseline sentiment differ by platform; \textbf{RQ2}, does sentiment shift around a company development, and does that shift differ by platform; \textbf{RQ3}, is the OpenAI-versus-Anthropic gap consistent across platforms, or does context flip which lab looks better.
+
+We hypothesize 4chan skews most negative, YouTube skews most positive, and Bluesky sits between the two; this builds on evidence that Anthropic and OpenAI already receive systematically different sentiment trajectories around releases on other platforms such as Reddit \cite{Rahimzadeh2026Expectation}.
+
+We track discourse using a shared keyword list across all three platforms: ``OpenAI,''
+``Anthropic,'' ``ChatGPT,'' ``Claude,'' ``Sam Altman,'' and ``Dario Amodei.'' A post or
+comment is relevant if it contains a case-insensitive, word-boundary match for any of
+these terms.
+
+\section{Data Sources and Collection Methodology}
+Each collector runs on its own cron cadence, matched to that platform's rate-limit reality, and stores raw API responses rather than pre-parsed fields, since sentiment labels and engagement-weighted saliency scores are derived later. Every source keeps post/comment text, author identifier, timestamp, and engagement counts. All three collectors are plain Python HTTP clients (\texttt{requests}/\texttt{httpx}; \texttt{google-api-python-client} for YouTube), scheduled by system cron, with credentials loaded via \texttt{python-dotenv} from \texttt{.env}; no crawling framework (e.g.\ Scrapy) is used.
+
+\subsection{Bluesky}
+Authors on Bluesky have persistent handles and follower graphs, making it our identity-linked platform. Bluesky's public AppView rejects paginated (\texttt{cursor}) requests to \texttt{searchPosts} without authentication, so the collector logs in once per cron run rather than per request:
+\begin{itemize}
+  \item \texttt{POST /xrpc/com.atproto.server.createSession} on \texttt{bsky.social}, once per run.
+ \item \texttt{GET /xrpc/app.bsky.feed.searchPosts?q=\{term\}\&sort=latest}
+\texttt{\&since=\{last\_run\}\&limit=100\&cursor=...} with the resulting bearer
+token, once per keyword per run, for each of the six terms in our shared keyword
+list (Section~1), paginated only when a full page is returned.
+\end{itemize}
+Cron: every 5 minutes (288 runs/day). This uses 288 of the 300/day login budget (96\%), leaving a narrow but sufficient margin; \texttt{searchPosts} calls stay far below the 3{,}000/5-min cap.
+
+\subsection{4chan (/g/ -- Technology)}
+4chan is fully anonymous, with no persistent identity, and its /g/ board draws a tech-literate audience that overlaps with actual users of these labs' products.
+The read-only JSON API has no keyword search, so filtering happens client-side after collection, on the full text and reply context of each thread:
+\begin{itemize}
+  \item \texttt{GET https://a.4cdn.org/g/archive.json} every 10 minutes, returning the IDs of all threads currently in the board's archive (threads that have closed after being pushed off the board); newly archived IDs are found by diffing against the seen-set.
+  \item \texttt{GET https://a.4cdn.org/g/thread/\{id\}.json} once per newly-seen ID; archived threads are read-only, so a single fetch captures their final, complete state.
+\end{itemize}
+
+A post is marked relevant if its unescaped \texttt{com} text contains a
+word-boundary, case-insensitive match for any term in our shared keyword list
+(Section~1): ``OpenAI,'' ``Anthropic,'' ``ChatGPT,'' ``Claude,'' ``Sam Altman,''
+or ``Dario Amodei.'' We require a word boundary rather than a plain substring
+match because ``Anthropic'' alone is a substring of unrelated words,
+``misanthropic,'' ``philanthropic,'' ``lycanthropic'' --- that appear with some
+regularity on /g/. We validate this by hand-reading a random sample of 50--100
+matched posts and reporting the measured precision in Section~5.
+Both calls stay well under the 1 req/sec limit; total volume is under 1\% of the daily ceiling.
+
+\subsection{YouTube (Data API v3)}
+YouTube comments are tied to a specific video and are moderated by both the platform and the channel owner. Quota is the main limit here (10{,}000 units/day), so we mostly use cheap read calls instead of \texttt{search.list}, and we find videos by checking channels tied to the two labs (their own channels plus a few AI-news channels) rather than searching keywords, similar to prior YouTube data collection work \cite{Goncalves2026Global}:
+\begin{itemize}\raggedright
+  \item \small\texttt{GET /playlistItems?part=snippet,\allowbreak contentDetails\allowbreak\&playlistId=\{uploads\_id\}\allowbreak\&maxResults=50}\normalsize\ (1 unit) for each watchlisted channel (OpenAI, Anthropic, and a few AI-news channels), every cron run.
+  \item \small\texttt{GET /videos?part=snippet,\allowbreak statistics\allowbreak\&id=\{up to 50 comma-joined IDs\}}\normalsize\ (1 unit total, batched) to get video stats.
+  \item \small\texttt{GET /commentThreads?part=snippet\allowbreak\&videoId=\{id\}\allowbreak\&maxResults=100\allowbreak\&order=time}\normalsize\ (1 unit/page) for new or updated videos.
+  \item \small\texttt{GET /search?part=snippet\allowbreak\&q=\{OpenAI|Anthropic\}\allowbreak\&type=video\allowbreak\&order=date\allowbreak\&maxResults=50}\normalsize\ (100 units), only 1--2 times/day, to catch videos outside the watchlist.
+\end{itemize}
+
+
+
+\section{Architecture}
+Figure~\ref{fig:arch} shows the pipeline: cron triggers each collector independently; each collector queries its platform's API, checks new items against an on-disk seen-set, and writes raw API responses to its own JSONL file, so restarts never duplicate or drop records, important since a gap during a release-week spike would bias the comparison toward whichever sources kept running. A shared cron table and per-round logger confirm all three collectors are alive.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=center, minimum height=0.7cm, font=\scriptsize, text width=2.15cm, inner sep=2pt},
+  wide/.style={draw, rounded corners, align=center, minimum height=0.6cm, font=\scriptsize, text width=7.4cm, inner sep=2pt},
+  node distance=0.35cm and 0.3cm
+]
+\node[box, fill=orange!10] (bapi) {Bluesky XRPC\\\texttt{bsky.social}};
+\node[box, fill=orange!10, right=of bapi] (capi) {4chan JSON API\\\texttt{a.4cdn.org}};
+\node[box, fill=orange!10, right=of capi] (yapi) {YouTube\\Data API v3};
+
+\node[box, fill=blue!8, below=of bapi] (bsky) {Bluesky collector\\every 5 min\\\texttt{requests}/\texttt{httpx}};
+\node[box, fill=blue!8, below=of capi] (chan) {4chan collector\\every 10 min\\\texttt{requests}/\texttt{httpx}};
+\node[box, fill=blue!8, below=of yapi] (yt) {YouTube collector\\\texttt{google-api-}\\\texttt{python-client}};
+
+\node[wide, fill=gray!12, below=0.4cm of chan] (store) {Raw JSONL storage (one file per source)\\+ on-disk seen-set per collector (restart-safe dedup)};
+
+\node[wide, fill=green!10, above=0.4cm of capi] (cron) {System cron (per-source cadence) + per-round logger;\\credentials via \texttt{python-dotenv} (\texttt{.env})};
+
+\draw[Stealth-Stealth] (bapi) -- (bsky);
+\draw[Stealth-Stealth] (capi) -- (chan);
+\draw[Stealth-Stealth] (yapi) -- (yt);
+\draw[-Stealth] (bsky) -- (store.north -| bsky);
+\draw[-Stealth] (chan) -- (store);
+\draw[-Stealth] (yt) -- (store.north -| yt);
+\draw[-Stealth, dashed] (cron.west) -- ++(-0.25,0) |- (bsky.west);
+\draw[-Stealth, dashed] (cron.east) -- ++(0.25,0) |- (yt.east);
+\path (capi.east) -- (yapi.west) coordinate[midway] (g);
+\draw[-Stealth, dashed] (cron.south -| g) -- (g |- chan.east) -- (chan.east);
+\end{tikzpicture}
+\caption{Cron triggers three independent collectors, one per platform, each on its own rate-limit-matched cadence. Each collector exchanges requests with its platform API and writes raw responses to per-source JSONL, with a seen-set to prevent duplicate or lost data across restarts.}
+\label{fig:arch}
+\Description{Architecture diagram: a cron and logging box triggers three collector boxes (Bluesky, 4chan, YouTube), each labeled with its HTTP library. Each collector exchanges requests with its platform API (Bluesky XRPC, 4chan JSON API, YouTube Data API v3) and writes to shared raw JSONL storage with per-collector seen-sets.}
+\end{figure}
+
+\section{Measurements and Analysis}
+We score sentiment with a lexicon-based tool first (VADER), checking its output by hand on a small sample from each platform, since 4chan's sarcasm often fools simple keyword-based tools. If accuracy is too low, we fall back to a transformer-based classifier instead, similar to prior work that analyzed AI-related sentiment across platforms this way \cite{Appiah2025Public}. Each record is marked as falling inside or outside a $\pm$3-day window around a known event, so we can check whether sentiment shifts around company news. We then compare sentiment across platforms and labs using non-parametric tests (e.g.\ Mann-Whitney U).
+
+\section{Feasibility and Volume Estimates}
+Table~\ref{tab:volume} gives steady-state daily request rates (well inside every limit) and realistic weekly record volumes; only a small subset of raw 4chan volume mentions either lab. These are theoretical estimates, not a live measurement; we plan to calibrate real rates once deployed.
+\begin{table}[t]
+\caption{Steady-state request rate and weekly volume per source. Bluesky is
+measured from one day of real collection, extrapolated $\times 7$; 4chan and
+YouTube remain rate-limit-based estimates.}
+\label{tab:volume}
+\footnotesize
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+Source & Requests/day & Records/week (est.) \\
+\midrule
+Bluesky & 288 logins + $\sim$600 searches & $\sim$21{,}021 posts (measured, 1-day $\times$ 7) \\
+4chan (/g/) & 144 + 60--150 fetches & 14k--35k raw / 1.05k--3.5k relevant \\
+YouTube & $\sim$650/10k quota units & 21--56 videos, 1.05k--5.6k comments \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Napkin math.} \emph{Bluesky:} measured from one day of collection
+under our original two-term search: 3{,}003 posts/day, extrapolated to
+$\approx$21{,}021/week --- roughly 10$\times$ our original rate-limit
+estimate (1{,}050--2{,}450/week). Our planned six-term expansion and backfill
+(Section~2.1) will likely raise this further. \emph{4chan:} one
+\texttt{archive.json} poll per 10 min $=$ 144/day; 60--150 newly archived
+threads/day $\times$ $\sim$33 posts/thread $\approx$ 2{,}000--5{,}000
+posts/day $=$ 14{,}000--35{,}000/week, 7.5--10\% of which (1{,}050--3{,}500)
+mention either lab. \emph{YouTube:} 3--8 new relevant videos/day $\times$ 7
+$=$ 21--56/week, at 50--100 comments/video $=$ 1{,}050--5{,}600 comments/week.
+
+Per week this is roughly $\sim$21{,}021 Bluesky posts, 14{,}000--35{,}000 raw
+4chan posts (of which an estimated 1{,}050--3{,}500 mention one of the two
+labs), and 21--56 YouTube videos with 1{,}050--5{,}600 comments. At
+$\sim$1.5~KB/record, the $\sim$36k--62k records/week total is roughly
+54--93~MB/week, trivial for the shared VM.
+
+\subsection{Completeness and Sampling Bias}
+
+Our keyword list changed mid-collection (Section~1), expanded from two terms
+to six. This is fully backfilled for 4chan (filtered client-side from
+already-stored raw data). For Bluesky, we plan to backfill the four new terms
+via historical search (Section~2.1) before final analysis. It is not
+backfilled for YouTube's discovery-search path (Section~2.3), so our earlier
+YouTube discovery coverage is biased toward ``OpenAI'' and ``Anthropic''
+specifically; we flag this rather than correct it, given quota constraints.
+
+\section{Team and Timeline}
+Work divides one collector per person: Om Waikar owns Bluesky auth, Atharva
+Tupe owns 4chan archive diffing, and Samruddhi Navale owns YouTube
+playlist-walking, sharing a common JSONL writer, logger, and seen-set module.
+Collectors run continuously through Oct 6, ahead of the Oct 7 deadline.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

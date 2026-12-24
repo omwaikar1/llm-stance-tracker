@@ -1,0 +1,307 @@
+item,post_id,source,lab,model_stance,model_openai,model_anthropic,cell_size,cell_count,weight,day,annotators
+1,at://did:plc:zwanjrvf2iciwe6x3vsbz2w4/app.bsky.feed.post/3mx7xbkbk722i,bluesky,anthropic,negative,not_about,negative,40091.0,40091,1.0,2026-10-06,atharva
+2,Ugxa4XIhZXChymt3ycx4AaABAg,youtube,anthropic,neutral,not_about,neutral,3534.0,3534,1.0,2026-11-16,atharva
+3,g/110267881,4chan,anthropic,negative,negative,negative,7430.277,3931,1.0,2026-11-08,atharva
+4,UgzGJ54pT8v7N6VlB-l4AaABAg,youtube,openai,neutral,neutral,not_about,3878.0,3878,1.0,2026-11-02,atharva om sam
+5,at://did:plc:ugyj5xhkvb6v2j43ha7ibbct/app.bsky.feed.post/3mz3vkrxk7d25,bluesky,openai,negative,negative,not_about,48779.0,48779,1.0,2026-10-30,atharva
+6,at://did:plc:uewxgchsjy4kmtu7dcxa77us/app.bsky.feed.post/3n222stlslh2x,bluesky,anthropic,negative,not_about,negative,40091.0,40091,1.0,2026-11-11,sam
+7,Ugyu7YPQU4XSDbkKCnV4AaABAg,youtube,anthropic,neutral,not_about,neutral,3534.0,3534,1.0,2026-11-07,atharva
+8,at://did:plc:2to63cunlxajyzjq5jx7tbq5/app.bsky.feed.post/3mwqm3wwoac2s,bluesky,anthropic,negative,not_about,negative,40091.0,40091,1.0,2026-09-30,atharva
+9,at://did:plc:uygwwp6zeuzkacfpmn5tek2m/app.bsky.feed.post/3n23tttdrif2t,bluesky,anthropic,neutral,neutral,neutral,72850.0,72850,1.0,2026-11-12,atharva om sam
+10,Ugydr_KlId7QxEpNY1l4AaABAg,youtube,openai,neutral,neutral,not_about,3878.0,3878,1.0,2026-11-01,sam
+11,Ugx3Q7EeWh7sYIX8rr14AaABAg,youtube,anthropic,neutral,neutral,neutral,3534.0,3534,1.0,2026-10-09,om
+12,at://did:plc:qomkdnxrqw3gkbytdxea5z65/app.bsky.feed.post/3n2s26v2sdr2s,bluesky,openai,positive,positive,not_about,13183.0,13183,1.0,2026-11-21,atharva om sam
+13,at://did:plc:whozfpub3enemfz7zkmayrtk/app.bsky.feed.post/3mymp76s77k2n,bluesky,openai,neutral,neutral,not_about,51124.0,51124,1.0,2026-10-24,atharva
+14,g/109970340,4chan,openai,negative,negative,not_about,15825.986,4349,6.369,2026-10-03,atharva
+15,UgzMMfI4rgG6wbG3d414AaABAg,youtube,anthropic,negative,neutral,negative,3502.0,3502,1.0,2026-10-30,sam
+16,Ugwga4DSQXhUeru3-aN4AaABAg,youtube,openai,neutral,neutral,not_about,3878.0,3878,1.0,2026-10-15,sam
+17,g/110203147,4chan,anthropic,positive,not_about,positive,3471.601,3124,1.0,2026-10-30,atharva om sam
+18,g/110359823,4chan,anthropic,positive,negative,positive,3471.601,3124,1.0,2026-11-17,om
+19,UgzW4VNPMXXg5zeZJJ94AaABAg,youtube,openai,positive,positive,not_about,1082.0,1082,1.0,2026-11-17,atharva om sam
+20,Ugw3-F84EsDM2ol4qut4AaABAg,youtube,anthropic,negative,negative,negative,3502.0,3502,1.0,2026-10-10,om
+21,g/110101081,4chan,anthropic,negative,not_about,negative,7430.277,3931,1.0,2026-10-18,om
+22,at://did:plc:wzlw5nsbpcebsiccs6iu7ipj/app.bsky.feed.post/3n27esd667k2e,bluesky,openai,negative,negative,not_about,48779.0,48779,1.0,2026-11-13,sam
+23,g/110107225,4chan,anthropic,positive,negative,positive,3471.601,3124,1.0,2026-10-19,sam
+24,g/110197472,4chan,openai,neutral,neutral,neutral,9159.036,2856,1.0,2026-10-31,om
+25,at://did:plc:acy4bywuzyjw2lro2veqmnfi/app.bsky.feed.post/3myawoiflcs24,bluesky,openai,negative,negative,not_about,48779.0,48779,1.0,2026-10-19,atharva om sam
+26,at://did:plc:j22a6b57hcrkrmjgsihslkwe/app.bsky.feed.post/3mxkzmuklzs22,bluesky,openai,positive,positive,not_about,13183.0,13183,1.0,2026-10-11,atharva
+27,UgxyupUYw5SU_PSXTUd4AaABAg,youtube,openai,neutral,neutral,not_about,3878.0,3878,1.0,2026-11-01,atharva om sam
+28,UgwTOqaqmPt8NQ9h80F4AaABAg,youtube,openai,positive,positive,not_about,1082.0,1082,1.0,2026-10-09,atharva om sam
+29,UgwN6sY5R8E8Bn-I9194AaABAg,youtube,openai,neutral,neutral,not_about,3878.0,3878,1.0,2026-10-09,sam
+30,UgynoS3HULF6rheql0J4AaABAg,youtube,anthropic,positive,not_about,positive,1102.0,1102,1.0,2026-10-29,atharva
+31,g/110131530,4chan,openai,negative,negative,not_about,15825.986,4349,8.53,2026-10-22,atharva
+32,at://did:plc:i2xikuylmym5lagwxbmcp77n/app.bsky.feed.post/3mxhah6cr5625,bluesky,openai,neutral,neutral,neutral,51124.0,51124,1.0,2026-10-09,atharva om sam
+33,g/110286009,4chan,anthropic,neutral,neutral,neutral,5661.766,4784,1.0,2026-11-10,atharva
+34,g/110349578,4chan,openai,neutral,neutral,neutral,9159.036,2856,5.995,2026-11-16,om
+35,at://did:plc:egoop22szzob7mszd3pfgdww/app.bsky.feed.post/3mxzbegxeol2z,bluesky,anthropic,negative,not_about,negative,40091.0,40091,1.0,2026-10-16,sam
+36,UgxAvMK2_qaK1vb74E14AaABAg,youtube,anthropic,positive,not_about,positive,1102.0,1102,1.0,2026-11-19,sam
+37,g/110167748,4chan,openai,positive,positive,not_about,2400.518,1000,6.814,2026-10-27,sam
+38,UgyHSwB0iYWSOT-GtCB4AaABAg,youtube,anthropic,positive,negative,positive,1102.0,1102,1.0,2026-11-18,atharva
+39,UgyDI4cZ68Qf00cKG7N4AaABAg,youtube,anthropic,neutral,not_about,neutral,3534.0,3534,1.0,2026-10-23,sam
+40,g/110394634,4chan,openai,positive,positive,positive,2400.518,1000,1.0,2026-11-22,sam
+41,at://did:plc:hy3hwbp74lh5xg7ms4xgz7d5/app.bsky.feed.post/3mzvpxmj77q2z,bluesky,anthropic,neutral,neutral,neutral,72850.0,72850,1.0,2026-11-09,atharva om sam
+42,g/110178530,4chan,anthropic,negative,not_about,negative,7430.277,3931,1.0,2026-10-29,atharva
+43,UgyADAIH0kKovbSldL54AaABAg,youtube,anthropic,negative,not_about,negative,3502.0,3502,1.0,2026-11-20,atharva
+44,UgwTQRYHjJwBTzdKoF14AaABAg,youtube,anthropic,positive,not_about,positive,1102.0,1102,1.0,2026-11-14,atharva om sam
+45,g/110072639,4chan,anthropic,negative,not_about,negative,7430.277,3931,1.0,2026-10-15,atharva
+46,g/110294567,4chan,anthropic,neutral,not_about,neutral,5661.766,4784,1.0,2026-11-11,atharva om sam
+47,UgwLJ9qR8G1iU1paqut4AaABAg,youtube,anthropic,negative,not_about,negative,3502.0,3502,1.0,2026-11-19,atharva om sam
+48,Ugym9FAFSbi1VfG3Wq14AaABAg,youtube,openai,positive,positive,not_about,1082.0,1082,1.0,2026-11-20,om
+49,at://did:plc:jthsdowfqvi3fngrlabcrvrv/app.bsky.feed.post/3n2m3jz23kd2i,bluesky,openai,neutral,neutral,not_about,51124.0,51124,1.0,2026-11-18,om
+50,at://did:plc:7ulvfivtwpeyzrulmklriyon/app.bsky.feed.post/3mxgcrmpn222c,bluesky,anthropic,positive,not_about,positive,29263.0,29263,1.0,2026-10-09,om
+51,g/110101332,4chan,openai,positive,positive,not_about,2400.518,1000,6.201,2026-10-19,atharva
+52,UgxaXKWvwKbjIh7i8hd4AaABAg,youtube,anthropic,negative,not_about,negative,3502.0,3502,1.0,2026-11-19,sam
+53,UgzoGoi2tgJIKuWDPz14AaABAg,youtube,openai,positive,positive,not_about,1082.0,1082,1.0,2026-10-01,om
+54,UgwAC7Wja1TmDmpjRoR4AaABAg,youtube,openai,neutral,neutral,not_about,3878.0,3878,1.0,2026-10-06,sam
+55,at://did:plc:23v2gxt7ur5sgtj5jwwz3lmi/app.bsky.feed.post/3mx2y77kxtc2w,bluesky,openai,negative,negative,not_about,48779.0,48779,1.0,2026-10-04,atharva
+56,g/110298868,4chan,anthropic,neutral,not_about,neutral,5661.766,4784,1.0,2026-11-11,atharva om sam
+57,Ugwbcal8aDUWi0Q-DQV4AaABAg,youtube,anthropic,neutral,not_about,neutral,3534.0,3534,1.0,2026-11-20,om
+58,at://did:plc:f3czlajnwith77tbatzqtckk/app.bsky.feed.post/3mywvz6f7dk2z,bluesky,openai,positive,positive,not_about,13183.0,13183,1.0,2026-10-28,om
+59,g/110288113,4chan,openai,positive,positive,not_about,2400.518,1000,1.0,2026-11-10,om
+60,at://did:plc:ootusrnpre35v2nlowrwxdsm/app.bsky.feed.post/3mz5sfscxfl2f,bluesky,anthropic,negative,not_about,negative,40091.0,40091,1.0,2026-10-31,sam
+61,Ugw-3Iu34xLs-OijP7V4AaABAg,youtube,openai,positive,positive,not_about,1082.0,1082,1.0,2026-11-03,om
+62,at://did:plc:trelkgeehl3tkb7ujaoan2r3/app.bsky.feed.post/3n22j4uh3hx2t,bluesky,openai,positive,positive,not_about,13183.0,13183,1.0,2026-11-11,om
+63,at://did:plc:7sdsbixwo3jcy7pji2xm2y42/app.bsky.feed.post/3myfu7yya2s2y,bluesky,openai,negative,negative,not_about,48779.0,48779,1.0,2026-10-21,atharva om sam
+64,at://did:plc:qfwinostecndnbvwwunsmihi/app.bsky.feed.post/3mx5mbej2ok2t,bluesky,anthropic,positive,not_about,positive,29263.0,29263,1.0,2026-10-06,om
+65,at://did:plc:fxohvr2gu4xvlnbliqcp2zua/app.bsky.feed.post/3mzll3jn6wr26,bluesky,anthropic,neutral,not_about,neutral,72850.0,72850,1.0,2026-11-05,om
+66,g/109953364,4chan,openai,neutral,neutral,neutral,9159.036,2856,1.0,2026-10-01,om
+67,UgwpzvPm54JLceX47oB4AaABAg,youtube,anthropic,positive,not_about,positive,1102.0,1102,1.0,2026-11-17,sam
+68,at://did:plc:gflevrnbp44fo55twfatwqvg/app.bsky.feed.post/3mz4kcuxu522b,bluesky,openai,neutral,neutral,not_about,51124.0,51124,1.0,2026-10-30,om
+69,UgzW18CdOyeo_6JlBEt4AaABAg,youtube,openai,neutral,neutral,neutral,3878.0,3878,1.0,2026-10-09,atharva
+70,at://did:plc:mlfzx5bnj5pp4yj35mk37h2r/app.bsky.feed.post/3n2p6vsksa22a,bluesky,anthropic,neutral,not_about,neutral,72850.0,72850,1.0,2026-11-19,atharva om sam
+71,Ugy7LxU_b2-e6Cp-7494AaABAg,youtube,anthropic,negative,not_about,negative,3502.0,3502,1.0,2026-11-04,om
+72,at://did:plc:qgw6wp2ahwgulljocsmvpo62/app.bsky.feed.post/3my2du5bf5c2x,bluesky,openai,positive,positive,not_about,13183.0,13183,1.0,2026-10-17,atharva
+73,g/110039575,4chan,openai,neutral,neutral,neutral,9159.036,2856,1.0,2026-10-12,sam
+74,g/110191998,4chan,anthropic,negative,not_about,negative,7430.277,3931,1.0,2026-10-29,sam
+75,g/110363605,4chan,openai,negative,negative,not_about,15825.986,4349,7.961,2026-11-18,atharva om sam
+76,at://did:plc:6mnfra5zgec7b2hj24f5dql7/app.bsky.feed.post/3mzju7tkdek26,bluesky,openai,negative,negative,not_about,48779.0,48779,1.0,2026-11-05,sam
+77,g/110267193,4chan,openai,neutral,neutral,not_about,9159.036,2856,6.554,2026-11-08,atharva om sam
+78,at://did:plc:ydot3vddfoguw4hs6eeqz3mk/app.bsky.feed.post/3mxi24mgrrc2r,bluesky,anthropic,neutral,not_about,neutral,72850.0,72850,1.0,2026-10-09,om
+79,at://did:plc:awldvmpqmt5lr6qexoyv5ok6/app.bsky.feed.post/3mxs2c3cuzw2n,bluesky,openai,neutral,neutral,not_about,51124.0,51124,1.0,2026-10-13,sam
+80,at://did:plc:wp7ri5ld2cstlpfmoaehkng6/app.bsky.feed.post/3myawhcqaal2d,bluesky,openai,positive,positive,not_about,13183.0,13183,1.0,2026-10-19,atharva
+81,at://did:plc:57j4dnzyvdjl2bici4u3oero/app.bsky.feed.post/3mxuckk2clt2f,bluesky,anthropic,positive,not_about,positive,29263.0,29263,1.0,2026-10-14,atharva
+82,g/109982460,4chan,openai,negative,negative,not_about,15825.986,4349,5.675,2026-10-05,atharva
+83,at://did:plc:zgh42tgpzddqoi3awnsetwau/app.bsky.feed.post/3mzgsamzxpk25,bluesky,anthropic,positive,not_about,positive,29263.0,29263,1.0,2026-11-03,atharva
+84,g/110049038,4chan,anthropic,positive,not_about,positive,3471.601,3124,1.0,2026-10-13,atharva
+85,g/110031199,4chan,openai,negative,negative,negative,15825.986,4349,1.0,2026-10-11,atharva
+86,g/110372684,4chan,anthropic,positive,negative,positive,3471.601,3124,1.0,2026-11-20,sam
+87,at://did:plc:3u5uouyhjx73mply73hue57j/app.bsky.feed.post/3myklzouwvw2p,bluesky,anthropic,neutral,not_about,neutral,72850.0,72850,1.0,2026-10-23,om
+88,g/110011994,4chan,anthropic,neutral,not_about,neutral,5661.766,4784,1.0,2026-10-08,atharva om sam
+89,g/110026848,4chan,openai,negative,negative,not_about,15825.986,4349,5.54,2026-10-10,om
+90,UgzwEF_yOGPr74TH1MR4AaABAg,youtube,anthropic,neutral,not_about,neutral,3534.0,3534,1.0,2026-11-20,sam
+91,g/110087037,4chan,anthropic,positive,neutral,positive,3471.601,3124,1.0,2026-10-17,sam
+92,Ugxw8nwp4mqYaKDNiPx4AaABAg,youtube,anthropic,neutral,not_about,neutral,3534.0,3534,1.0,2026-09-28,sam
+93,UgxtgS2SkcjGdSrt1K94AaABAg,youtube,anthropic,positive,not_about,positive,1102.0,1102,1.0,2026-11-19,atharva
+94,at://did:plc:pnpzjugyw5cdml7psgspuvsw/app.bsky.feed.post/3n26ssdk4s22o,bluesky,anthropic,positive,not_about,positive,29263.0,29263,1.0,2026-11-13,atharva
+95,Ugzo614CFqCG84jK3g54AaABAg,youtube,openai,negative,negative,not_about,6088.0,6088,1.0,2026-09-30,atharva
+96,Ugy9Sz0uv-E75RxgnSB4AaABAg,youtube,openai,neutral,neutral,not_about,3878.0,3878,1.0,2026-10-09,atharva om sam
+97,UgwjNIrcLwMuKtV0Jct4AaABAg,youtube,openai,positive,positive,not_about,1082.0,1082,1.0,2026-10-09,sam
+98,g/110147549,4chan,anthropic,neutral,not_about,neutral,5661.766,4784,1.0,2026-10-24,sam
+99,g/110382908,4chan,anthropic,positive,not_about,positive,3471.601,3124,1.0,2026-11-21,atharva om sam
+100,UgwGIobbYDtKiSNeOxh4AaABAg,youtube,anthropic,negative,not_about,negative,3502.0,3502,1.0,2026-11-20,atharva
+101,UgwLgWFNdrVIasn7HDJ4AaABAg,youtube,anthropic,positive,not_about,positive,1102.0,1102,1.0,2026-10-23,atharva om sam
+102,g/109929445,4chan,anthropic,negative,not_about,negative,7430.277,3931,1.0,2026-09-28,atharva om sam
+103,at://did:plc:nn5vetzjmmbqm53jukhg5hpi/app.bsky.feed.post/3mzyackvfpk2x,bluesky,openai,negative,negative,not_about,48779.0,48779,1.0,2026-11-10,om
+104,at://did:plc:wklbzymav5fyfvo6fo5vqq75/app.bsky.feed.post/3mxxqdnjjg22h,bluesky,openai,neutral,neutral,not_about,51124.0,51124,1.0,2026-10-16,atharva
+105,at://did:plc:trhjj446einjxpgfobmjesgd/app.bsky.feed.post/3n2ly75ljcb2d,bluesky,anthropic,negative,negative,negative,40091.0,40091,1.0,2026-11-18,atharva
+106,UgzD1DxIPXX9DqouFAN4AaABAg,youtube,anthropic,positive,not_about,positive,1102.0,1102,1.0,2026-11-20,sam
+107,UgwUAAlvjLKAWQO-NdZ4AaABAg,youtube,openai,neutral,neutral,neutral,3878.0,3878,1.0,2026-10-09,om
+108,at://did:plc:iuyg4r7l3ur53au7s7ydiawq/app.bsky.feed.post/3my2hwcpka22o,bluesky,openai,positive,positive,not_about,13183.0,13183,1.0,2026-10-17,atharva
+109,at://did:plc:u2nyx2xrvvpa4ggrab4vgopv/app.bsky.feed.post/3n2erpq4zwk2g,bluesky,openai,neutral,neutral,not_about,51124.0,51124,1.0,2026-11-15,atharva om sam
+110,at://did:plc:6mnyssygmynn5pwlmn3wsas6/app.bsky.feed.post/3mznk5vwgx726,bluesky,anthropic,positive,not_about,positive,29263.0,29263,1.0,2026-11-06,atharva om sam
+111,Ugy7H9DKQOWIum9Fyqd4AaABAg,youtube,openai,negative,negative,negative,6088.0,6088,1.0,2026-10-10,atharva
+112,UgxNGK9XDJ6EkQ3wg3V4AaABAg,youtube,anthropic,positive,not_about,positive,1102.0,1102,1.0,2026-11-20,atharva om sam
+113,UgzJ5eysQDI8XkhNwHV4AaABAg,youtube,anthropic,neutral,not_about,neutral,3534.0,3534,1.0,2026-11-14,atharva
+114,g/109940120,4chan,anthropic,positive,negative,positive,3471.601,3124,1.0,2026-09-30,atharva om sam
+115,g/110272401,4chan,openai,positive,positive,positive,2400.518,1000,1.0,2026-11-09,sam
+116,Ugwlr7ZUZZ_9OSBdw8t4AaABAg,youtube,openai,negative,negative,not_about,6088.0,6088,1.0,2026-11-21,om
+117,Ugw2IThhowSSKfv5GgZ4AaABAg,youtube,anthropic,neutral,not_about,neutral,3534.0,3534,1.0,2026-11-21,atharva om sam
+118,UgwHr5j8BWTn_kfcQD14AaABAg,youtube,openai,negative,negative,negative,6088.0,6088,1.0,2026-11-20,om
+119,UgwB4uTUIpzTmSkHiOZ4AaABAg,youtube,openai,negative,negative,negative,6088.0,6088,1.0,2026-10-24,atharva
+120,g/110076208,4chan,anthropic,positive,not_about,positive,3471.601,3124,1.0,2026-10-16,atharva om sam
+121,at://did:plc:3hize7h6looy4jttapbuh537/app.bsky.feed.post/3mxvpwwcmus2s,bluesky,anthropic,neutral,not_about,neutral,72850.0,72850,1.0,2026-10-15,atharva om sam
+122,at://did:plc:ecquaoqrdzzlb32ktmvfq3bu/app.bsky.feed.post/3mx7yimae4c2z,bluesky,openai,negative,negative,not_about,48779.0,48779,1.0,2026-10-06,om
+123,g/110236811,4chan,anthropic,negative,negative,negative,7430.277,3931,5.809,2026-11-04,sam
+124,at://did:plc:diwavkkkn65d7ptmfk7ugqld/app.bsky.feed.post/3mxfgz3nkdcan,bluesky,anthropic,neutral,not_about,neutral,72850.0,72850,1.0,2026-10-08,atharva
+125,at://did:plc:2wzcvs65wtf4lvyy3t7ogcas/app.bsky.feed.post/3myhc24rgoh2f,bluesky,openai,neutral,neutral,not_about,51124.0,51124,1.0,2026-10-22,sam
+126,at://did:plc:z3rfr3zmmixlafdyogfzvtbw/app.bsky.feed.post/3n2mknpleoagv,bluesky,anthropic,neutral,not_about,neutral,72850.0,72850,1.0,2026-11-18,om
+127,g/110058358,4chan,anthropic,positive,not_about,positive,3471.601,3124,1.0,2026-10-14,om
+128,UgxK13WdAEsuLtGrIQN4AaABAg,youtube,openai,neutral,neutral,neutral,3878.0,3878,1.0,2026-10-09,atharva om sam
+129,g/110284223,4chan,openai,negative,negative,not_about,15825.986,4349,1.0,2026-11-10,atharva
+130,at://did:plc:43fdk46qa5gsokzygzildsaq/app.bsky.feed.post/3mztekr3mlf26,bluesky,openai,neutral,neutral,not_about,51124.0,51124,1.0,2026-11-08,om
+131,g/110061347,4chan,openai,positive,positive,neutral,2400.518,1000,1.0,2026-10-15,om
+132,UgxyxNWm4iEZ4WCezAV4AaABAg,youtube,anthropic,negative,not_about,negative,3502.0,3502,1.0,2026-10-06,om
+133,g/110293728,4chan,openai,negative,negative,not_about,15825.986,4349,1.0,2026-11-11,om
+134,at://did:plc:lrbbrrxsrnrfwvkttgjsajpd/app.bsky.feed.post/3n2k4jdj4cq2l,bluesky,openai,neutral,neutral,not_about,51124.0,51124,1.0,2026-11-17,atharva om sam
+135,at://did:plc:bqrjgvev5nxcry5skbhikfjn/app.bsky.feed.post/3mzjgidadbc2q,bluesky,openai,positive,positive,not_about,13183.0,13183,1.0,2026-11-04,atharva om sam
+136,at://did:plc:eku6ikfpkjp74xxdok625p7j/app.bsky.feed.post/3n2ohtflf6324,bluesky,anthropic,positive,not_about,positive,29263.0,29263,1.0,2026-11-19,atharva om sam
+137,at://did:plc:b2gzd45jxtdaqz7qchrm2cew/app.bsky.feed.post/3mxzfa6quzk2i,bluesky,anthropic,negative,not_about,negative,40091.0,40091,1.0,2026-10-16,atharva om sam
+138,Ugz3ZuXRslQcjMuXP7h4AaABAg,youtube,openai,negative,negative,not_about,6088.0,6088,1.0,2026-09-30,sam
+139,g/110217964,4chan,openai,neutral,neutral,not_about,9159.036,2856,1.0,2026-11-03,om
+140,g/109987886,4chan,anthropic,neutral,not_about,neutral,5661.766,4784,1.0,2026-10-05,atharva
+141,UgwilIZYijIJvuwMO6V4AaABAg,youtube,openai,positive,positive,not_about,1082.0,1082,1.0,2026-10-01,om
+142,g/109933475,4chan,openai,positive,positive,negative,2400.518,1000,1.0,2026-10-02,atharva
+143,UgyDASfQhf4HhIjq8-V4AaABAg,youtube,openai,neutral,neutral,not_about,3878.0,3878,1.0,2026-11-18,atharva
+144,at://did:plc:rbabliwvqexlbfwmfqqhcuvj/app.bsky.feed.post/3n2spb6fbdo2w,bluesky,openai,positive,positive,not_about,13183.0,13183,1.0,2026-11-21,atharva
+145,at://did:plc:idnlbkseyta3pjtbw67uyzwr/app.bsky.feed.post/3mzgirhqomk2w,bluesky,anthropic,positive,not_about,positive,29263.0,29263,1.0,2026-11-03,sam
+146,at://did:plc:f6op6gjqeqa3kcns5wgnpj3m/app.bsky.feed.post/3mykxkeaxst2g,bluesky,openai,negative,negative,not_about,48779.0,48779,1.0,2026-10-23,om
+147,UgxaxPf_2ox7rPMBEYt4AaABAg,youtube,openai,positive,positive,not_about,1082.0,1082,1.0,2026-11-17,atharva
+148,UgxoskvVlvguZge6PJR4AaABAg,youtube,anthropic,negative,negative,negative,3502.0,3502,1.0,2026-10-09,atharva om sam
+149,g/110022439,4chan,anthropic,negative,negative,negative,7430.277,3931,5.54,2026-10-10,atharva om sam
+150,Ugy7cURIPZ9l1i4IA0x4AaABAg,youtube,anthropic,negative,negative,negative,3502.0,3502,1.0,2026-10-09,om
+151,at://did:plc:wdmdallv7uvb5auiaawzf6dn/app.bsky.feed.post/3mxgtmi4ge523,bluesky,anthropic,positive,not_about,positive,29263.0,29263,1.0,2026-10-09,atharva om sam
+152,g/110044501,4chan,openai,neutral,neutral,neutral,9159.036,2856,1.0,2026-10-12,om
+153,g/110150384,4chan,openai,positive,positive,not_about,2400.518,1000,7.251,2026-10-24,sam
+154,UgwpGjyxdX7czz-nUbh4AaABAg,youtube,anthropic,positive,not_about,positive,1102.0,1102,1.0,2026-11-20,atharva om sam
+155,g/110325645,4chan,anthropic,neutral,neutral,neutral,5661.766,4784,1.0,2026-11-14,om
+156,at://did:plc:zlctlmcmbw2xcacv33abhqxf/app.bsky.feed.post/3n2tlwvgo2k2y,bluesky,openai,neutral,neutral,not_about,51124.0,51124,1.0,2026-11-21,atharva
+157,g/110248313,4chan,anthropic,negative,negative,negative,7430.277,3931,1.0,2026-11-08,sam
+158,UgwaGj_Vvw224e-r6_54AaABAg,youtube,openai,positive,positive,not_about,1082.0,1082,1.0,2026-11-17,sam
+159,at://did:plc:offzndfx4scswa4z2pkdzsow/app.bsky.feed.post/3n2iab3u3dv25,bluesky,anthropic,neutral,not_about,neutral,72850.0,72850,1.0,2026-11-17,sam
+160,UgwOBA0fdYg29MeVT254AaABAg,youtube,openai,negative,negative,not_about,6088.0,6088,1.0,2026-10-01,atharva
+161,g/109993947,4chan,openai,negative,negative,not_about,15825.986,4349,1.0,2026-10-06,sam
+162,UgzOGbk0yJuJq2nTkQF4AaABAg,youtube,anthropic,positive,not_about,positive,1102.0,1102,1.0,2026-11-19,sam
+163,g/110082907,4chan,anthropic,neutral,not_about,neutral,5661.766,4784,1.0,2026-10-16,atharva
+164,UgxZlaHsx-_fYCeqpxV4AaABAg,youtube,openai,negative,negative,negative,6088.0,6088,1.0,2026-11-07,sam
+165,g/110177340,4chan,anthropic,negative,neutral,negative,7430.277,3931,1.0,2026-10-28,om
+166,at://did:plc:zkdjneg7kggym7ujme65drbh/app.bsky.feed.post/3n2fibna6ds2h,bluesky,openai,neutral,neutral,neutral,51124.0,51124,1.0,2026-11-16,sam
+167,at://did:plc:kop4b22tkuy7ceen45nt5jr6/app.bsky.feed.post/3n2bm2sz3js25,bluesky,anthropic,neutral,not_about,neutral,72850.0,72850,1.0,2026-11-14,om
+168,at://did:plc:di6k76nwomizzaqr7ygwinro/app.bsky.feed.post/3n2acrdegop2g,bluesky,openai,positive,positive,not_about,13183.0,13183,1.0,2026-11-14,atharva om sam
+169,g/110099019,4chan,anthropic,neutral,not_about,neutral,5661.766,4784,1.0,2026-10-19,atharva
+170,at://did:plc:pud4m3cswelaqcixswwafiup/app.bsky.feed.post/3mymudbzkid26,bluesky,anthropic,neutral,not_about,neutral,72850.0,72850,1.0,2026-10-24,atharva
+171,at://did:plc:hgtggvtniq3cfadktplxvykh/app.bsky.feed.post/3mypwive4gt2g,bluesky,anthropic,negative,not_about,negative,40091.0,40091,1.0,2026-10-25,om
+172,Ugz_19JKTIHQNn2SjRB4AaABAg,youtube,openai,negative,negative,not_about,6088.0,6088,1.0,2026-11-01,sam
+173,at://did:plc:feqs3mebat3xncmf2aznz7fk/app.bsky.feed.post/3mz5czwqork2c,bluesky,anthropic,negative,not_about,negative,40091.0,40091,1.0,2026-10-31,atharva om sam
+174,g/110350548,4chan,openai,negative,negative,not_about,15825.986,4349,1.0,2026-11-17,atharva
+175,g/110228105,4chan,openai,negative,negative,negative,15825.986,4349,1.0,2026-11-09,om
+176,g/110172077,4chan,anthropic,neutral,not_about,neutral,5661.766,4784,1.0,2026-10-27,sam
+177,UgzkRX90xgQcMZD9y894AaABAg,youtube,openai,negative,negative,not_about,6088.0,6088,1.0,2026-11-18,om
+178,g/110337743,4chan,openai,negative,negative,not_about,15825.986,4349,6.991,2026-11-15,sam
+179,g/110063262,4chan,openai,negative,negative,not_about,15825.986,4349,1.0,2026-10-15,atharva om sam
+180,at://did:plc:kbv4bm5hryvrzio3sftcgao5/app.bsky.feed.post/3mxzyjjcsx22w,bluesky,anthropic,negative,negative,negative,40091.0,40091,1.0,2026-10-17,sam
+181,UgzppHFpi5WB1nZJkrp4AaABAg,youtube,openai,negative,negative,not_about,6088.0,6088,1.0,2026-10-09,sam
+182,UgxLGxpflqOC24rHTBZ4AaABAg,youtube,openai,positive,positive,not_about,1082.0,1082,1.0,2026-11-16,sam
+183,g/110298308,4chan,openai,positive,positive,not_about,2400.518,1000,9.455,2026-11-12,sam
+184,Ugy-QlhTdW7dG5oA0V14AaABAg,youtube,anthropic,negative,not_about,negative,3502.0,3502,1.0,2026-10-30,atharva
+185,g/109937679,4chan,openai,neutral,neutral,neutral,9159.036,2856,1.0,2026-10-01,atharva om sam
+186,Ugz_He-k51USDsK16GJ4AaABAg,youtube,anthropic,neutral,not_about,neutral,3534.0,3534,1.0,2026-11-21,om
+187,g/110325030,4chan,anthropic,negative,not_about,negative,7430.277,3931,1.0,2026-11-14,atharva
+188,g/110213026,4chan,openai,neutral,neutral,neutral,9159.036,2856,1.0,2026-11-01,om
+189,g/110230451,4chan,anthropic,positive,not_about,positive,3471.601,3124,1.0,2026-11-03,om
+190,Ugw-1VWEuq3avgWejR54AaABAg,youtube,openai,positive,positive,not_about,1082.0,1082,1.0,2026-10-10,sam
+191,at://did:plc:o7a6udbeo2kzqkfptk53yluh/app.bsky.feed.post/3n2amrirfms2t,bluesky,anthropic,positive,not_about,positive,29263.0,29263,1.0,2026-11-14,om
+192,UgzHXKS0EXm82mFO3e14AaABAg,youtube,openai,negative,negative,not_about,6088.0,6088,1.0,2026-10-01,atharva
+193,UgyKkHegLGFEAVjII594AaABAg,youtube,anthropic,negative,negative,negative,3502.0,3502,1.0,2026-10-09,om
+194,Ugx2e4uqKZfY7SQCt5l4AaABAg,youtube,openai,negative,negative,negative,6088.0,6088,1.0,2026-11-21,atharva
+195,Ugx43mkjwXaCqjUvbFN4AaABAg,youtube,anthropic,negative,negative,negative,3502.0,3502,1.0,2026-10-09,sam
+196,at://did:plc:3rwz3xfw2crswgifqgc3g7zh/app.bsky.feed.post/3mzt5hotmwc2h,bluesky,anthropic,positive,not_about,positive,29263.0,29263,1.0,2026-11-08,om
+197,UgzEhLBq-_YE9tyLWOd4AaABAg,youtube,anthropic,neutral,not_about,neutral,3534.0,3534,1.0,2026-11-20,sam
+198,g/109915408,4chan,anthropic,negative,negative,negative,7430.277,3931,7.274,2026-09-28,om
+199,at://did:plc:moj6w5bd3uveb3eh4ejwv3jg/app.bsky.feed.post/3mypv4tfg6k2j,bluesky,openai,neutral,neutral,not_about,51124.0,51124,1.0,2026-10-25,atharva
+200,at://did:plc:ppxzeec7mddu2zh57wjqzquy/app.bsky.feed.post/3mxcibnfop52d,bluesky,openai,positive,positive,not_about,13183.0,13183,1.0,2026-10-07,atharva
+201,UgwDgdD84r0l3vUJz7t4AaABAg,youtube,openai,negative,negative,negative,6088.0,6088,1.0,2026-11-01,sam
+202,at://did:plc:pz4us7vjbzjjz3kgv6ru2s4f/app.bsky.feed.post/3mwo7d4lfu22x,bluesky,openai,negative,negative,not_about,48779.0,48779,1.0,2026-10-06,om
+203,UgytUou_o1E_m_10oZN4AaABAg,youtube,openai,neutral,neutral,not_about,3878.0,3878,1.0,2026-11-11,atharva
+204,g/110091958,4chan,openai,positive,positive,not_about,2400.518,1000,9.441,2026-10-17,sam
+205,Ugxw4qpmGlOXhMgwe9d4AaABAg,youtube,openai,positive,positive,not_about,1082.0,1082,1.0,2026-09-28,atharva
+206,at://did:plc:lc6hdhnjkgccd6ysi7e23pll/app.bsky.feed.post/3mzh2222gcx2k,bluesky,openai,positive,positive,not_about,13183.0,13183,1.0,2026-11-04,sam
+207,at://did:plc:yo5bmxnpdhvbhaqefxv6etk4/app.bsky.feed.post/3n2prvdhx3g22,bluesky,anthropic,positive,not_about,positive,29263.0,29263,1.0,2026-11-20,om
+208,UgxrmJtrZjOE3anOBEt4AaABAg,youtube,anthropic,negative,negative,negative,3502.0,3502,1.0,2026-10-09,atharva
+209,g/110403196,4chan,anthropic,negative,not_about,negative,7430.277,3931,1.0,2026-11-22,atharva
+210,g/110008891,4chan,openai,positive,positive,negative,2400.518,1000,1.0,2026-10-08,atharva
+211,at://did:plc:b5wlmgx76yumlb3mfz3p2pwe/app.bsky.feed.post/3mzdjt4vsgs2m,bluesky,anthropic,negative,not_about,negative,40091.0,40091,1.0,2026-11-02,om
+212,at://did:plc:vrlzk6e3ihvagkga5agb5jm2/app.bsky.feed.post/3mwnu4d4nas2i,bluesky,openai,neutral,neutral,neutral,51124.0,51124,1.0,2026-09-29,atharva
+213,g/110035126,4chan,openai,positive,positive,negative,2400.518,1000,1.0,2026-10-11,atharva om sam
+214,at://did:plc:lxyuyukapofrwyhsx7kcmgeh/app.bsky.feed.post/3myqngb5by62d,bluesky,anthropic,negative,not_about,negative,40091.0,40091,1.0,2026-10-26,sam
+215,Ugxea5mhsarOqX_Delx4AaABAg,youtube,anthropic,negative,not_about,negative,3502.0,3502,1.0,2026-11-11,atharva
+216,at://did:plc:iycexddu46ci42fbbm4wipci/app.bsky.feed.post/3mzvoa6gasj2r,bluesky,anthropic,neutral,not_about,neutral,72850.0,72850,1.0,2026-11-09,om
+217,UgyWllV-kJGqERTht6d4AaABAg,youtube,openai,neutral,neutral,not_about,3878.0,3878,1.0,2026-11-12,om
+218,at://did:plc:7so4krpz6yosvpolrfjunsxq/app.bsky.feed.post/3mxlden4wg72p,bluesky,openai,neutral,neutral,not_about,51124.0,51124,1.0,2026-10-11,atharva
+219,UgxpQ30dhe0QcOrdn5d4AaABAg,youtube,openai,positive,positive,not_about,1082.0,1082,1.0,2026-10-07,om
+220,g/110335490,4chan,anthropic,neutral,not_about,neutral,5661.766,4784,1.0,2026-11-15,atharva om sam
+221,g/110113912,4chan,anthropic,positive,not_about,positive,3471.601,3124,1.0,2026-10-20,atharva om sam
+222,UgydPxIQr9ucdHFVWKx4AaABAg,youtube,openai,positive,positive,not_about,1082.0,1082,1.0,2026-11-12,om
+223,at://did:plc:vq4ilt5a37mnj46lscqltftp/app.bsky.feed.post/3mz7upjigvm26,bluesky,anthropic,positive,not_about,positive,29263.0,29263,1.0,2026-11-01,om
+224,at://did:plc:ca76u45nqt47k3zbddt7aqoc/app.bsky.feed.post/3mzwc2a633k2q,bluesky,anthropic,neutral,not_about,neutral,72850.0,72850,1.0,2026-11-10,atharva
+225,at://did:plc:ddyp3xcqiccoylicmy3clahq/app.bsky.feed.post/3mxv72ybb2k2v,bluesky,openai,negative,negative,not_about,48779.0,48779,1.0,2026-10-15,om
+226,g/109933846,4chan,openai,negative,negative,positive,15825.986,4349,1.0,2026-09-29,sam
+227,UgwaYKgocLG2BkITTTF4AaABAg,youtube,openai,neutral,neutral,not_about,3878.0,3878,1.0,2026-10-16,sam
+228,g/110395680,4chan,anthropic,neutral,not_about,neutral,5661.766,4784,1.0,2026-11-22,sam
+229,g/110141071,4chan,anthropic,neutral,not_about,neutral,5661.766,4784,1.0,2026-10-23,om
+230,at://did:plc:pwqzivv2kgtrq7f4dvrkgpmz/app.bsky.feed.post/3mz4wb4slkc2k,bluesky,openai,negative,negative,not_about,48779.0,48779,1.0,2026-10-30,atharva
+231,UgwxXwNCIAcM_EBZg254AaABAg,youtube,anthropic,positive,not_about,positive,1102.0,1102,1.0,2026-11-18,sam
+232,g/110201008,4chan,openai,neutral,neutral,neutral,9159.036,2856,1.0,2026-10-31,sam
+233,g/110086734,4chan,anthropic,negative,not_about,negative,7430.277,3931,1.0,2026-10-17,sam
+234,g/109962644,4chan,anthropic,neutral,not_about,neutral,5661.766,4784,1.0,2026-10-02,sam
+235,at://did:plc:fcz6ww6bnhtmplfznrubhwy7/app.bsky.feed.post/3mzxnyruz5225,bluesky,anthropic,neutral,not_about,neutral,72850.0,72850,1.0,2026-11-10,sam
+236,UgxASNMsXq-Wvt7zBu14AaABAg,youtube,openai,neutral,neutral,neutral,3878.0,3878,1.0,2026-11-18,atharva om sam
+237,Ugz6USW4PPLJPIsMeZF4AaABAg,youtube,anthropic,positive,not_about,positive,1102.0,1102,1.0,2026-11-17,sam
+238,Ugx6MlTTifnLYgwIfyh4AaABAg,youtube,anthropic,neutral,not_about,neutral,3534.0,3534,1.0,2026-11-16,atharva
+239,g/110097091,4chan,openai,neutral,neutral,neutral,9159.036,2856,1.0,2026-10-18,atharva
+240,at://did:plc:w2husq6qcv5n5xnqitis7fri/app.bsky.feed.post/3mxxliisnas2o,bluesky,openai,negative,negative,not_about,48779.0,48779,1.0,2026-10-16,atharva
+241,at://did:plc:iipowqhztticiguaxkwgtiwt/app.bsky.feed.post/3n2qgol7edv22,bluesky,anthropic,negative,not_about,negative,40091.0,40091,1.0,2026-11-20,atharva om sam
+242,at://did:plc:ohpsksibwwtlsfe3n4dp6p2j/app.bsky.feed.post/3mzqid3lzi225,bluesky,openai,negative,negative,negative,48779.0,48779,1.0,2026-11-07,atharva
+243,g/110358782,4chan,openai,positive,positive,not_about,2400.518,1000,7.961,2026-11-18,om
+244,g/109980410,4chan,openai,neutral,neutral,not_about,9159.036,2856,6.629,2026-10-04,atharva om sam
+245,g/109951141,4chan,openai,neutral,neutral,not_about,9159.036,2856,1.0,2026-10-01,sam
+246,at://did:plc:jndvhyriff37wli64pgdkbq2/app.bsky.feed.post/3mzegf3pptk2h,bluesky,anthropic,negative,not_about,negative,40091.0,40091,1.0,2026-11-02,atharva om sam
+247,at://did:plc:v2hxrodid2iujcdxtp44k4n5/app.bsky.feed.post/3n2gfevdlgh2d,bluesky,anthropic,positive,not_about,positive,29263.0,29263,1.0,2026-11-16,sam
+248,Ugzc98qjfFN5S5KA-ql4AaABAg,youtube,openai,negative,negative,not_about,6088.0,6088,1.0,2026-10-09,atharva
+249,UgwsrVBjj2w7ymQz9oN4AaABAg,youtube,anthropic,neutral,not_about,neutral,3534.0,3534,1.0,2026-11-19,om
+250,at://did:plc:4gx5ytgmdmcn4katnqmqjvaz/app.bsky.feed.post/3my4atqlz7c2o,bluesky,anthropic,neutral,not_about,neutral,72850.0,72850,1.0,2026-10-17,atharva om sam
+251,at://did:plc:pqspyhvkx5lc7kdvef7yld6f/app.bsky.feed.post/3n2gzff2eqw2n,bluesky,openai,positive,positive,not_about,13183.0,13183,1.0,2026-11-16,atharva
+252,g/110386314,4chan,openai,negative,negative,neutral,15825.986,4349,1.0,2026-11-20,atharva
+253,Ugybvo6aAxaxjXOTeyx4AaABAg,youtube,anthropic,neutral,not_about,neutral,3534.0,3534,1.0,2026-10-23,atharva om sam
+254,at://did:plc:euaxgmpqhdrcz3ynecmqnqhn/app.bsky.feed.post/3mwncqtq3cc2d,bluesky,openai,negative,negative,not_about,48779.0,48779,1.0,2026-09-29,om
+255,at://did:plc:kpiwj76p7fq4jddc3cvlyobt/app.bsky.feed.post/3myo2545yd22o,bluesky,openai,positive,positive,not_about,13183.0,13183,1.0,2026-10-25,sam
+256,at://did:plc:nxkz36hiae2dwckalgwarfeg/app.bsky.feed.post/3n2qu456ywy25,bluesky,anthropic,positive,not_about,positive,29263.0,29263,1.0,2026-11-20,om
+257,UgwOk5a5l0_X-ln4iZt4AaABAg,youtube,openai,positive,positive,not_about,1082.0,1082,1.0,2026-11-05,sam
+258,g/110360380,4chan,anthropic,neutral,not_about,neutral,5661.766,4784,1.0,2026-11-18,sam
+259,UgzcGK5dgsAGftpYxep4AaABAg,youtube,openai,negative,negative,negative,6088.0,6088,1.0,2026-10-09,om
+260,g/110029245,4chan,openai,neutral,neutral,negative,9159.036,2856,7.06,2026-10-11,atharva
+261,UgxPKpuoGX78Rlzl5nl4AaABAg,youtube,anthropic,neutral,not_about,neutral,3534.0,3534,1.0,2026-11-16,om
+262,g/110070846,4chan,openai,negative,negative,not_about,15825.986,4349,1.0,2026-10-15,atharva
+263,UgxaOBVbWMQKd89_wE94AaABAg,youtube,anthropic,positive,not_about,positive,1102.0,1102,1.0,2026-09-28,om
+264,g/110153489,4chan,anthropic,positive,not_about,positive,3471.601,3124,1.0,2026-10-25,atharva om sam
+265,g/110345981,4chan,anthropic,neutral,not_about,neutral,5661.766,4784,1.0,2026-11-16,atharva
+266,at://did:plc:btnlnpg6l2so6z62gjfd45uu/app.bsky.feed.post/3mxslhdebgs2n,bluesky,anthropic,positive,not_about,positive,29263.0,29263,1.0,2026-10-14,om
+267,at://did:plc:y3zfdwrbkeq2z2augfbgrmbl/app.bsky.feed.post/3n267vheitc2s,bluesky,openai,positive,positive,not_about,13183.0,13183,1.0,2026-11-13,om
+268,g/110215387,4chan,openai,positive,positive,not_about,2400.518,1000,1.0,2026-11-01,atharva om sam
+269,g/110271680,4chan,openai,neutral,neutral,neutral,9159.036,2856,1.0,2026-11-08,atharva om sam
+270,UgyzBbgvTw-Q6T9Gqut4AaABAg,youtube,anthropic,negative,not_about,negative,3502.0,3502,1.0,2026-11-01,atharva om sam
+271,at://did:plc:2p4djbgw2frvmhp43lk3wre2/app.bsky.feed.post/3mxbmigifk224,bluesky,openai,neutral,neutral,not_about,51124.0,51124,1.0,2026-10-07,sam
+272,g/110054534,4chan,openai,neutral,neutral,not_about,9159.036,2856,1.0,2026-10-13,sam
+273,g/110031907,4chan,openai,positive,positive,not_about,2400.518,1000,7.06,2026-10-11,sam
+274,UgyjroXC63xetOwRzE14AaABAg,youtube,openai,neutral,neutral,not_about,3878.0,3878,1.0,2026-10-01,atharva om sam
+275,g/110018663,4chan,openai,neutral,neutral,neutral,9159.036,2856,1.0,2026-10-09,atharva om sam
+276,Ugznnv-dLRC_ZXF3XlV4AaABAg,youtube,anthropic,positive,positive,positive,1102.0,1102,1.0,2026-10-07,om
+277,g/110225821,4chan,anthropic,neutral,not_about,neutral,5661.766,4784,1.0,2026-11-02,om
+278,UgykXu7HcXW6mw4__F54AaABAg,youtube,openai,negative,negative,not_about,6088.0,6088,1.0,2026-10-14,om
+279,g/110367777,4chan,anthropic,negative,not_about,negative,7430.277,3931,1.0,2026-11-19,sam
+280,g/110124426,4chan,anthropic,positive,not_about,positive,3471.601,3124,1.0,2026-10-24,sam
+281,at://did:plc:l7i2jlfqlx6mqdcavvbobbxo/app.bsky.feed.post/3mwmred6j722j,bluesky,openai,negative,negative,not_about,48779.0,48779,1.0,2026-10-06,sam
+282,UgyNUdcuhICS9O9tnkN4AaABAg,youtube,anthropic,neutral,not_about,neutral,3534.0,3534,1.0,2026-10-10,sam
+283,g/110189797,4chan,anthropic,positive,not_about,positive,3471.601,3124,1.0,2026-10-29,om
+284,Ugzq2RvHOuyICSOIl-F4AaABAg,youtube,anthropic,neutral,not_about,neutral,3534.0,3534,1.0,2026-10-02,atharva om sam
+285,at://did:plc:ekixxjxw7stz5vjy7qdcavsy/app.bsky.feed.post/3mz524642ix22,bluesky,openai,neutral,neutral,not_about,51124.0,51124,1.0,2026-10-31,om
+286,at://did:plc:q5m4pspc6zmqru6b4dpg65yv/app.bsky.feed.post/3mxtyybfzlo24,bluesky,openai,positive,positive,not_about,13183.0,13183,1.0,2026-10-14,atharva
+287,UgxWjyEk10i2SaTN3m14AaABAg,youtube,openai,positive,positive,not_about,1082.0,1082,1.0,2026-10-01,atharva
+288,at://did:plc:eqjhxosl5nonakvzirjdupwz/app.bsky.feed.post/3mx377w3qts2e,bluesky,anthropic,negative,negative,negative,40091.0,40091,1.0,2026-10-06,om
+289,Ugyyv17Dt7ItI6F3OnZ4AaABAg,youtube,anthropic,positive,negative,positive,1102.0,1102,1.0,2026-11-01,sam
+290,at://did:plc:dfium4l5c3wuh5gzq4tnhngz/app.bsky.feed.post/3mxzm2mdyok2u,bluesky,anthropic,negative,not_about,negative,40091.0,40091,1.0,2026-10-16,atharva
+291,g/110121801,4chan,openai,negative,negative,negative,15825.986,4349,1.0,2026-10-22,sam
+292,at://did:plc:2pci2erv3362xtq7vxrxamfc/app.bsky.feed.post/3mxeel4hysc23,bluesky,openai,positive,positive,not_about,13183.0,13183,1.0,2026-10-08,om
+293,Ugwr8mV8d9aMwaCfs914AaABAg,youtube,openai,neutral,neutral,not_about,3878.0,3878,1.0,2026-09-28,om
+294,at://did:plc:qxxkqjpsdil7ktm3q2mpnpoc/app.bsky.feed.post/3mxkdbvzoqs2b,bluesky,anthropic,positive,not_about,positive,29263.0,29263,1.0,2026-10-10,atharva om sam
+295,UgwrBvo0gyYtqg8peRB4AaABAg,youtube,anthropic,negative,negative,negative,3502.0,3502,1.0,2026-11-01,atharva om sam
+296,UgwBv4bsbn62BmlUMg14AaABAg,youtube,openai,positive,positive,not_about,1082.0,1082,1.0,2026-10-10,sam
+297,g/110083442,4chan,openai,positive,positive,not_about,2400.518,1000,1.0,2026-10-17,om
+298,at://did:plc:sffxnoiba57q7257k4evvmje/app.bsky.feed.post/6y6i3v4fzkb45,bluesky,openai,negative,negative,not_about,48779.0,48779,1.0,2026-10-21,atharva
+299,at://did:plc:5v2j7ehpwrtnjbmq3u35urhj/app.bsky.feed.post/3n2o6sdk7xs23,bluesky,anthropic,neutral,not_about,neutral,72850.0,72850,1.0,2026-11-19,sam
+300,at://did:plc:e2ctbutx6kya6si4if5ngjmm/app.bsky.feed.post/3mxwexe7ns22i,bluesky,anthropic,negative,not_about,negative,40091.0,40091,1.0,2026-10-15,om
+301,g/109990452,4chan,openai,positive,positive,not_about,2400.518,1000,1.0,2026-10-06,atharva
+302,UgwfDdcoaRrxpjOpcHd4AaABAg,youtube,anthropic,positive,not_about,positive,1102.0,1102,1.0,2026-11-19,atharva
+303,g/110219286,4chan,anthropic,positive,not_about,positive,3471.601,3124,6.393,2026-11-02,sam
+304,g/110347706,4chan,anthropic,negative,not_about,negative,7430.277,3931,1.0,2026-11-16,sam
+305,g/110348594,4chan,anthropic,negative,not_about,negative,7430.277,3931,1.0,2026-11-17,om
+306,g/110059831,4chan,anthropic,positive,not_about,positive,3471.601,3124,1.0,2026-10-14,atharva

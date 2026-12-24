@@ -1,0 +1,19 @@
+Platform,Term,Matched posts,Weighted matched posts,Not-about (%)
+bluesky,OpenAI,48534,48534.0,0.47
+bluesky,ChatGPT,29860,29860.0,0.6
+bluesky,Sam Altman,9019,9019.0,0.89
+bluesky,Anthropic,48493,48493.0,0.28
+bluesky,Claude,60304,60304.0,6.1
+bluesky,Dario Amodei,939,939.0,0.53
+4chan,OpenAI,1898,1898.0,1.26
+4chan,ChatGPT,1192,1192.0,2.52
+4chan,Sam Altman,276,276.0,2.17
+4chan,Anthropic,2444,2444.0,0.74
+4chan,Claude,6203,6203.0,2.85
+4chan,Dario Amodei,45,45.0,2.22
+youtube,OpenAI,498,498.0,0.0
+youtube,ChatGPT,179,179.0,0.0
+youtube,Sam Altman,551,551.0,0.0
+youtube,Anthropic,483,483.0,0.21
+youtube,Claude,243,243.0,1.65
+youtube,Dario Amodei,7,7.0,0.0

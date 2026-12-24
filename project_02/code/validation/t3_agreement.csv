@@ -1,0 +1,97 @@
+subset,lab,pair,scope,n,agree,kappa
+all,openai,om-atharva,all posts,150,0.7733333333333333,0.5807989478875554
+all,openai,om-atharva,about the lab,65,0.47692307692307695,0.23819372630127547
+all,openai,om-model,all posts,150,0.7866666666666666,0.5996329969138376
+all,openai,om-model,about the lab,60,0.4666666666666667,0.21600653327888933
+all,openai,atharva-model,all posts,150,0.7533333333333333,0.5353315472203616
+all,openai,atharva-model,about the lab,65,0.4307692307692308,0.2033786021861544
+all,openai,agreed-model,all posts,150,0.7666666666666667,0.5551224472502332
+all,openai,agreed-model,about the lab,61,0.4262295081967213,0.18944570994684884
+all,anthropic,om-atharva,all posts,150,0.7466666666666667,0.6056727775856107
+all,anthropic,om-atharva,about the lab,82,0.5365853658536586,0.3011886073110563
+all,anthropic,om-model,all posts,150,0.8,0.6886890349360084
+all,anthropic,om-model,about the lab,76,0.6052631578947368,0.3998420637009739
+all,anthropic,atharva-model,all posts,150,0.72,0.560240122853553
+all,anthropic,atharva-model,about the lab,81,0.48148148148148145,0.259952142701762
+all,anthropic,agreed-model,all posts,150,0.7533333333333333,0.6084932279909707
+all,anthropic,agreed-model,about the lab,78,0.5256410256410257,0.3193396226415095
+bluesky,openai,om-atharva,all posts,50,0.84,0.6578272027373824
+bluesky,openai,om-atharva,about the lab,16,0.5,0.3005464480874317
+bluesky,openai,om-model,all posts,50,0.88,0.7481108312342569
+bluesky,openai,om-model,about the lab,15,0.6,0.3617021276595744
+bluesky,openai,atharva-model,all posts,50,0.9,0.786142001710864
+bluesky,openai,atharva-model,about the lab,16,0.6875,0.5628415300546448
+bluesky,openai,agreed-model,all posts,50,0.86,0.6998284734133791
+bluesky,openai,agreed-model,about the lab,16,0.5625,0.37777777777777777
+bluesky,anthropic,om-atharva,all posts,50,0.7,0.5603751465416178
+bluesky,anthropic,om-atharva,about the lab,32,0.53125,0.2546583850931677
+bluesky,anthropic,om-model,all posts,50,0.72,0.5915985997666278
+bluesky,anthropic,om-model,about the lab,29,0.5172413793103449,0.24535315985130118
+bluesky,anthropic,atharva-model,all posts,50,0.7,0.5694603903559127
+bluesky,anthropic,atharva-model,about the lab,31,0.5161290322580645,0.29438543247344456
+bluesky,anthropic,agreed-model,all posts,50,0.7,0.570446735395189
+bluesky,anthropic,agreed-model,about the lab,31,0.5161290322580645,0.2986425339366516
+4chan,openai,om-atharva,all posts,50,0.9205755181154018,0.45480984187071655
+4chan,openai,om-atharva,about the lab,12,0.3045994517209869,0.02401823912870873
+4chan,openai,om-model,all posts,50,0.9336464390437851,0.589777084508773
+4chan,openai,om-model,about the lab,11,0.39261180110095073,0.14993221998278008
+4chan,openai,atharva-model,all posts,50,0.9173500323045575,0.26618230913547886
+4chan,openai,atharva-model,about the lab,12,0.05672149744753262,-0.32133487826455726
+4chan,openai,agreed-model,all posts,50,0.9322598280403559,0.34696536154063623
+4chan,openai,agreed-model,about the lab,10,0.12795905310300704,-0.14834228040679856
+4chan,anthropic,om-atharva,all posts,50,0.8957258585557378,0.5728913666315485
+4chan,anthropic,om-atharva,about the lab,23,0.3825667284659074,0.16799986387485502
+4chan,anthropic,om-model,all posts,50,0.9336464390437851,0.7506494559230048
+4chan,anthropic,om-model,about the lab,22,0.5951911706740244,0.4090390569516488
+4chan,anthropic,atharva-model,all posts,50,0.927289896128423,0.6662886111183636
+4chan,anthropic,atharva-model,about the lab,22,0.4705030763662686,0.2696721458086904
+4chan,anthropic,agreed-model,all posts,50,0.9322598280403559,0.6833435820226083
+4chan,anthropic,agreed-model,about the lab,21,0.488171235448742,0.3021436142528727
+4chan random,openai,om-atharva,all posts,25,0.92,0.0
+4chan random,openai,om-atharva,about the lab,2,0.0,0.0
+4chan random,openai,om-model,all posts,25,0.96,0.6478873239436618
+4chan random,openai,om-model,about the lab,2,0.5,0.0
+4chan random,openai,atharva-model,all posts,25,0.96,0.0
+4chan random,openai,atharva-model,about the lab,1,0.0,0.0
+4chan random,openai,agreed-model,all posts,25,0.96,0.0
+4chan random,openai,agreed-model,about the lab,1,0.0,0.0
+4chan random,anthropic,om-atharva,all posts,25,0.92,0.0
+4chan random,anthropic,om-atharva,about the lab,2,0.0,0.0
+4chan random,anthropic,om-model,all posts,25,0.96,0.6478873239436618
+4chan random,anthropic,om-model,about the lab,2,0.5,0.0
+4chan random,anthropic,atharva-model,all posts,25,0.96,0.0
+4chan random,anthropic,atharva-model,about the lab,1,0.0,0.0
+4chan random,anthropic,agreed-model,all posts,25,0.96,0.0
+4chan random,anthropic,agreed-model,about the lab,1,0.0,0.0
+youtube,openai,om-atharva,all posts,50,0.58,0.3838028169014084
+youtube,openai,om-atharva,about the lab,37,0.43243243243243246,0.15909090909090914
+youtube,openai,om-model,all posts,50,0.64,0.4620442319187089
+youtube,openai,om-model,about the lab,34,0.47058823529411764,0.17852348993288586
+youtube,openai,atharva-model,all posts,50,0.58,0.37796208530805686
+youtube,openai,atharva-model,about the lab,37,0.43243243243243246,0.16809421841541755
+youtube,openai,agreed-model,all posts,50,0.6,0.41690962099125367
+youtube,openai,agreed-model,about the lab,35,0.42857142857142855,0.17159763313609463
+youtube,anthropic,om-atharva,all posts,50,0.74,0.5669553630912724
+youtube,anthropic,om-atharva,about the lab,27,0.5185185185185185,0.24678111587982826
+youtube,anthropic,om-model,all posts,50,0.84,0.7359735973597359
+youtube,anthropic,om-model,about the lab,25,0.68,0.4871794871794873
+youtube,anthropic,atharva-model,all posts,50,0.64,0.3839835728952772
+youtube,anthropic,atharva-model,about the lab,28,0.35714285714285715,0.06145251396648049
+youtube,anthropic,agreed-model,all posts,50,0.72,0.5087719298245613
+youtube,anthropic,agreed-model,about the lab,26,0.46153846153846156,0.21720430107526886
+4chan matched,openai,om-atharva,all posts,25,0.88,0.7761194029850745
+4chan matched,openai,om-atharva,about the lab,10,0.7,0.5384615384615384
+4chan matched,openai,om-model,all posts,25,0.72,0.42052980132450324
+4chan matched,openai,om-model,about the lab,9,0.2222222222222222,-0.016129032258064512
+4chan matched,openai,atharva-model,all posts,25,0.6,0.27113702623906705
+4chan matched,openai,atharva-model,about the lab,11,0.09090909090909091,-0.04761904761904762
+4chan matched,openai,agreed-model,all posts,25,0.72,0.42052980132450324
+4chan matched,openai,agreed-model,about the lab,9,0.2222222222222222,-0.016129032258064512
+4chan matched,anthropic,om-atharva,all posts,25,0.68,0.5555555555555556
+4chan matched,anthropic,om-atharva,about the lab,21,0.6190476190476191,0.4125874125874126
+4chan matched,anthropic,om-model,all posts,25,0.72,0.6260683760683761
+4chan matched,anthropic,om-model,about the lab,20,0.65,0.4776119402985075
+4chan matched,anthropic,atharva-model,all posts,25,0.68,0.5726495726495727
+4chan matched,anthropic,atharva-model,about the lab,21,0.6190476190476191,0.44736842105263164
+4chan matched,anthropic,agreed-model,all posts,25,0.72,0.622844827586207
+4chan matched,anthropic,agreed-model,about the lab,20,0.65,0.4696969696969697

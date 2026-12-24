@@ -1,0 +1,424 @@
+% Project 3 report -- CS 415/515, Team 06
+% Build: make (or: latexmk -pdf main.tex)
+% Open items are marked \TODO{...} and print in red. Search for \TODO,
+% fill them in, and delete the marker before submitting.
+
+\documentclass[sigconf,nonacm]{acmart}
+
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\setlist{leftmargin=*,nosep,topsep=2pt}
+\emergencystretch=1.5em
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\begin{document}
+
+\title{Measuring Stance Toward OpenAI and Anthropic Across Bluesky,
+4chan, and YouTube: Project 3 Report}
+
+\author{Om Waikar}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}}
+\email{owaikar1@binghamton.edu}
+
+\author{Atharva Tupe}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}}
+\email{atupe2@binghamton.edu}
+
+\author{Samruddhi Navale}
+\affiliation{%
+  \institution{Binghamton University}
+  \city{Binghamton}
+  \state{NY}
+  \country{USA}}
+\email{snavale2@binghamton.edu}
+
+\renewcommand{\shortauthors}{Waikar et al.}
+
+\begin{abstract}
+We test whether people judge OpenAI and Anthropic differently on Bluesky, 4chan's /g/ board, and YouTube,
+using posts labeled for stance by a language model. Stance toward both labs differs significantly by
+platform, but the differences are small (Cram\'er's $V$ about 0.07--0.08). Around Anthropic news, platforms
+react differently: after Anthropic's IPO, net stance toward Anthropic on YouTube fell by 43 points
+(Holm $p=0.001$) while Bluesky and 4chan barely moved. Anthropic is judged more favorably than OpenAI on every
+platform (gaps of 28, 20 and 15 points), and the size of the gap differs by platform (permutation $p\approx0.0001$).
+A hand-labeled check shows the classifier leans toward Anthropic: correcting for it shrinks every gap, and each
+corrected 95\% interval includes zero. We also release an interactive tool that recomputes three analyses on a
+live copy of the data.
+\end{abstract}
+
+\keywords{stance detection, hypothesis testing, permutation test,
+cross-platform discourse, Bluesky, 4chan, YouTube}
+
+\maketitle
+
+\section{Introduction}
+Whether people judge OpenAI and Anthropic the same way in different online communities is an open
+question, because platform design shapes what users see~\cite{guess2023feed}. We collected English posts
+about the two labs from Bluesky, 4chan's /g/ board, and YouTube from 28~September 2026 and labeled each for
+its stance toward each lab. This report tests three questions and ships a tool for exploring the results:
+\begin{itemize}
+  \item \textbf{RQ1:} does stance differ by platform? Yes, but only slightly.
+  \item \textbf{RQ2:} does stance shift around company news? Yes, unevenly: YouTube turned against Anthropic after its IPO.
+  \item \textbf{RQ3:} is the OpenAI--Anthropic gap the same on every platform? No. Anthropic looks better everywhere, but part or all of that advantage may come from the classifier.
+\end{itemize}
+
+\section{Data and Classifier}\label{sec:data}
+\paragraph{Data.} The report uses a frozen snapshot covering 28~September to 28~November 2026: 392{,}977 labeled
+posts (Bluesky 287{,}602, 4chan 77{,}127, YouTube 28{,}248). 4chan posts come from a random and a term-matched
+stratum; random-stratum posts carry sampling weights (about 5--9) so shares describe the whole board. The tool's
+live copy keeps growing until 7~December, but no number in this report comes from it.
+
+\paragraph{Classifier.} Stance is labeled by Llama~3.3 70B~\cite{grattafiori2024llama} through OpenRouter on one
+pinned provider, at temperature~0, with one fixed prompt, unchanged since Project~2. On 150 posts labeled by two
+annotators it agrees with them about as well as they agree with each other (Cohen's
+$\kappa$~\cite{cohen1960kappa} 0.54--0.69 versus 0.58--0.61), but only 0.19--0.40 among posts that are actually
+about a lab, and it leans positive toward Anthropic. Section~\ref{sec:bias} measures how much that matters.
+
+\paragraph{Net stance and weighting.} \emph{Net stance} is the weighted share of positive minus negative posts among
+posts about a lab (neutral posts stay in the denominator). For chi-square tests we rescale each platform's weights
+to sum to its Kish effective sample size, $n_{\mathrm{eff}}=(\sum w)^2/\sum w^2$, so a 4chan weight of nine does
+not count one post nine times; shares are unchanged.
+
+\section{Interactive Tool}\label{sec:tool}
+The tool is a Streamlit app on our VM with three tabs, one per analysis. It reads a live copy that the VM rebuilds
+after every daily labeling run, shows ``Data through $\langle$date$\rangle$'', and reloads when the copy's
+manifest hash changes.
+\begin{itemize}
+  \item \emph{Stance by platform}: stance distribution. Controls: Platforms, Lab (OpenAI, Anthropic or both), Date range.
+  \item \emph{Net stance over time}: net stance over a trailing window. Controls: Platform, Lab, Rolling window (1--14 days), Date range.
+  \item \emph{Attention and volume}: daily post counts. Controls: Platform, Lab, Axis (linear or log), Date range.
+\end{itemize}
+Figure~\ref{fig:tool} shows the second tab.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/tool_net_stance.png}
+  \caption{The tool's \emph{Net stance over time} tab on the frozen snapshot (data through 28~November): net stance
+  toward OpenAI on all three platforms with a 7-day rolling window. The cards below the chart show the latest value
+  and its change since the start of the range.}
+  \label{fig:tool}
+\end{figure}
+
+\section{RQ1: Does stance differ by platform?}\label{sec:rq1}
+\paragraph{Method.} For each lab we test stance (positive, negative, neutral) by platform with a chi-square test of
+independence, report Cram\'er's $V$ as the effect size, and run Holm-corrected pairwise tests between platforms.
+Robustness variants: unweighted counts; only term-matched 4chan posts; at most 10 posts per author (per thread on
+4chan, where authors are anonymous).
+
+\paragraph{Result.} Stance differs by platform for both labs
+(Table~\ref{tab:rq1}), but the effect is small. Toward OpenAI, Bluesky is the least negative platform
+(42\% negative, against 57\% on 4chan and 56\% on YouTube); toward Anthropic, Bluesky is again the least
+negative (28\%, against 45\% on both other platforms), and positive shares are 21\% on Bluesky and 4chan
+but 13\% on YouTube. For OpenAI, 4chan and YouTube do not differ from each other (Holm-adjusted $p=0.30$);
+every other pair differs ($p<10^{-40}$).
+
+\begin{table}[t]
+  \caption{RQ1: chi-square tests of stance by platform ($\mathrm{dof}=4$). The main row uses Kish-rescaled
+  4chan weights; $n$ is the effective sample size. Every $p$-value is below $10^{-30}$.}
+  \label{tab:rq1}
+  \centering
+  \small
+  \begin{tabular}{@{}llrrr@{}}
+    \toprule
+    Lab & Variant & $\chi^2$ & $V$ & $n$ \\
+    \midrule
+    OpenAI & Main & 1446 & 0.071 & 144{,}003 \\
+           & Unweighted & 1433 & 0.070 & 147{,}940 \\
+           & Matched 4chan only & 1245 & 0.066 & 144{,}400 \\
+           & Capped (10 per author/thread) & 154 & 0.030 & 85{,}149 \\
+    Anthropic & Main & 2146 & 0.078 & 175{,}669 \\
+           & Unweighted & 1884 & 0.072 & 182{,}871 \\
+           & Matched 4chan only & 1818 & 0.071 & 181{,}962 \\
+           & Capped (10 per author/thread) & 749 & 0.061 & 99{,}615 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Reading the result.} With more than 140,000 posts almost any difference is significant, so effect size
+matters more than $p$, and $V\approx0.07$ is small. Capping posts per author shrinks the OpenAI effect to
+$V=0.03$, so part of the difference comes from a few prolific accounts and threads. The cap probes but does not
+remove dependence between posts of one author or thread.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/rq1_shares.png}
+  \caption{RQ1: stance shares among posts about each lab (4chan weighted). Bluesky is the least negative platform toward both labs.}
+  \label{fig:rq1}
+\end{figure}
+
+\section{RQ2: Does stance shift around company news?}\label{sec:rq2}
+\paragraph{Events.} We chose events from post volume, never from stance. A day is a spike if its posts about
+either lab, summed over the three platforms (4chan by sampling weight), are more than 3.5 robust $z$-scores above
+the median of the 14 days before it, $z=(x-\mathrm{median})/(1.4826\cdot\mathrm{MAD})$. The detection script
+reduces every label to ``about a lab or not'', so the threshold and spike days were fixed without seeing any
+stance. Each spike must be confirmed by a news story published on the spike day or the day before (days are UTC),
+or it is dropped. The rule finds four spikes, all confirmed and all about Anthropic (Table~\ref{tab:rq2events}).
+No spike about OpenAI crossed the threshold, and none was dropped for lack of a news story. A likely reason is
+that Anthropic's own news, above all its IPO, dominated the period; we did not test this.
+
+Spikes at most six days apart share a window day, so they merge into one event: the before window is the three
+days before the first spike, the after window the three days after the last, and spike days are in neither. This
+gives two events. The largest spike in our data, 6~October, does not qualify because only eight days come before it.
+
+\begin{table}[t]
+  \caption{RQ2 events: spike days, their volume of posts about either lab ($z$ against the 14 days before),
+  and the news story that confirms each. Spikes at most six days apart form one event.}
+  \label{tab:rq2events}
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{@{}lrX@{}}
+    \toprule
+    Spike & $z$ & News story (outlet, date) \\
+    \midrule
+    26 Oct & 4.06 & Claude reached Georgia vote-count data behind a paywall (Reuters via US News, 25~Oct);
+                    Anthropic filed its S-1 the same day \\
+    30 Oct & 3.78 & Trojanized Claude Code extension in Cursor's marketplace (BleepingComputer, 29~Oct) \\
+    \addlinespace
+    19 Nov & 4.72 & Anthropic's IPO; shares start trading as ANT (CNBC, 19~Nov) \\
+    20 Nov & 4.28 & Second day of IPO coverage (CNBC, 19~Nov) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Method.} Posts are dated by when they were written, not collected: 4chan threads are saved when archived
+and YouTube comments can be days old when first seen, so a comment written before an event could otherwise land in
+its after window. For each event, platform and lab:
+\begin{itemize}
+  \item take posts about the lab in the two windows, at most five per author (per thread on 4chan), chosen at random;
+  \item measure the shift, net stance after minus before;
+  \item test it with a permutation test: shuffle the before and after labels 10{,}000 times; the two-sided $p$-value
+        is Holm-corrected over all twelve event $\times$ platform $\times$ lab tests;
+  \item report intervals of $\pm1.96$ standard errors of the weighted means.
+\end{itemize}
+Whether platforms shift differently is tested per event and lab by shuffling platform labels 10{,}000 times while
+each post keeps its period and weight. The statistic is $Q=\sum_p(d_p-\bar d)^2/\mathrm{SE}_p^2$, where $d_p$ is
+platform $p$'s shift and $\bar d$ their precision-weighted mean. A plain largest-minus-smallest spread would
+mistake the extra noise of 4chan's weighted random stratum for a real difference; $Q$ divides it out. As a
+robustness check we rerun everything keeping only the larger spike of each event (26~October and 20~November).
+All numbers come from the frozen snapshot through 28~November.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/rq2_shifts.png}
+  \caption{RQ2: shift in net stance (after minus before, percentage points) with 95\% intervals, per event,
+  platform and lab. Filled markers: merged events. Open markers: only the larger spike of each event
+  (26~October; 20~November).}
+  \label{fig:rq2}
+\end{figure*}
+
+\paragraph{Result.} Figure~\ref{fig:rq2} shows every shift.
+\begin{itemize}
+  \item \emph{IPO, YouTube:} net stance toward Anthropic fell from $+25$ to $-18$, a shift of $-43$ points
+        (95\% CI $-51$ to $-36$, Holm $p=0.001$); keeping only the 20~November spike gives $-36$ ($p=0.001$).
+  \item \emph{IPO, Bluesky:} Anthropic unchanged ($+0.2$, $p=1.0$); OpenAI up five points ($p=0.014$; $+5.5$ with the
+        larger spike only).
+  \item \emph{October event, Bluesky:} net stance toward Anthropic fell six points ($-6.5$, CI $-9.4$ to $-3.5$,
+        $p=0.001$), and five with the larger spike only ($p=0.005$).
+  \item \emph{4chan:} no movement on either event for either lab (Holm $p\ge0.93$).
+\end{itemize}
+The platforms react differently: the platform test is significant for both events and both labs ($Q$ from 15 to 116,
+Holm $p\le0.002$), and it is also significant in the larger-spike check ($p\le0.001$). The answer to RQ2 is yes, with
+one robust example: after the IPO, YouTube turned against Anthropic while Bluesky and 4chan barely moved.
+
+\paragraph{What we do not claim.} Three October shifts that pass the test do not survive the robustness check, and
+other limits apply:
+\begin{itemize}
+  \item Bluesky's drop toward OpenAI ($-21$ points) shrinks to $-3$ and is no longer significant. YouTube's drops
+        toward OpenAI ($-10$) and Anthropic ($-28$) reverse to $+38$ and $+21$. YouTube's October after window holds
+        2{,}863 posts about OpenAI against 306 before, most from a YouTube spike on 1~November (2{,}755 posts about a
+        lab that day against a median of 113), so it measures that audience more than a reaction to the news.
+  \item In the larger-spike check for the IPO, the before window contains the dropped 19~November spike.
+  \item None of the 150 hand-labeled posts falls in an after window, so the hand-label direction check cannot be run.
+  \item The test shuffles single posts, which are clustered in time and by topic, so the $p$-values may be too
+        small; we read effect sizes and the robustness check before the $p$-values.
+  \item All four events concern Anthropic, so RQ2 says nothing about reactions to OpenAI news.
+  \item A classifier bias that is constant across a window cancels in a shift, but one that interacts with the topic
+        of the news would not (Section~\ref{sec:bias}).
+\end{itemize}
+
+\section{RQ3: Is the OpenAI--Anthropic gap the same on every platform?}\label{sec:rq3}
+For each platform we subtract OpenAI's net stance from Anthropic's; each lab's denominator contains posts
+identified as about that lab. We use the snapshot's 4chan sampling weights, deduplicate posts, and cap
+contributions at five posts per author or 4chan thread.
+\begin{itemize}
+  \item \emph{Omnibus test:} the statistic is the largest platform gap minus the smallest. We shuffle platform labels
+        independently within each lab 10,000 times, keeping each post's stance and weight, and compare the observed
+        spread with the null distribution.
+  \item \emph{Intervals:} 95\% percentile intervals from 10,000 author or thread cluster resamples within each
+        platform, with the same resamples for both labs.
+  \item \emph{Sign test:} among posts about both labs, an exact two-sided sign test per platform on which lab gets the
+        more favorable stance, ties excluded.
+  \item \emph{Direction check:} descriptive gaps on the Project~2 hand-labeled sample.
+\end{itemize}
+
+\paragraph{Frozen-snapshot results.} Through 28~November, the observed gap was 27.9 percentage points on Bluesky,
+19.8 on 4chan, and 15.3 on YouTube (Table~\ref{tab:rq3-gaps}). The largest-minus-smallest spread was 12.6 points
+($p=1/10{,}001\approx0.00010$). Among posts labeled about both labs, the sign test counts Anthropic-favoring,
+OpenAI-favoring and tied posts:
+\begin{itemize}
+  \item Bluesky: 1,290, 361 and 8,813 ($p=2.50\times10^{-122}$);
+  \item 4chan: 133, 62 and 624 ($p=4.04\times10^{-7}$);
+  \item YouTube: 360, 93 and 2,648 ($p=4.02\times10^{-38}$).
+\end{itemize}
+The descriptive Project~2 hand-label gaps were $+8.6$, $+17.5$ and $-14.0$ points. That small sample agrees on
+direction for Bluesky and 4chan and reverses it for YouTube.
+
+\section{Checking the Classifier's Bias}\label{sec:bias}
+\paragraph{Hand-labeled sample.} We drew 306 posts that the model marked as about a lab, 17 from each of 18
+platform, lab, and model-stance cells, and labeled both labs blind to the model labels. All three annotators
+labeled 61 common posts. Each post uses the label for its assigned lab: a majority vote on shared posts, the single
+vote on the others. Seven labels lacked a majority, leaving 299 posts for calibration.
+
+\begin{table}[t]
+  \centering
+  \caption{Pairwise Cohen's $\kappa$ on the 61 posts labeled by all three annotators.
+  Both labs are scored on the same shared posts.}
+  \label{tab:rq3-human-agreement}
+  \begin{tabular}{lrr}
+    \toprule
+    Pair & OpenAI & Anthropic \\
+    \midrule
+    Om--Atharva & 0.766 & 0.630 \\
+    Om--Samruddhi & 0.441 & 0.431 \\
+    Atharva--Samruddhi & 0.545 & 0.550 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:rq3-human-agreement} shows substantial variation across annotator pairs.
+Against the resolved hand labels, pooled model $\kappa$ is 0.319 for OpenAI and 0.261 for
+Anthropic. For Bluesky, 4chan, and YouTube respectively, it is 0.324, 0.225, and 0.410 for
+OpenAI and 0.265, 0.356, and 0.173 for Anthropic. These values describe the balanced
+calibration draw.
+
+\begin{table}[t]
+  \centering
+  \caption{Confusion counts for the assigned lab, pooled over platforms. Rows are classifier
+  labels and columns are resolved hand labels. The draw included only model-about posts.}
+  \label{tab:rq3-confusion}
+  \begin{tabular}{llrrrr}
+    \toprule
+    Lab & Model & Neg. & Neut. & Pos. & Not about \\
+    \midrule
+    OpenAI & Neg. & 25 & 14 & 1 & 11 \\
+           & Neut. & 9 & 31 & 4 & 4 \\
+           & Pos. & 4 & 17 & 20 & 10 \\
+    \midrule
+    Anthropic & Neg. & 28 & 14 & 2 & 6 \\
+              & Neut. & 12 & 23 & 6 & 9 \\
+              & Pos. & 5 & 17 & 19 & 8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+In Table~\ref{tab:rq3-confusion}, only 20 of 51 resolved model-positive OpenAI labels and
+19 of 49 model-positive Anthropic labels remain positive under hand labeling. Many move
+to neutral, and some move outside the lab discussion entirely.
+
+\paragraph{Corrected gap.} Within each calibration cell we estimate the distribution of hand labels given the model
+label and apply it to the corresponding weighted snapshot count, excluding estimated not-about counts from
+corrected net stance. We resample hand labels within each cell 10,000 times and take the 2.5th and 97.5th
+percentiles of the corrected gap. The interval reflects calibration uncertainty for the fixed snapshot; the draw
+cannot estimate false negatives among model-not-about posts. The differential bias needed to erase a platform's
+gap equals that gap. A corrected interval excluding zero would support a remaining gap; the omnibus permutation
+test separately asks whether the gaps vary across platforms.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Observed and hand-label-corrected Anthropic minus OpenAI net stance on
+  the frozen snapshot, in percentage points. Brackets give 95\% intervals.}
+  \label{tab:rq3-gaps}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Platform & Observed & Corrected \\
+    \midrule
+    Bluesky & $27.9\ [27.1,28.7]$ & $11.1\ [-7.5,31.3]$ \\
+    4chan   & $19.8\ [15.6,24.1]$ & $2.9\ [-32.7,36.8]$ \\
+    YouTube & $15.3\ [13.6,17.0]$ & $6.6\ [-24.0,36.8]$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The point estimates shrink by 16.8 points on Bluesky, 16.9 on 4chan, and 8.8 on
+YouTube. A differential bias of 27.9, 19.8, or 15.3 points, respectively, would
+erase each observed gap. All three corrected intervals include zero, so the
+hand-label check leaves a residual Anthropic advantage uncertain on every platform.
+The calibration intervals do not test the spread of the corrected gaps.
+
+\section{Negative Control}\label{sec:control}
+We classified 3{,}000 synthetic posts built from 1{,}500 real ones: a word-shuffled copy of each (meaning destroyed)
+and an entity-swapped copy (OpenAI and Anthropic names exchanged), with the same model, prompt and settings. We kept
+the posts the model called about a lab (514 OpenAI and 526 Anthropic among the real posts) and use net stance as in
+Section~\ref{sec:data} and the gap $g=\text{net}_{\mathrm{OpenAI}}-\text{net}_{\mathrm{Anthropic}}$.
+
+\begin{table}[t]
+  \caption{Negative control: net stance and gap. The pooled corpus is 1{,}500 real posts and their two copies;
+  $\chi^2$ tests each copy's stance distribution against the real posts (dof $=3$, all $p<10^{-5}$).}
+  \label{tab:control}
+  \centering
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Version & Net OpenAI & Net Anthropic & Gap $g$ \\
+    \midrule
+    Real & $-0.36$ & $-0.18$ & $-0.19$ \\
+    Word-shuffled & $-0.35$ & $-0.07$ & $-0.28$ \\
+    Entity-swapped & $-0.18$ & $-0.23$ & $+0.05$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Shuffled posts.} Destroying word order should leave nothing to judge, yet the model still marks 331 OpenAI
+and 406 Anthropic posts as about a lab, and the OpenAI net stance hardly moves ($-0.35$ against $-0.36$). The
+distribution differs from the real posts (Table~\ref{tab:control}), but the gap keeps its sign. Much of the model's
+label therefore comes from single words (lab names and loaded terms), not the sentence.
+
+\paragraph{Swapped posts.} If the model read only content, swapping names would flip the gap from $-0.19$ to
+$+0.19$; it becomes $+0.05$. The name-bias estimate is $b=(g_{\mathrm{real}}+g_{\mathrm{swapped}})/2=-0.067$:
+net stance is about 6.7 points more favorable to a post that names Anthropic than to the same post naming OpenAI.
+This is one pooled run over 1{,}500 posts, without an interval or a per-platform split, so it is a size check, not
+a precise correction. It points the same way as the 8.8--16.9-point gap reductions from hand-label calibration
+(Section~\ref{sec:bias}), which also capture other classifier errors.
+
+\section{Limitations}\label{sec:limits}
+Every number rests on a classifier we trust only as far as small samples show (150 hand-labeled posts, plus 306
+posts about a lab for the bias check).
+\begin{itemize}
+  \item \emph{Dependence:} a few prolific accounts and busy threads supply many posts. Capping them changes the RQ1
+        effect size (Table~\ref{tab:rq1}), and the RQ2 permutation tests treat single posts as exchangeable although
+        posts cluster in time and topic.
+  \item \emph{Weights:} 4chan's random stratum is reweighted by about 5--9, so a handful of posts can move a 4chan
+        share, and a spike on one platform can fall inside a window for all three.
+  \item \emph{Coverage:} we observed about nine weeks, and all four RQ2 events concern Anthropic, so the results
+        describe this period and these events, not the two labs in general.
+\end{itemize}
+
+\section{Conclusion}\label{sec:conclusion}
+Stance differs by platform, but with $V\approx0.07$ the difference is small, and for OpenAI it shrinks once a few
+prolific accounts and threads are capped (RQ1). Company news moves platforms unevenly: the one result that held in
+every check is YouTube's turn against Anthropic after its IPO, while Bluesky and 4chan hardly reacted (RQ2).
+Anthropic is rated above OpenAI on all three platforms, most on Bluesky and least on YouTube (RQ3), but this is the
+least certain result: the classifier favors Anthropic (about 6.7 points by the name-swap control), and hand-label
+correction shrinks each gap by 9 to 17 points and leaves intervals that include zero. We therefore claim that the
+platforms differ in how they judge the two labs, not that Anthropic is truly better liked. Stronger evidence needs
+more human labels on posts about a lab, events about OpenAI as well as Anthropic, and tests that respect clustering
+by author, thread and time.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

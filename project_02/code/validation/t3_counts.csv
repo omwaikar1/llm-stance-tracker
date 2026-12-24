@@ -1,0 +1,577 @@
+subset,lab,human,hand,model,n
+all,openai,agreed,positive,positive,4
+all,openai,agreed,positive,negative,0
+all,openai,agreed,positive,neutral,4
+all,openai,agreed,positive,not_about,0
+all,openai,agreed,negative,positive,2
+all,openai,agreed,negative,negative,14
+all,openai,agreed,negative,neutral,3
+all,openai,agreed,negative,not_about,6
+all,openai,agreed,neutral,positive,3
+all,openai,agreed,neutral,negative,4
+all,openai,agreed,neutral,neutral,8
+all,openai,agreed,neutral,not_about,4
+all,openai,agreed,not_about,positive,1
+all,openai,agreed,not_about,negative,5
+all,openai,agreed,not_about,neutral,3
+all,openai,agreed,not_about,not_about,89
+all,openai,om,positive,positive,2
+all,openai,om,positive,negative,0
+all,openai,om,positive,neutral,1
+all,openai,om,positive,not_about,0
+all,openai,om,negative,positive,2
+all,openai,om,negative,negative,15
+all,openai,om,negative,neutral,4
+all,openai,om,negative,not_about,7
+all,openai,om,neutral,positive,5
+all,openai,om,neutral,negative,6
+all,openai,om,neutral,neutral,11
+all,openai,om,neutral,not_about,2
+all,openai,om,not_about,positive,1
+all,openai,om,not_about,negative,2
+all,openai,om,not_about,neutral,2
+all,openai,om,not_about,not_about,90
+all,openai,atharva,positive,positive,6
+all,openai,atharva,positive,negative,0
+all,openai,atharva,positive,neutral,4
+all,openai,atharva,positive,not_about,0
+all,openai,atharva,negative,positive,2
+all,openai,atharva,negative,negative,16
+all,openai,atharva,negative,neutral,5
+all,openai,atharva,negative,not_about,9
+all,openai,atharva,neutral,positive,1
+all,openai,atharva,neutral,negative,0
+all,openai,atharva,neutral,neutral,6
+all,openai,atharva,neutral,not_about,5
+all,openai,atharva,not_about,positive,1
+all,openai,atharva,not_about,negative,7
+all,openai,atharva,not_about,neutral,3
+all,openai,atharva,not_about,not_about,85
+all,anthropic,agreed,positive,positive,7
+all,anthropic,agreed,positive,negative,1
+all,anthropic,agreed,positive,neutral,0
+all,anthropic,agreed,positive,not_about,2
+all,anthropic,agreed,negative,positive,2
+all,anthropic,agreed,negative,negative,16
+all,anthropic,agreed,negative,neutral,8
+all,anthropic,agreed,negative,not_about,3
+all,anthropic,agreed,neutral,positive,4
+all,anthropic,agreed,neutral,negative,4
+all,anthropic,agreed,neutral,neutral,18
+all,anthropic,agreed,neutral,not_about,4
+all,anthropic,agreed,not_about,positive,1
+all,anthropic,agreed,not_about,negative,6
+all,anthropic,agreed,not_about,neutral,2
+all,anthropic,agreed,not_about,not_about,72
+all,anthropic,om,positive,positive,6
+all,anthropic,om,positive,negative,1
+all,anthropic,om,positive,neutral,0
+all,anthropic,om,positive,not_about,0
+all,anthropic,om,negative,positive,2
+all,anthropic,om,negative,negative,20
+all,anthropic,om,negative,neutral,7
+all,anthropic,om,negative,not_about,3
+all,anthropic,om,neutral,positive,6
+all,anthropic,om,neutral,negative,6
+all,anthropic,om,neutral,neutral,20
+all,anthropic,om,neutral,not_about,4
+all,anthropic,om,not_about,positive,0
+all,anthropic,om,not_about,negative,0
+all,anthropic,om,not_about,neutral,1
+all,anthropic,om,not_about,not_about,74
+all,anthropic,atharva,positive,positive,6
+all,anthropic,atharva,positive,negative,0
+all,anthropic,atharva,positive,neutral,0
+all,anthropic,atharva,positive,not_about,3
+all,anthropic,atharva,negative,positive,2
+all,anthropic,atharva,negative,negative,18
+all,anthropic,atharva,negative,neutral,11
+all,anthropic,atharva,negative,not_about,3
+all,anthropic,atharva,neutral,positive,5
+all,anthropic,atharva,neutral,negative,3
+all,anthropic,atharva,neutral,neutral,15
+all,anthropic,atharva,neutral,not_about,6
+all,anthropic,atharva,not_about,positive,1
+all,anthropic,atharva,not_about,negative,6
+all,anthropic,atharva,not_about,neutral,2
+all,anthropic,atharva,not_about,not_about,69
+bluesky,openai,agreed,positive,positive,2
+bluesky,openai,agreed,positive,negative,0
+bluesky,openai,agreed,positive,neutral,0
+bluesky,openai,agreed,positive,not_about,0
+bluesky,openai,agreed,negative,positive,0
+bluesky,openai,agreed,negative,negative,4
+bluesky,openai,agreed,negative,neutral,2
+bluesky,openai,agreed,negative,not_about,0
+bluesky,openai,agreed,neutral,positive,1
+bluesky,openai,agreed,neutral,negative,1
+bluesky,openai,agreed,neutral,neutral,3
+bluesky,openai,agreed,neutral,not_about,1
+bluesky,openai,agreed,not_about,positive,1
+bluesky,openai,agreed,not_about,negative,0
+bluesky,openai,agreed,not_about,neutral,1
+bluesky,openai,agreed,not_about,not_about,34
+bluesky,openai,om,positive,positive,1
+bluesky,openai,om,positive,negative,0
+bluesky,openai,om,positive,neutral,0
+bluesky,openai,om,positive,not_about,0
+bluesky,openai,om,negative,positive,0
+bluesky,openai,om,negative,negative,3
+bluesky,openai,om,negative,neutral,1
+bluesky,openai,om,negative,not_about,0
+bluesky,openai,om,neutral,positive,3
+bluesky,openai,om,neutral,negative,2
+bluesky,openai,om,neutral,neutral,5
+bluesky,openai,om,neutral,not_about,0
+bluesky,openai,om,not_about,positive,0
+bluesky,openai,om,not_about,negative,0
+bluesky,openai,om,not_about,neutral,0
+bluesky,openai,om,not_about,not_about,35
+bluesky,openai,atharva,positive,positive,3
+bluesky,openai,atharva,positive,negative,0
+bluesky,openai,atharva,positive,neutral,0
+bluesky,openai,atharva,positive,not_about,0
+bluesky,openai,atharva,negative,positive,0
+bluesky,openai,atharva,negative,negative,5
+bluesky,openai,atharva,negative,neutral,2
+bluesky,openai,atharva,negative,not_about,0
+bluesky,openai,atharva,neutral,positive,0
+bluesky,openai,atharva,neutral,negative,0
+bluesky,openai,atharva,neutral,neutral,3
+bluesky,openai,atharva,neutral,not_about,1
+bluesky,openai,atharva,not_about,positive,1
+bluesky,openai,atharva,not_about,negative,0
+bluesky,openai,atharva,not_about,neutral,1
+bluesky,openai,atharva,not_about,not_about,34
+bluesky,anthropic,agreed,positive,positive,3
+bluesky,anthropic,agreed,positive,negative,0
+bluesky,anthropic,agreed,positive,neutral,0
+bluesky,anthropic,agreed,positive,not_about,2
+bluesky,anthropic,agreed,negative,positive,1
+bluesky,anthropic,agreed,negative,negative,6
+bluesky,anthropic,agreed,negative,neutral,4
+bluesky,anthropic,agreed,negative,not_about,0
+bluesky,anthropic,agreed,neutral,positive,2
+bluesky,anthropic,agreed,neutral,negative,3
+bluesky,anthropic,agreed,neutral,neutral,7
+bluesky,anthropic,agreed,neutral,not_about,2
+bluesky,anthropic,agreed,not_about,positive,0
+bluesky,anthropic,agreed,not_about,negative,1
+bluesky,anthropic,agreed,not_about,neutral,0
+bluesky,anthropic,agreed,not_about,not_about,19
+bluesky,anthropic,om,positive,positive,2
+bluesky,anthropic,om,positive,negative,0
+bluesky,anthropic,om,positive,neutral,0
+bluesky,anthropic,om,positive,not_about,0
+bluesky,anthropic,om,negative,positive,0
+bluesky,anthropic,om,negative,negative,4
+bluesky,anthropic,om,negative,neutral,2
+bluesky,anthropic,om,negative,not_about,0
+bluesky,anthropic,om,neutral,positive,4
+bluesky,anthropic,om,neutral,negative,6
+bluesky,anthropic,om,neutral,neutral,9
+bluesky,anthropic,om,neutral,not_about,2
+bluesky,anthropic,om,not_about,positive,0
+bluesky,anthropic,om,not_about,negative,0
+bluesky,anthropic,om,not_about,neutral,0
+bluesky,anthropic,om,not_about,not_about,21
+bluesky,anthropic,atharva,positive,positive,2
+bluesky,anthropic,atharva,positive,negative,0
+bluesky,anthropic,atharva,positive,neutral,0
+bluesky,anthropic,atharva,positive,not_about,2
+bluesky,anthropic,atharva,negative,positive,1
+bluesky,anthropic,atharva,negative,negative,7
+bluesky,anthropic,atharva,negative,neutral,4
+bluesky,anthropic,atharva,negative,not_about,0
+bluesky,anthropic,atharva,neutral,positive,3
+bluesky,anthropic,atharva,neutral,negative,2
+bluesky,anthropic,atharva,neutral,neutral,7
+bluesky,anthropic,atharva,neutral,not_about,2
+bluesky,anthropic,atharva,not_about,positive,0
+bluesky,anthropic,atharva,not_about,negative,1
+bluesky,anthropic,atharva,not_about,neutral,0
+bluesky,anthropic,atharva,not_about,not_about,19
+4chan,openai,agreed,positive,positive,0
+4chan,openai,agreed,positive,negative,0
+4chan,openai,agreed,positive,neutral,1
+4chan,openai,agreed,positive,not_about,0
+4chan,openai,agreed,negative,positive,2
+4chan,openai,agreed,negative,negative,0
+4chan,openai,agreed,negative,neutral,1
+4chan,openai,agreed,negative,not_about,1
+4chan,openai,agreed,neutral,positive,0
+4chan,openai,agreed,neutral,negative,0
+4chan,openai,agreed,neutral,neutral,2
+4chan,openai,agreed,neutral,not_about,1
+4chan,openai,agreed,not_about,positive,0
+4chan,openai,agreed,not_about,negative,1
+4chan,openai,agreed,not_about,neutral,1
+4chan,openai,agreed,not_about,not_about,40
+4chan,openai,om,positive,positive,0
+4chan,openai,om,positive,negative,0
+4chan,openai,om,positive,neutral,1
+4chan,openai,om,positive,not_about,0
+4chan,openai,om,negative,positive,2
+4chan,openai,om,negative,negative,1
+4chan,openai,om,negative,neutral,1
+4chan,openai,om,negative,not_about,2
+4chan,openai,om,neutral,positive,0
+4chan,openai,om,neutral,negative,0
+4chan,openai,om,neutral,neutral,2
+4chan,openai,om,neutral,not_about,1
+4chan,openai,om,not_about,positive,0
+4chan,openai,om,not_about,negative,0
+4chan,openai,om,not_about,neutral,1
+4chan,openai,om,not_about,not_about,39
+4chan,openai,atharva,positive,positive,0
+4chan,openai,atharva,positive,negative,0
+4chan,openai,atharva,positive,neutral,1
+4chan,openai,atharva,positive,not_about,0
+4chan,openai,atharva,negative,positive,2
+4chan,openai,atharva,negative,negative,0
+4chan,openai,atharva,negative,neutral,2
+4chan,openai,atharva,negative,not_about,3
+4chan,openai,atharva,neutral,positive,0
+4chan,openai,atharva,neutral,negative,0
+4chan,openai,atharva,neutral,neutral,1
+4chan,openai,atharva,neutral,not_about,1
+4chan,openai,atharva,not_about,positive,0
+4chan,openai,atharva,not_about,negative,1
+4chan,openai,atharva,not_about,neutral,1
+4chan,openai,atharva,not_about,not_about,38
+4chan,anthropic,agreed,positive,positive,3
+4chan,anthropic,agreed,positive,negative,1
+4chan,anthropic,agreed,positive,neutral,0
+4chan,anthropic,agreed,positive,not_about,0
+4chan,anthropic,agreed,negative,positive,1
+4chan,anthropic,agreed,negative,negative,4
+4chan,anthropic,agreed,negative,neutral,3
+4chan,anthropic,agreed,negative,not_about,0
+4chan,anthropic,agreed,neutral,positive,2
+4chan,anthropic,agreed,neutral,negative,0
+4chan,anthropic,agreed,neutral,neutral,6
+4chan,anthropic,agreed,neutral,not_about,0
+4chan,anthropic,agreed,not_about,positive,0
+4chan,anthropic,agreed,not_about,negative,1
+4chan,anthropic,agreed,not_about,neutral,0
+4chan,anthropic,agreed,not_about,not_about,29
+4chan,anthropic,om,positive,positive,3
+4chan,anthropic,om,positive,negative,1
+4chan,anthropic,om,positive,neutral,0
+4chan,anthropic,om,positive,not_about,0
+4chan,anthropic,om,negative,positive,2
+4chan,anthropic,om,negative,negative,5
+4chan,anthropic,om,negative,neutral,3
+4chan,anthropic,om,negative,not_about,1
+4chan,anthropic,om,neutral,positive,1
+4chan,anthropic,om,neutral,negative,0
+4chan,anthropic,om,neutral,neutral,6
+4chan,anthropic,om,neutral,not_about,0
+4chan,anthropic,om,not_about,positive,0
+4chan,anthropic,om,not_about,negative,0
+4chan,anthropic,om,not_about,neutral,0
+4chan,anthropic,om,not_about,not_about,28
+4chan,anthropic,atharva,positive,positive,3
+4chan,anthropic,atharva,positive,negative,0
+4chan,anthropic,atharva,positive,neutral,0
+4chan,anthropic,atharva,positive,not_about,1
+4chan,anthropic,atharva,negative,positive,1
+4chan,anthropic,atharva,negative,negative,5
+4chan,anthropic,atharva,negative,neutral,4
+4chan,anthropic,atharva,negative,not_about,0
+4chan,anthropic,atharva,neutral,positive,2
+4chan,anthropic,atharva,neutral,negative,0
+4chan,anthropic,atharva,neutral,neutral,5
+4chan,anthropic,atharva,neutral,not_about,0
+4chan,anthropic,atharva,not_about,positive,0
+4chan,anthropic,atharva,not_about,negative,1
+4chan,anthropic,atharva,not_about,neutral,0
+4chan,anthropic,atharva,not_about,not_about,28
+4chan random,openai,agreed,positive,positive,0
+4chan random,openai,agreed,positive,negative,0
+4chan random,openai,agreed,positive,neutral,0
+4chan random,openai,agreed,positive,not_about,0
+4chan random,openai,agreed,negative,positive,0
+4chan random,openai,agreed,negative,negative,0
+4chan random,openai,agreed,negative,neutral,0
+4chan random,openai,agreed,negative,not_about,0
+4chan random,openai,agreed,neutral,positive,0
+4chan random,openai,agreed,neutral,negative,0
+4chan random,openai,agreed,neutral,neutral,0
+4chan random,openai,agreed,neutral,not_about,0
+4chan random,openai,agreed,not_about,positive,0
+4chan random,openai,agreed,not_about,negative,1
+4chan random,openai,agreed,not_about,neutral,0
+4chan random,openai,agreed,not_about,not_about,24
+4chan random,openai,om,positive,positive,0
+4chan random,openai,om,positive,negative,0
+4chan random,openai,om,positive,neutral,0
+4chan random,openai,om,positive,not_about,0
+4chan random,openai,om,negative,positive,0
+4chan random,openai,om,negative,negative,1
+4chan random,openai,om,negative,neutral,0
+4chan random,openai,om,negative,not_about,1
+4chan random,openai,om,neutral,positive,0
+4chan random,openai,om,neutral,negative,0
+4chan random,openai,om,neutral,neutral,0
+4chan random,openai,om,neutral,not_about,0
+4chan random,openai,om,not_about,positive,0
+4chan random,openai,om,not_about,negative,0
+4chan random,openai,om,not_about,neutral,0
+4chan random,openai,om,not_about,not_about,23
+4chan random,openai,atharva,positive,positive,0
+4chan random,openai,atharva,positive,negative,0
+4chan random,openai,atharva,positive,neutral,0
+4chan random,openai,atharva,positive,not_about,0
+4chan random,openai,atharva,negative,positive,0
+4chan random,openai,atharva,negative,negative,0
+4chan random,openai,atharva,negative,neutral,0
+4chan random,openai,atharva,negative,not_about,0
+4chan random,openai,atharva,neutral,positive,0
+4chan random,openai,atharva,neutral,negative,0
+4chan random,openai,atharva,neutral,neutral,0
+4chan random,openai,atharva,neutral,not_about,0
+4chan random,openai,atharva,not_about,positive,0
+4chan random,openai,atharva,not_about,negative,1
+4chan random,openai,atharva,not_about,neutral,0
+4chan random,openai,atharva,not_about,not_about,24
+4chan random,anthropic,agreed,positive,positive,0
+4chan random,anthropic,agreed,positive,negative,0
+4chan random,anthropic,agreed,positive,neutral,0
+4chan random,anthropic,agreed,positive,not_about,0
+4chan random,anthropic,agreed,negative,positive,0
+4chan random,anthropic,agreed,negative,negative,0
+4chan random,anthropic,agreed,negative,neutral,0
+4chan random,anthropic,agreed,negative,not_about,0
+4chan random,anthropic,agreed,neutral,positive,0
+4chan random,anthropic,agreed,neutral,negative,0
+4chan random,anthropic,agreed,neutral,neutral,0
+4chan random,anthropic,agreed,neutral,not_about,0
+4chan random,anthropic,agreed,not_about,positive,0
+4chan random,anthropic,agreed,not_about,negative,1
+4chan random,anthropic,agreed,not_about,neutral,0
+4chan random,anthropic,agreed,not_about,not_about,24
+4chan random,anthropic,om,positive,positive,0
+4chan random,anthropic,om,positive,negative,0
+4chan random,anthropic,om,positive,neutral,0
+4chan random,anthropic,om,positive,not_about,0
+4chan random,anthropic,om,negative,positive,0
+4chan random,anthropic,om,negative,negative,1
+4chan random,anthropic,om,negative,neutral,0
+4chan random,anthropic,om,negative,not_about,1
+4chan random,anthropic,om,neutral,positive,0
+4chan random,anthropic,om,neutral,negative,0
+4chan random,anthropic,om,neutral,neutral,0
+4chan random,anthropic,om,neutral,not_about,0
+4chan random,anthropic,om,not_about,positive,0
+4chan random,anthropic,om,not_about,negative,0
+4chan random,anthropic,om,not_about,neutral,0
+4chan random,anthropic,om,not_about,not_about,23
+4chan random,anthropic,atharva,positive,positive,0
+4chan random,anthropic,atharva,positive,negative,0
+4chan random,anthropic,atharva,positive,neutral,0
+4chan random,anthropic,atharva,positive,not_about,0
+4chan random,anthropic,atharva,negative,positive,0
+4chan random,anthropic,atharva,negative,negative,0
+4chan random,anthropic,atharva,negative,neutral,0
+4chan random,anthropic,atharva,negative,not_about,0
+4chan random,anthropic,atharva,neutral,positive,0
+4chan random,anthropic,atharva,neutral,negative,0
+4chan random,anthropic,atharva,neutral,neutral,0
+4chan random,anthropic,atharva,neutral,not_about,0
+4chan random,anthropic,atharva,not_about,positive,0
+4chan random,anthropic,atharva,not_about,negative,1
+4chan random,anthropic,atharva,not_about,neutral,0
+4chan random,anthropic,atharva,not_about,not_about,24
+youtube,openai,agreed,positive,positive,2
+youtube,openai,agreed,positive,negative,0
+youtube,openai,agreed,positive,neutral,3
+youtube,openai,agreed,positive,not_about,0
+youtube,openai,agreed,negative,positive,0
+youtube,openai,agreed,negative,negative,10
+youtube,openai,agreed,negative,neutral,0
+youtube,openai,agreed,negative,not_about,5
+youtube,openai,agreed,neutral,positive,2
+youtube,openai,agreed,neutral,negative,3
+youtube,openai,agreed,neutral,neutral,3
+youtube,openai,agreed,neutral,not_about,2
+youtube,openai,agreed,not_about,positive,0
+youtube,openai,agreed,not_about,negative,4
+youtube,openai,agreed,not_about,neutral,1
+youtube,openai,agreed,not_about,not_about,15
+youtube,openai,om,positive,positive,1
+youtube,openai,om,positive,negative,0
+youtube,openai,om,positive,neutral,0
+youtube,openai,om,positive,not_about,0
+youtube,openai,om,negative,positive,0
+youtube,openai,om,negative,negative,11
+youtube,openai,om,negative,neutral,2
+youtube,openai,om,negative,not_about,5
+youtube,openai,om,neutral,positive,2
+youtube,openai,om,neutral,negative,4
+youtube,openai,om,neutral,neutral,4
+youtube,openai,om,neutral,not_about,1
+youtube,openai,om,not_about,positive,1
+youtube,openai,om,not_about,negative,2
+youtube,openai,om,not_about,neutral,1
+youtube,openai,om,not_about,not_about,16
+youtube,openai,atharva,positive,positive,3
+youtube,openai,atharva,positive,negative,0
+youtube,openai,atharva,positive,neutral,3
+youtube,openai,atharva,positive,not_about,0
+youtube,openai,atharva,negative,positive,0
+youtube,openai,atharva,negative,negative,11
+youtube,openai,atharva,negative,neutral,1
+youtube,openai,atharva,negative,not_about,6
+youtube,openai,atharva,neutral,positive,1
+youtube,openai,atharva,neutral,negative,0
+youtube,openai,atharva,neutral,neutral,2
+youtube,openai,atharva,neutral,not_about,3
+youtube,openai,atharva,not_about,positive,0
+youtube,openai,atharva,not_about,negative,6
+youtube,openai,atharva,not_about,neutral,1
+youtube,openai,atharva,not_about,not_about,13
+youtube,anthropic,agreed,positive,positive,1
+youtube,anthropic,agreed,positive,negative,0
+youtube,anthropic,agreed,positive,neutral,0
+youtube,anthropic,agreed,positive,not_about,0
+youtube,anthropic,agreed,negative,positive,0
+youtube,anthropic,agreed,negative,negative,6
+youtube,anthropic,agreed,negative,neutral,1
+youtube,anthropic,agreed,negative,not_about,3
+youtube,anthropic,agreed,neutral,positive,0
+youtube,anthropic,agreed,neutral,negative,1
+youtube,anthropic,agreed,neutral,neutral,5
+youtube,anthropic,agreed,neutral,not_about,2
+youtube,anthropic,agreed,not_about,positive,1
+youtube,anthropic,agreed,not_about,negative,4
+youtube,anthropic,agreed,not_about,neutral,2
+youtube,anthropic,agreed,not_about,not_about,24
+youtube,anthropic,om,positive,positive,1
+youtube,anthropic,om,positive,negative,0
+youtube,anthropic,om,positive,neutral,0
+youtube,anthropic,om,positive,not_about,0
+youtube,anthropic,om,negative,positive,0
+youtube,anthropic,om,negative,negative,11
+youtube,anthropic,om,negative,neutral,2
+youtube,anthropic,om,negative,not_about,2
+youtube,anthropic,om,neutral,positive,1
+youtube,anthropic,om,neutral,negative,0
+youtube,anthropic,om,neutral,neutral,5
+youtube,anthropic,om,neutral,not_about,2
+youtube,anthropic,om,not_about,positive,0
+youtube,anthropic,om,not_about,negative,0
+youtube,anthropic,om,not_about,neutral,1
+youtube,anthropic,om,not_about,not_about,25
+youtube,anthropic,atharva,positive,positive,1
+youtube,anthropic,atharva,positive,negative,0
+youtube,anthropic,atharva,positive,neutral,0
+youtube,anthropic,atharva,positive,not_about,0
+youtube,anthropic,atharva,negative,positive,0
+youtube,anthropic,atharva,negative,negative,6
+youtube,anthropic,atharva,negative,neutral,3
+youtube,anthropic,atharva,negative,not_about,3
+youtube,anthropic,atharva,neutral,positive,0
+youtube,anthropic,atharva,neutral,negative,1
+youtube,anthropic,atharva,neutral,neutral,3
+youtube,anthropic,atharva,neutral,not_about,4
+youtube,anthropic,atharva,not_about,positive,1
+youtube,anthropic,atharva,not_about,negative,4
+youtube,anthropic,atharva,not_about,neutral,2
+youtube,anthropic,atharva,not_about,not_about,22
+4chan matched,openai,agreed,positive,positive,0
+4chan matched,openai,agreed,positive,negative,0
+4chan matched,openai,agreed,positive,neutral,1
+4chan matched,openai,agreed,positive,not_about,0
+4chan matched,openai,agreed,negative,positive,2
+4chan matched,openai,agreed,negative,negative,0
+4chan matched,openai,agreed,negative,neutral,1
+4chan matched,openai,agreed,negative,not_about,1
+4chan matched,openai,agreed,neutral,positive,0
+4chan matched,openai,agreed,neutral,negative,0
+4chan matched,openai,agreed,neutral,neutral,2
+4chan matched,openai,agreed,neutral,not_about,1
+4chan matched,openai,agreed,not_about,positive,0
+4chan matched,openai,agreed,not_about,negative,0
+4chan matched,openai,agreed,not_about,neutral,1
+4chan matched,openai,agreed,not_about,not_about,16
+4chan matched,openai,om,positive,positive,0
+4chan matched,openai,om,positive,negative,0
+4chan matched,openai,om,positive,neutral,1
+4chan matched,openai,om,positive,not_about,0
+4chan matched,openai,om,negative,positive,2
+4chan matched,openai,om,negative,negative,0
+4chan matched,openai,om,negative,neutral,1
+4chan matched,openai,om,negative,not_about,1
+4chan matched,openai,om,neutral,positive,0
+4chan matched,openai,om,neutral,negative,0
+4chan matched,openai,om,neutral,neutral,2
+4chan matched,openai,om,neutral,not_about,1
+4chan matched,openai,om,not_about,positive,0
+4chan matched,openai,om,not_about,negative,0
+4chan matched,openai,om,not_about,neutral,1
+4chan matched,openai,om,not_about,not_about,16
+4chan matched,openai,atharva,positive,positive,0
+4chan matched,openai,atharva,positive,negative,0
+4chan matched,openai,atharva,positive,neutral,1
+4chan matched,openai,atharva,positive,not_about,0
+4chan matched,openai,atharva,negative,positive,2
+4chan matched,openai,atharva,negative,negative,0
+4chan matched,openai,atharva,negative,neutral,2
+4chan matched,openai,atharva,negative,not_about,3
+4chan matched,openai,atharva,neutral,positive,0
+4chan matched,openai,atharva,neutral,negative,0
+4chan matched,openai,atharva,neutral,neutral,1
+4chan matched,openai,atharva,neutral,not_about,1
+4chan matched,openai,atharva,not_about,positive,0
+4chan matched,openai,atharva,not_about,negative,0
+4chan matched,openai,atharva,not_about,neutral,1
+4chan matched,openai,atharva,not_about,not_about,14
+4chan matched,anthropic,agreed,positive,positive,3
+4chan matched,anthropic,agreed,positive,negative,1
+4chan matched,anthropic,agreed,positive,neutral,0
+4chan matched,anthropic,agreed,positive,not_about,0
+4chan matched,anthropic,agreed,negative,positive,1
+4chan matched,anthropic,agreed,negative,negative,4
+4chan matched,anthropic,agreed,negative,neutral,3
+4chan matched,anthropic,agreed,negative,not_about,0
+4chan matched,anthropic,agreed,neutral,positive,2
+4chan matched,anthropic,agreed,neutral,negative,0
+4chan matched,anthropic,agreed,neutral,neutral,6
+4chan matched,anthropic,agreed,neutral,not_about,0
+4chan matched,anthropic,agreed,not_about,positive,0
+4chan matched,anthropic,agreed,not_about,negative,0
+4chan matched,anthropic,agreed,not_about,neutral,0
+4chan matched,anthropic,agreed,not_about,not_about,5
+4chan matched,anthropic,om,positive,positive,3
+4chan matched,anthropic,om,positive,negative,1
+4chan matched,anthropic,om,positive,neutral,0
+4chan matched,anthropic,om,positive,not_about,0
+4chan matched,anthropic,om,negative,positive,2
+4chan matched,anthropic,om,negative,negative,4
+4chan matched,anthropic,om,negative,neutral,3
+4chan matched,anthropic,om,negative,not_about,0
+4chan matched,anthropic,om,neutral,positive,1
+4chan matched,anthropic,om,neutral,negative,0
+4chan matched,anthropic,om,neutral,neutral,6
+4chan matched,anthropic,om,neutral,not_about,0
+4chan matched,anthropic,om,not_about,positive,0
+4chan matched,anthropic,om,not_about,negative,0
+4chan matched,anthropic,om,not_about,neutral,0
+4chan matched,anthropic,om,not_about,not_about,5
+4chan matched,anthropic,atharva,positive,positive,3
+4chan matched,anthropic,atharva,positive,negative,0
+4chan matched,anthropic,atharva,positive,neutral,0
+4chan matched,anthropic,atharva,positive,not_about,1
+4chan matched,anthropic,atharva,negative,positive,1
+4chan matched,anthropic,atharva,negative,negative,5
+4chan matched,anthropic,atharva,negative,neutral,4
+4chan matched,anthropic,atharva,negative,not_about,0
+4chan matched,anthropic,atharva,neutral,positive,2
+4chan matched,anthropic,atharva,neutral,negative,0
+4chan matched,anthropic,atharva,neutral,neutral,5
+4chan matched,anthropic,atharva,neutral,not_about,0
+4chan matched,anthropic,atharva,not_about,positive,0
+4chan matched,anthropic,atharva,not_about,negative,0
+4chan matched,anthropic,atharva,not_about,neutral,0
+4chan matched,anthropic,atharva,not_about,not_about,4

@@ -1,0 +1,26 @@
+[project]
+name = "team06-p3"
+version = "0.1.0"
+description = "Project 3: research-question analyses and interactive tool for OpenAI/Anthropic stance"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.4.6",
+    "pandas>=3.1.1",
+    "plotly>=7.2.0",
+    "scipy>=1.17.1",
+    "streamlit>=1.67.0",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

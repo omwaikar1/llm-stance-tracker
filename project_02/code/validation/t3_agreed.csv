@@ -1,0 +1,13 @@
+subset,lab,pair,n,agree,kappa
+all,openai,agreed-model,150,0.7666666666666667,0.5551224472502332
+all,anthropic,agreed-model,150,0.7533333333333333,0.6084932279909707
+bluesky,openai,agreed-model,50,0.86,0.6998284734133791
+bluesky,anthropic,agreed-model,50,0.7,0.570446735395189
+4chan,openai,agreed-model,50,0.9322598280403559,0.34696536154063623
+4chan,anthropic,agreed-model,50,0.9322598280403559,0.6833435820226083
+4chan random,openai,agreed-model,25,0.96,0.0
+4chan random,anthropic,agreed-model,25,0.96,0.0
+youtube,openai,agreed-model,50,0.6,0.41690962099125367
+youtube,anthropic,agreed-model,50,0.72,0.5087719298245613
+4chan matched,openai,agreed-model,25,0.72,0.42052980132450324
+4chan matched,anthropic,agreed-model,25,0.72,0.622844827586207
